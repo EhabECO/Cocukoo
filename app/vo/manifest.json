@@ -1,0 +1,178 @@
+{
+ "ack": {
+  "ar": "vo/ar_ack.mp3",
+  "en": "vo/en_ack.mp3"
+ },
+ "adv_intro": {
+  "ar": "vo/ar_adv_intro.mp3",
+  "en": "vo/en_adv_intro.mp3"
+ },
+ "adv_outro": {
+  "ar": "vo/ar_adv_outro.mp3",
+  "en": "vo/en_adv_outro.mp3"
+ },
+ "adv_q1": {
+  "ar": "vo/ar_adv_q1.mp3",
+  "en": "vo/en_adv_q1.mp3"
+ },
+ "adv_q10": {
+  "ar": "vo/ar_adv_q10.mp3",
+  "en": "vo/en_adv_q10.mp3"
+ },
+ "adv_q11": {
+  "ar": "vo/ar_adv_q11.mp3",
+  "en": "vo/en_adv_q11.mp3"
+ },
+ "adv_q12": {
+  "ar": "vo/ar_adv_q12.mp3",
+  "en": "vo/en_adv_q12.mp3"
+ },
+ "adv_q2": {
+  "ar": "vo/ar_adv_q2.mp3",
+  "en": "vo/en_adv_q2.mp3"
+ },
+ "adv_q3": {
+  "ar": "vo/ar_adv_q3.mp3",
+  "en": "vo/en_adv_q3.mp3"
+ },
+ "adv_q4": {
+  "ar": "vo/ar_adv_q4.mp3",
+  "en": "vo/en_adv_q4.mp3"
+ },
+ "adv_q5": {
+  "ar": "vo/ar_adv_q5.mp3",
+  "en": "vo/en_adv_q5.mp3"
+ },
+ "adv_q6": {
+  "ar": "vo/ar_adv_q6.mp3",
+  "en": "vo/en_adv_q6.mp3"
+ },
+ "adv_q7": {
+  "ar": "vo/ar_adv_q7.mp3",
+  "en": "vo/en_adv_q7.mp3"
+ },
+ "adv_q8": {
+  "ar": "vo/ar_adv_q8.mp3",
+  "en": "vo/en_adv_q8.mp3"
+ },
+ "adv_q9": {
+  "ar": "vo/ar_adv_q9.mp3",
+  "en": "vo/en_adv_q9.mp3"
+ },
+ "approved": {
+  "ar": "vo/ar_approved.mp3",
+  "en": "vo/en_approved.mp3"
+ },
+ "batch": {
+  "ar": "vo/ar_batch.mp3",
+  "en": "vo/en_batch.mp3"
+ },
+ "book": {
+  "ar": "vo/ar_book.mp3",
+  "en": "vo/en_book.mp3"
+ },
+ "choose": {
+  "ar": "vo/ar_choose.mp3",
+  "en": "vo/en_choose.mp3"
+ },
+ "fall": {
+  "ar": "vo/ar_fall.mp3",
+  "en": "vo/en_fall.mp3"
+ },
+ "faq0": {
+  "ar": "vo/ar_faq0.mp3",
+  "en": "vo/en_faq0.mp3"
+ },
+ "faq1": {
+  "ar": "vo/ar_faq1.mp3",
+  "en": "vo/en_faq1.mp3"
+ },
+ "faq2": {
+  "ar": "vo/ar_faq2.mp3",
+  "en": "vo/en_faq2.mp3"
+ },
+ "faq3": {
+  "ar": "vo/ar_faq3.mp3",
+  "en": "vo/en_faq3.mp3"
+ },
+ "faq4": {
+  "ar": "vo/ar_faq4.mp3",
+  "en": "vo/en_faq4.mp3"
+ },
+ "hook_bank": {
+  "ar": "vo/ar_hook_bank.mp3",
+  "en": "vo/en_hook_bank.mp3"
+ },
+ "hook_cloud": {
+  "ar": "vo/ar_hook_cloud.mp3",
+  "en": "vo/en_hook_cloud.mp3"
+ },
+ "hook_colo": {
+  "ar": "vo/ar_hook_colo.mp3",
+  "en": "vo/en_hook_colo.mp3"
+ },
+ "hook_ent": {
+  "ar": "vo/ar_hook_ent.mp3",
+  "en": "vo/en_hook_ent.mp3"
+ },
+ "hook_gov": {
+  "ar": "vo/ar_hook_gov.mp3",
+  "en": "vo/en_hook_gov.mp3"
+ },
+ "hook_telco": {
+  "ar": "vo/ar_hook_telco.mp3",
+  "en": "vo/en_hook_telco.mp3"
+ },
+ "meter": {
+  "ar": "vo/ar_meter.mp3",
+  "en": "vo/en_meter.mp3"
+ },
+ "operate": {
+  "ar": "vo/ar_operate.mp3",
+  "en": "vo/en_operate.mp3"
+ },
+ "picked": {
+  "ar": "vo/ar_picked.mp3",
+  "en": "vo/en_picked.mp3"
+ },
+ "q_bank": {
+  "ar": "vo/ar_q_bank.mp3",
+  "en": "vo/en_q_bank.mp3"
+ },
+ "q_cloud": {
+  "ar": "vo/ar_q_cloud.mp3",
+  "en": "vo/en_q_cloud.mp3"
+ },
+ "q_colo": {
+  "ar": "vo/ar_q_colo.mp3",
+  "en": "vo/en_q_colo.mp3"
+ },
+ "q_ent": {
+  "ar": "vo/ar_q_ent.mp3",
+  "en": "vo/en_q_ent.mp3"
+ },
+ "q_gov": {
+  "ar": "vo/ar_q_gov.mp3",
+  "en": "vo/en_q_gov.mp3"
+ },
+ "q_telco": {
+  "ar": "vo/ar_q_telco.mp3",
+  "en": "vo/en_q_telco.mp3"
+ },
+ "rejected": {
+  "ar": "vo/ar_rejected.mp3",
+  "en": "vo/en_rejected.mp3"
+ },
+ "secure": {
+  "ar": "vo/ar_secure.mp3",
+  "en": "vo/en_secure.mp3"
+ },
+ "services": {
+  "ar": "vo/ar_services.mp3",
+  "en": "vo/en_services.mp3"
+ },
+ "welcome": {
+  "ar": "vo/ar_welcome.mp3",
+  "en": "vo/en_welcome.mp3"
+ }
+}

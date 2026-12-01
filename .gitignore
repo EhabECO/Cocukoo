@@ -1,0 +1,9 @@
+.DS_Store
+*.bak
+fullmask.png
+prev.jpg
+head.jpg
+node_modules/
+__pycache__/
+# never commit exported visitor leads
+leads*.csv

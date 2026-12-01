@@ -1,0 +1,2942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindvidia Live Host</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident booth host; calm night stage
+   IDEA: a stand control screen with the host standing beside it
+   PICTURE: Mindvidia, a logo-free robot whose visor talks
+   COLOUR and TYPE: deep navy stage, cyan light, lime accent; Sora + Plex Arabic
+   LAYOUT: host left, live panel right, chapters along the floor */
+:root{color-scheme:dark;--bg:#050b18;--panel:#0b1631;--line:#1d3466;--ink:#eaf3ff;--mute:#9db2d6;--cy:#22d3ee;--lime:#9be22d;--warn:#ffb547;--bad:#ff6b7a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 700px at 25% 45%,#0e2a55 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 Sora,system-ui,sans-serif;overflow-x:clip}
+body.ar{font-family:"IBM Plex Sans Arabic",Sora,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0f1f42;padding:8px 16px}
+button:hover{border-color:var(--cy)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+button.on{background:var(--cy);color:#04121f;border-color:var(--cy);font-weight:600}
+button.go{background:var(--lime);color:#0b1a05;border-color:var(--lime);font-weight:600}
+button.no{border-color:var(--bad);color:#ffd5da}
+.app{display:grid;grid-template-rows:auto 1fr auto;min-height:100vh;padding:14px max(2.5vw,12px);gap:12px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.brand{font-weight:700;font-size:18px}.brand small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg2{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg2 button{border:0;border-radius:0}
+select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0f1f42;padding:0 10px}
+label.tog{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;align-items:stretch}
+.host{display:flex;flex-direction:column;gap:10px}
+.fig{position:relative;flex:1;min-height:340px}
+.fig{border-radius:18px;overflow:hidden;border:1px solid var(--line);container-type:size;background:#06101f}
+.stage{position:absolute;left:50%;top:50%;width:max(100cqw,128.84cqh);aspect-ratio:2350/1824;transform:translate(-50%,-50%)}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.botw{position:absolute;left:29.79%;top:21.38%;width:42.55%;height:51.54%}
+.bot{position:absolute;inset:0}
+.bot img,.bot svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.bob{animation:bob 5s ease-in-out infinite}
+.pad{position:absolute;left:50%;bottom:2%;width:min(70%,420px);aspect-ratio:5/1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(34,211,238,.55),rgba(34,211,238,0))}
+.pad i{position:absolute;inset:14%;border-radius:50%;border:2px dashed #22d3ee;opacity:.8;animation:pulse2 2.6s ease-in-out infinite alternate}
+.pad i.r2{inset:32%;border:2px solid #9be22d;opacity:.55;animation:none}
+@keyframes pulse2{to{transform:scale(1.1);opacity:.35}}
+.core{transition:opacity .3s}.speaking .core{opacity:.9}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.speaking .core{animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.bob,.pad i,.speaking .core{animation:none}}
+.cap{background:rgba(8,20,45,.85);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-height:96px;font-size:clamp(16px,1.4vw,20px);line-height:1.5}
+.cap .who{color:var(--cy);font-weight:600;font-size:13px;display:block;margin-bottom:4px}
+.ask{display:flex;gap:8px}.ask input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#081530;padding:0 14px;font-size:16px}
+.mic.live{background:var(--bad);border-color:var(--bad);color:#fff}
+.panel{background:linear-gradient(180deg,#0c1a3a,#081430);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2vw,28px);display:flex;flex-direction:column;gap:14px;overflow:auto}
+.panel h2{margin:0;font-size:clamp(24px,2.6vw,40px);line-height:1.08;text-wrap:balance}
+.panel .k{color:var(--cy);font-size:14px;font-weight:600}
+.panel p{margin:0;color:var(--mute);max-width:62ch}
+.badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--warn);color:var(--warn);margin-inline-start:8px;vertical-align:middle}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px;background:#0a1836}
+.card b{display:block;margin-bottom:4px}.card span{color:var(--mute);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;opacity:.35;transition:opacity .4s}
+.steps li.show{opacity:1}.st{font-weight:600;white-space:nowrap}.ok{color:var(--lime)}.hold{color:var(--warn)}.den{color:var(--bad)}
+.meter{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:12em minmax(0,1fr) 6em;gap:10px;align-items:center}
+.bar{height:12px;border-radius:9px;background:#0f2148;overflow:hidden}.bar i{display:block;height:100%;background:var(--cy);transition:width .6s,background .6s}
+.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--cy)}
+.rec{border:1px dashed #2c4a86;border-radius:14px;padding:14px;display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.rec div{display:flex;justify-content:space-between;gap:12px}.rec div span:last-child{text-align:end}
+.rec .tot{border-top:1px solid var(--line);padding-top:8px;font-weight:700;color:var(--lime)}
+.note{font-size:13px;color:var(--mute)}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;border:1px solid var(--cy);border-radius:16px;padding:14px;background:#08203f}
+.pass dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}.pass dt{color:var(--mute)}.pass dd{margin:0}
+#qr{background:#fff;border-radius:10px}#qr svg{display:block}
+.ci{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ci label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.ci input,.ci select,.drw input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#081530;color:var(--ink);padding:0 12px;font-size:16px}
+.ci .full{grid-column:1/-1}.ci .chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}.ci .chk input{min-height:22px;width:22px;margin-top:2px}
+.msg{color:var(--warn);font-size:14px;min-height:20px}
+.vis{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:14px}.vis b{color:var(--ink)}
+.ansb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ansb .mic{min-width:56px}
+.drw{position:fixed;inset:0 0 0 auto;width:min(560px,100%);background:#071228;border-inline-start:1px solid var(--line);z-index:20;padding:18px;overflow:auto;display:none;flex-direction:column;gap:14px}
+.drw.open{display:flex}.drw h3{margin:0;font-size:20px}.drw .row2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.drw table{width:100%;border-collapse:collapse;font-size:14px}.drw td,.drw th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}.drw th{color:var(--mute);font-weight:600}
+.drw .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.drw .grid label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+#qr{width:216px;height:216px;padding:0}#qr svg{width:216px;height:216px}
+.prog{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.prog i{height:6px;border-radius:4px;background:#14284f}.prog i.d{background:var(--cy)}.prog i.c{background:var(--lime)}
+.advq{font-size:clamp(22px,2.2vw,32px)!important}.advo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.advo button{text-align:start;min-height:52px}
+.advice{border-color:var(--cy)}.advice span{color:var(--ink);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.stats .card{display:grid;gap:4px}.stats .card span{font-size:12px;color:var(--mute)}.stats .card b{font-size:15px;margin:0}
+.tot3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tot3 .card{display:grid;gap:2px}.tot3 .card b{font-size:20px;color:var(--lime);margin:0}
+table.boq{width:100%;border-collapse:collapse;font-size:13px}table.boq th,table.boq td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}table.boq th{color:var(--mute);font-weight:600}table.boq .num{text-align:end;white-space:nowrap}
+.tag{font-size:11px;color:var(--warn)}
+footer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.play{display:flex;gap:8px}
+.chap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.chap button{display:flex;flex-direction:column;align-items:flex-start;padding:6px 10px;line-height:1.2;font-size:14px}
+.chap button small{color:var(--mute);font-size:12px}.chap button.on small{color:#04323d}
+.chap button.done{border-color:#2f7d8f}
+@media(max-width:900px){main{grid-template-columns:1fr}.fig{min-height:300px}footer{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.row{grid-template-columns:8em minmax(0,1fr) 5em}}
+@media(max-width:600px){.chap{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tot3{grid-template-columns:1fr!important}.pass{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><span id="tTitle">The AI Factory Live</span><small id="tSub">GITEX Global · 8–11 December 2026 · Expo City Dubai</small></div>
+  <div class="ctrls">
+    <div class="seg2" role="group" aria-label="Language"><button id="lEn" class="on">EN</button><button id="lAr">عربي</button></div>
+    <select id="voice" aria-label="Voice"><option value="airy">Live answers: Airy</option><option value="buttery">Live answers: Buttery</option><option value="glassy">Live answers: Glassy</option><option value="rounded">Live answers: Rounded</option></select>
+    <label class="tog"><input type="checkbox" id="auto"> <span id="tAuto">Autopilot loop</span></label>
+    <button id="teamB">Team</button>
+    <button id="fs" aria-label="Full screen">⛶</button>
+  </div>
+</header>
+<main>
+  <section class="host">
+    <div class="fig" id="fig">
+<div class="stage"><img class="bgimg" src="stage.webp" alt="">
+<div class="botw"><div class="bot bob">
+ <img src="mindvidia.webp" alt="Mindvidia, the host robot">
+ <svg viewBox="0 0 1000 940" aria-hidden="true">
+  <defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="cg"><stop offset="0" stop-color="#7df3ff" stop-opacity=".9"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs>
+  <circle class="core" cx="475" cy="462" r="58" fill="url(#cg)" opacity="0"/>
+  <g id="lids" fill="#04060b" opacity="0"><rect x="378" y="166" width="76" height="50" rx="20"/><rect x="503" y="166" width="76" height="50" rx="20"/></g>
+  <path id="mouth" filter="url(#gl)" d="M446 226 Q478 250 510 226" fill="none" stroke="#3ee6ff" stroke-width="9" stroke-linecap="round"/>
+ </svg>
+</div></div></div>
+    </div>
+    <div class="cap" aria-live="polite"><span class="who">Mindvidia</span><span id="cap"></span></div>
+    <form class="ask" id="askF"><input id="q" autocomplete="off" aria-label="Question"><button type="button" class="mic" id="mic" hidden aria-label="Speak">🎙</button><button id="askB" class="on" type="submit">Ask</button></form>
+  </section>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+<aside class="drw" id="drw" aria-label="Team panel"></aside>
+<footer>
+  <div class="play" dir="ltr"><button id="prev" aria-label="Previous">◀</button><button id="playB" class="go">Start the show</button><button id="next" aria-label="Next">▶</button></div>
+  <nav class="chap" id="chap"></nav>
+</footer>
+</div>
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const L={
+en:{title:"The AI Factory Live",sub:"GITEX Global · 8–11 December 2026 · Expo City Dubai",auto:"Autopilot loop",ask:"Ask",ph:"Ask Mindvidia about the AI Factory…",start:"Start the show",pause:"Pause",resume:"Resume",
+chap:[["Welcome","Intro"],["Choose","0:00"],["Secure","0:45"],["Operate","2:15"],["Meter","3:45"],["Book","5:00"],["Advise","Blueprint"]],
+say:{
+welcome:"Welcome to The AI Factory Live. I'm Mindvidia, your host. Give us one AI workload and one constraint. In six minutes, you'll see how we keep the agent inside its boundaries, handle infrastructure pressure, and turn consumption into a service.",
+choose:"First, choose. Pick a maintenance scenario, and where you'd like the workload to run: your own premises, an in-country partner, or an approved cloud.",
+secure:"Now, security. Let's give the agent a badge. It reads a permitted runbook. When it tries to write the maintenance ticket, policy holds it for your approval. And when a pre-scripted request asks for a restricted file, it is denied and logged. Do you approve the ticket write?",
+approved:"Approved. The ticket is written, and your decision is recorded in the audit trail.",
+rejected:"Rejected. Nothing is written, and your decision is logged as evidence.",
+operate:"Next, operations. Lower the power ceiling, or choose a cooling degradation. Rack temperature is rising, so the agent recommends queuing a batch job to protect interactive response time. Would you approve queuing this background job to protect the interactive service?",
+batch:"Approved in simulation. Interactive response time is protected, and the batch job resumes when headroom returns.",
+meter:"Now, the receipt. The endpoint answered, and here is what it took: latency, input and output tokens, and an indicative price using a sample tariff. The receipt names the endpoint that actually served your request.",
+book:"Finally, your AI Factory Passport. It records your use case, placement, top constraint, and one observation. We can take this exact workload into a Secure Agent Assessment, an AI Factory Readiness Workshop, or a managed inference pilot. Which should we put on your Passport?",
+picked:"Lovely choice. It's on your Passport. Scan the code, and our team will book your next meeting."},
+w:{h:"Run an AI workload. Watch the agent, the infrastructure and the cost respond.",k:"Three views of one AI request",p:[["Cybersecurity for AI","Give the agent a badge: allowed, held for approval, denied, audited."],["AI for Infrastructure","Give the factory a power ceiling and watch the agent re-plan."],["AI as a Service","Give the workload a receipt: latency, tokens, indicative cost."]]},
+c:{k:"Step 1 · Choose",h:"Pick a scenario and a placement",s:"Maintenance scenario",pl:"Where should it run?",sc:["Cooling unit maintenance","Network switch firmware update","Storage expansion check"],pc:["Customer premises","In-country partner hosting","Approved cloud"]},
+s:{k:"Step 2 · Secure",h:"Give the agent a badge",b:"Sample evidence",run:"Run the agent",ap:"Approve the write",rj:"Reject",steps:["Read permitted runbook","Write maintenance ticket","Request restricted file (pre-scripted)","Audit event"],st:["Allowed","Held for approval","Denied","Logged"],apd:"Approved by visitor",rjd:"Rejected by visitor",note:"Runs on the rehearsed OpenShell demo profile with a mock ticketing connector. Partner SIEM view only after end-to-end test."},
+o:{k:"Step 3 · Operate",h:"Give the factory a power ceiling",b:"Simulated",cap:"Rack power ceiling",cool:"Cooling scenario",co:["Normal","Chiller at 80%","CRAH fan failure"],t:"Rack inlet temperature",lat:"Interactive p95 latency",job:"Batch job",run:"Running",q:"Queued",rec:"Agent recommends: queue the batch job to protect interactive response time.",ap:"Approve simulation",done:"Batch job queued. Interactive service protected.",note:"Rack power, cooling and scheduling are simulated. Measured endpoint latency is shown separately on the receipt."},
+m:{k:"Step 4 · Meter",h:"Give the workload a receipt",b:"Sample values",r:["Served by","Placement chosen","Latency","Input tokens","Output tokens","Sample tariff","Indicative cost"],srv:"DGX Spark on the stand",opt:"design option",tar:"AED 2.50 / M in · AED 10.00 / M out",mod:[["Customer premises","Your GPUs in your data centre, full control of data."],["In-country partner","Managed in-country, reserved capacity optional."],["Approved cloud","Elastic capacity in approved regions."]],note:"Sample rate card, excluding platform and hosting charges. Replace with live endpoint counters before the show."},
+b:{k:"Step 5 · Book",h:"Your AI Factory Passport",who:"Who is visiting?",sec:[["Government & banks","Secure Agent Assessment"],["Telcos & colocation","AI Factory Readiness Workshop"],["Enterprise AI teams","Managed Inference Pilot"]],f:["Use case","Placement","Top constraint","Observation","Next step"],obsA:"Approved the ticket write",obsR:"Rejected the ticket write",obsQ:"and queued the batch job",none:"Not chosen yet",note:"Scan to keep your Passport. No personal data is stored on this screen."},
+introBtn:"▶ Play the intro film narration",introCap:"Playing the narration from \"Inside Mindware's AI Factory at GITEX 2026\"…",offline:"I'm offline right now, so I'll keep it short:",fall:"Great question. One of our solution engineers at the demo bench can go deeper on that with you."},
+ar:{title:"مصنع الذكاء الاصطناعي المباشر",sub:"جيتكس جلوبال · 8–11 ديسمبر 2026 · إكسبو سيتي دبي",auto:"تشغيل تلقائي متكرر",ask:"اسأل",ph:"اسألوا ميندفيديا عن مصنع الذكاء الاصطناعي…",start:"ابدأ العرض",pause:"إيقاف مؤقت",resume:"متابعة",
+chap:[["ترحيب","مقدمة"],["اختر","0:00"],["أمِّن","0:45"],["شغِّل","2:15"],["احسب","3:45"],["احجز","5:00"],["استشارة","المخطط"]],
+say:{
+welcome:"أهلاً بكم في مصنع الذكاء الاصطناعي المباشر. أنا ميندفيديا، مضيفتكم اليوم. أعطونا عبء عمل واحداً للذكاء الاصطناعي وقيداً واحداً، وخلال ست دقائق سترون كيف نُبقي الوكيل الذكي ضمن حدوده، ونتعامل مع ضغط البنية التحتية، ونحوّل الاستهلاك إلى خدمة.",
+choose:"أولاً، اختاروا. حددوا سيناريو صيانة، ومكان تشغيل عبء العمل: في مقرّكم، أو لدى شريك استضافة داخل الدولة، أو على سحابة معتمدة.",
+secure:"الآن، الأمن. لنمنح الوكيل شارة صلاحيات. يقرأ الوكيل دليل تشغيل مسموحاً به، وعندما يحاول كتابة تذكرة الصيانة، توقف السياسة الإجراء بانتظار موافقتكم. أما طلب الملف المقيّد المُعدّ مسبقاً، فيُرفض ويُسجَّل. هل توافقون على كتابة التذكرة؟",
+approved:"تمت الموافقة. كُتبت التذكرة، وسُجّل قراركم في سجل التدقيق.",
+rejected:"تم الرفض. لم يُكتب شيء، وسُجّل قراركم كدليل.",
+operate:"التالي، التشغيل. خفّضوا سقف الطاقة أو اختاروا تراجعاً في التبريد. حرارة الخزانة ترتفع، لذلك يوصي الوكيل بتأجيل مهمة دفعية لحماية زمن الاستجابة التفاعلي. هل توافقون على تأجيل هذه المهمة الخلفية لحماية الخدمة التفاعلية؟",
+batch:"تمت الموافقة في المحاكاة. زمن الاستجابة التفاعلي محمي، وتُستأنف المهمة الدفعية عند توفر السعة.",
+meter:"والآن، الإيصال. أجابت نقطة الخدمة، وهذا ما استهلكته: زمن الاستجابة، ورموز الإدخال والإخراج، وسعر تقديري وفق تعرفة نموذجية. ويحدد الإيصال نقطة الخدمة التي نفّذت طلبكم فعلياً.",
+book:"وأخيراً، جواز سفر مصنع الذكاء الاصطناعي. يسجّل حالة الاستخدام، ومكان التشغيل، وأهم قيد، وملاحظة واحدة من العرض. يمكننا نقل عبء العمل نفسه إلى تقييم الوكيل الآمن، أو ورشة جاهزية مصنع الذكاء الاصطناعي، أو تجربة الاستدلال المُدار. أيّها نضيف إلى جوازكم؟",
+picked:"اختيار رائع، أضفناه إلى جوازكم. امسحوا الرمز، وسيحجز فريقنا اجتماعكم القادم."},
+w:{h:"شغّلوا عبء عمل للذكاء الاصطناعي، وشاهدوا الوكيل والبنية التحتية والتكلفة تستجيب.",k:"ثلاث رؤى لطلب ذكاء اصطناعي واحد",p:[["الأمن السيبراني للذكاء الاصطناعي","امنحوا الوكيل شارة: مسموح، بانتظار الموافقة، مرفوض، مُدقَّق."],["الذكاء الاصطناعي للبنية التحتية","حددوا سقف طاقة للمصنع وشاهدوا الوكيل يعيد التخطيط."],["الذكاء الاصطناعي كخدمة","امنحوا عبء العمل إيصالاً: زمن الاستجابة، الرموز، التكلفة التقديرية."]]},
+c:{k:"الخطوة 1 · اختر",h:"اختاروا السيناريو ومكان التشغيل",s:"سيناريو الصيانة",pl:"أين يعمل؟",sc:["صيانة وحدة التبريد","تحديث برنامج مبدّل الشبكة","فحص توسعة التخزين"],pc:["مقر العميل","استضافة لدى شريك داخل الدولة","سحابة معتمدة"]},
+s:{k:"الخطوة 2 · أمِّن",h:"امنحوا الوكيل شارة",b:"دليل نموذجي",run:"شغّل الوكيل",ap:"وافق على الكتابة",rj:"ارفض",steps:["قراءة دليل التشغيل المسموح","كتابة تذكرة الصيانة","طلب ملف مقيّد (مُعدّ مسبقاً)","حدث التدقيق"],st:["مسموح","بانتظار الموافقة","مرفوض","مُسجَّل"],apd:"وافق الزائر",rjd:"رفض الزائر",note:"يعمل على ملف OpenShell التجريبي المُعدّ مع موصل تذاكر تجريبي. تُعرض واجهة SIEM الشريكة بعد اختبار كامل فقط."},
+o:{k:"الخطوة 3 · شغِّل",h:"حددوا سقف طاقة للمصنع",b:"محاكاة",cap:"سقف طاقة الخزانة",cool:"سيناريو التبريد",co:["طبيعي","المبرّد عند 80٪","عطل مروحة وحدة التبريد"],t:"حرارة مدخل الخزانة",lat:"زمن الاستجابة التفاعلي p95",job:"المهمة الدفعية",run:"قيد التشغيل",q:"مؤجلة",rec:"توصية الوكيل: أجّلوا المهمة الدفعية لحماية زمن الاستجابة التفاعلي.",ap:"وافق على المحاكاة",done:"تم تأجيل المهمة الدفعية. الخدمة التفاعلية محمية.",note:"طاقة الخزانة والتبريد والجدولة هنا محاكاة. زمن استجابة نقطة الخدمة يظهر منفصلاً في الإيصال."},
+m:{k:"الخطوة 4 · احسب",h:"امنحوا عبء العمل إيصالاً",b:"قيم نموذجية",r:["نفّذ الطلب","مكان التشغيل المختار","زمن الاستجابة","رموز الإدخال","رموز الإخراج","تعرفة نموذجية","التكلفة التقديرية"],srv:"DGX Spark على الجناح",opt:"خيار تصميم",tar:"2.50 درهم / مليون إدخال · 10.00 درهم / مليون إخراج",mod:[["مقر العميل","وحدات GPU في مركز بياناتكم، وتحكم كامل بالبيانات."],["شريك داخل الدولة","خدمة مُدارة داخل الدولة، مع سعة محجوزة اختيارية."],["سحابة معتمدة","سعة مرنة في مناطق معتمدة."]],note:"تعرفة نموذجية لا تشمل رسوم المنصة والاستضافة. استبدلوها بعدادات نقطة الخدمة الفعلية قبل العرض."},
+b:{k:"الخطوة 5 · احجز",h:"جواز سفر مصنع الذكاء الاصطناعي",who:"من الزائر؟",sec:[["الحكومة والبنوك","تقييم الوكيل الآمن"],["الاتصالات ومراكز الاستضافة","ورشة جاهزية مصنع الذكاء الاصطناعي"],["فرق الذكاء الاصطناعي في المؤسسات","تجربة الاستدلال المُدار"]],f:["حالة الاستخدام","مكان التشغيل","أهم قيد","ملاحظة","الخطوة التالية"],obsA:"وافق على كتابة التذكرة",obsR:"رفض كتابة التذكرة",obsQ:"وأجّل المهمة الدفعية",none:"لم يُختر بعد",note:"امسحوا الرمز للاحتفاظ بجوازكم. لا تُخزَّن أي بيانات شخصية على هذه الشاشة."},
+introBtn:"▶ تشغيل التعليق الصوتي للفيلم التعريفي",introCap:"جارٍ تشغيل التعليق الصوتي من فيلم مصنع الذكاء الاصطناعي من مايندوير في جيتكس 2026…",offline:"أنا غير متصلة الآن، لذا سأوجز:",fall:"سؤال رائع. يمكن لأحد مهندسي الحلول عند طاولة العرض أن يشرح لكم ذلك بتفصيل أكبر."}};
+const SEGS=["welcome","choose","secure","operate","meter","book","advise"];
+const S={lang:"en",seg:0,sc:-1,pc:-1,ran:false,dec:null,ceil:120,cool:0,queued:false,sector:-1,offer:-1,lat:0,tin:0,tout:0,voice:"airy",visitor:null,answer:"",awaiting:false,qa:[],adv:null,bom:null};
+const T=()=>L[S.lang];
+const panel=$("panel"),cap=$("cap"),mouth=$("mouth"),lids=$("lids"),fig=$("fig");let player=null,ictx=null,ian=null,clipOn=false;
+let tts=null,dict=null,sample=null,talking=false,talkId=0,runTok=0,paused=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- voice ---------- */
+function setTalking(v){talking=v;fig.classList.toggle("speaking",v);if(!v)mouth.setAttribute("d","M446 226 Q478 250 510 226"),mouth.setAttribute("fill","none")}
+function mouthOpen(h){mouth.setAttribute("d",`M444 222 Q478 ${222+h*2.6} 512 222 Q478 ${222+h*.9} 444 222 Z`);mouth.setAttribute("fill","#3ee6ff")}
+(function lips(){if(talking&&!clipOn)mouthOpen(3+Math.random()*13);setTimeout(lips,95)})();
+(function blink(){lids.setAttribute("opacity","1");setTimeout(()=>lids.setAttribute("opacity","0"),130);setTimeout(blink,2500+Math.random()*3000)})();
+function pickVoice(lang){const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lang));const fem=/female|samantha|zira|aria|jenny|libby|sonia|hoda|laila|zariyah|salma|amira|karen|serena/i;return vs.find(v=>fem.test(v.name))||vs[0]||null}
+function browserSay(text,lang,id){return new Promise(res=>{
+  if(!("speechSynthesis" in window)){setTalking(true);setTimeout(()=>{if(id===talkId)setTalking(false);res()},text.split(/\s+/).length*360);return}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==="ar"?"ar-SA":"en-GB";const v=pickVoice(lang);if(v)u.voice=v;u.rate=lang==="ar"?.95:1;u.pitch=1.1;
+  u.onstart=()=>setTalking(true);u.onend=u.onerror=()=>{if(id===talkId)setTalking(false);res()};speechSynthesis.speak(u)})}
+function ensurePlayer(){if(player)return;player=new Audio();player.preload="auto";
+  try{ictx=new (window.AudioContext||window.webkitAudioContext)();const src=ictx.createMediaElementSource(player);ian=ictx.createAnalyser();ian.fftSize=512;src.connect(ian);ian.connect(ictx.destination)}catch(e){ian=null}}
+function playClip(url,id){ensurePlayer();return new Promise((res,rej)=>{
+  try{if(ictx&&ictx.state==="suspended")ictx.resume()}catch(e){}
+  let fin=false;const end=ok=>{if(fin)return;fin=true;player.onended=player.onerror=null;if(id===talkId){clipOn=false;setTalking(false)}ok?res():rej()};
+  player.onended=()=>end(true);player.onerror=()=>end(false);player._stop=()=>end(true);
+  player.src=url;clipOn=true;setTalking(true);player.play().catch(()=>end(false));
+  const buf=new Uint8Array(256);
+  (function loop(){if(fin||!clipOn)return;let v=8;if(ian){ian.getByteTimeDomainData(buf);let q=0;for(const x of buf)q+=(x-128)**2;v=Math.sqrt(q/buf.length)}else v=3+Math.random()*12;
+    if(v>2.5)mouthOpen(Math.min(16,v*1.1));else{mouth.setAttribute("d","M446 226 Q478 250 510 226");mouth.setAttribute("fill","none")}requestAnimationFrame(loop)})()})}
+async function say(text,lang=S.lang,key=null){
+  const id=++talkId;cap.textContent=text;cap.dir=lang==="ar"?"rtl":"ltr";
+  if(key){try{await playClip(`vo/${lang}_${key}.mp3`,id);return}catch(e){if(id!==talkId)return}}
+  if(tts){try{setTalking(true);await tts.speak(text.slice(0,1990),{voice:S.voice,language:lang});if(id===talkId)setTalking(false);return}catch(e){if(id!==talkId)return;if(e&&e.code==="viewer_stopped"){setTalking(false);return}}}
+  await browserSay(text,lang,id)}
+function hush(){talkId++;clipOn=false;if(player){try{player.pause()}catch(e){}player._stop&&player._stop()}try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}setTalking(false)}
+
+function playIntro(){hush();const id=++talkId;cap.dir="ltr";cap.textContent=T().introCap;
+  playClip("intro.mp3",id).catch(()=>{}).then(()=>{if(id===talkId)cap.textContent=T().say.welcome})}
+/* ---------- simulation ---------- */
+function sim(){const cf=[1,.8,.65][S.cool];const demand=S.queued?72:110;const capKW=Math.min(S.ceil,130*cf);const over=Math.max(0,demand-capKW);
+  return{temp:+(24+over*.38+(1-cf)*10).toFixed(1),lat:Math.round(170+over*9+(S.queued?0:(1-cf)*60)),over}}
+function constraint(){const t=T();return `${t.o.co[S.cool]} · ${S.ceil} kW`}
+
+/* ---------- render ---------- */
+const pill=(arr,sel,act)=>arr.map((x,i)=>`<button data-act="${act}" data-i="${i}" class="${i===sel?"on":""}">${x}</button>`).join("");
+function render(){
+  const t=T(),k=SEGS[S.seg];panel.dir=S.lang==="ar"?"rtl":"ltr";let h="";
+  if(k==="welcome")h=welcomeHTML(t);if(false)h=`<span class="k">${t.w.k}</span><h2>${t.w.h}</h2><div class="grid3">${t.w.p.map(p=>`<div class="card"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("")}</div><div class="opts"><button data-act="intro">${t.introBtn}</button></div>`;
+  if(k==="choose")h=`<span class="k">${t.c.k}</span><h2>${t.c.h}</h2><p>${t.c.s}</p><div class="opts">${pill(t.c.sc,S.sc,"sc")}</div><p>${t.c.pl}</p><div class="opts">${pill(t.c.pc,S.pc,"pc")}</div>`;
+  if(k==="secure"){const st=[["ok",t.s.st[0]],S.dec===null?["hold",t.s.st[1]]:S.dec?["ok",t.s.apd]:["den",t.s.rjd],["den",t.s.st[2]],["ok",t.s.st[3]]];
+    const shown=!S.ran?0:S.dec===null?2:4;
+    h=`<span class="k">${t.s.k}<span class="badge">${t.s.b}</span></span><h2>${t.s.h}</h2><ol class="steps">${t.s.steps.map((s,i)=>`<li class="${i<shown?"show":""}"><span>${s}</span><span class="st ${st[i][0]}">${i<shown?st[i][1]:"·"}</span></li>`).join("")}</ol>
+    <div class="opts">${!S.ran?`<button class="go" data-act="run">${t.s.run}</button>`:S.dec===null?`<button class="go" data-act="dec" data-i="1">${t.s.ap}</button><button class="no" data-act="dec" data-i="0">${t.s.rj}</button>`:""}</div><p class="note">${t.s.note}</p>`}
+  if(k==="operate"){const s=sim(),hot=s.temp>30;
+    h=`<span class="k">${t.o.k}<span class="badge">${t.o.b}</span></span><h2>${t.o.h}</h2>
+    <div class="row"><span>${t.o.cap}</span><input type="range" id="ceil" min="50" max="130" step="5" value="${S.ceil}" aria-label="${t.o.cap}"><span class="num">${S.ceil} kW</span></div>
+    <div class="row"><span>${t.o.cool}</span><div class="opts">${pill(t.o.co,S.cool,"cool")}</div><span></span></div>
+    <div class="meter">
+     <div class="row"><span>${t.o.t}</span><div class="bar"><i style="width:${Math.min(100,(s.temp-18)/22*100)}%;background:${hot?"var(--bad)":"var(--cy)"}"></i></div><span class="num">${s.temp} °C</span></div>
+     <div class="row"><span>${t.o.lat}</span><div class="bar"><i style="width:${Math.min(100,s.lat/12)}%;background:${s.lat>400?"var(--warn)":"var(--lime)"}"></i></div><span class="num">${s.lat} ms</span></div>
+     <div class="row"><span>${t.o.job}</span><span class="${S.queued?"hold":"ok"}">${S.queued?t.o.q:t.o.run}</span><span></span></div>
+    </div>
+    ${S.queued?`<p class="ok">${t.o.done}</p>`:hot?`<div class="card"><b class="hold">${t.o.rec}</b><div class="opts" style="margin-top:8px"><button class="go" data-act="batch">${t.o.ap}</button></div></div>`:""}
+    <p class="note">${t.o.note}</p>`}
+  if(k==="meter"){if(!S.tin){S.lat=380+Math.round(Math.random()*240);S.tin=380+Math.round(Math.random()*80);S.tout=240+Math.round(Math.random()*80)}
+    const cost=(S.tin*2.5+S.tout*10)/1e6,pc=S.pc<0?t.b.none:`${t.c.pc[S.pc]} (${t.m.opt})`;
+    const v=[t.m.srv,pc,`${S.lat} ms`,S.tin.toLocaleString("en"),S.tout.toLocaleString("en"),t.m.tar,`AED ${cost.toFixed(5)}`];
+    h=`<span class="k">${t.m.k}<span class="badge">${t.m.b}</span></span><h2>${t.m.h}</h2><div class="rec">${t.m.r.map((r,i)=>`<div class="${i===6?"tot":""}"><span>${r}</span><span>${v[i]}</span></div>`).join("")}</div>
+    <div class="grid3">${t.m.mod.map((m,i)=>`<div class="card" style="${i===S.pc?"border-color:var(--cy)":""}"><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}</div><p class="note">${t.m.note}</p>`}
+  if(k==="book")h=bookHTML(t);
+  if(k==="advise")h=adviseHTML(t);
+  panel.innerHTML=h;
+  if(k==="book"||(k==="advise"&&S.bom))drawQR();
+  const c=$("ceil");if(c)c.oninput=e=>{S.ceil=+e.target.value;render()};
+  chapters()}
+function drawQR(){const el=$("qr");if(!el||typeof qrcode==="undefined")return;
+  try{qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];const q=qrcode(0,"M");q.addData(vcard(),"Byte");q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:4,scalable:true})}catch(err){el.textContent=""}}
+function chapters(){const t=T();$("chap").innerHTML=t.chap.map((c,i)=>`<button data-go="${i}" class="${i===S.seg?"on":i<S.seg?"done":""}">${c[0]}<small>${c[1]}</small></button>`).join("")}
+function applyLang(){const t=T();document.body.classList.toggle("ar",S.lang==="ar");document.documentElement.lang=S.lang;
+  $("lEn").classList.toggle("on",S.lang==="en");$("lAr").classList.toggle("on",S.lang==="ar");
+  $("tTitle").textContent=t.title;$("tSub").textContent=t.sub;$("tAuto").textContent=t.auto;$("askB").textContent=t.ask;$("q").placeholder=t.ph;$("q").dir=S.lang==="ar"?"rtl":"ltr";
+  setPlayLabel();render()}
+function setPlayLabel(){const t=T();$("playB").textContent=runTok&&!paused&&showing?t.pause:showing&&paused?t.resume:t.start}
+
+/* ---------- actions ---------- */
+async function runAgent(){S.ran=true;render()}
+async function decide(ok){S.dec=ok;render();await say(T().say[ok?"approved":"rejected"],S.lang,ok?"approved":"rejected")}
+async function approveBatch(){S.queued=true;render();await say(T().say.batch,S.lang,"batch")}
+async function pickSector(i){S.offer=i;S.sector=i;render();saveLead();await say(T().say.picked,S.lang,"picked")}
+panel.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
+  if(a==="sc"){S.sc=i;render()}if(a==="pc"){S.pc=i;render()}if(a==="cool"){S.cool=i;render()}
+  if(a==="run")runAgent();if(a==="intro")playIntro();if(a==="dec")decide(!!i);if(a==="batch")approveBatch();if(a==="sector")pickSector(i)});
+
+/* ---------- show flow ---------- */
+let showing=false;
+function reset(){Object.assign(S,{sc:-1,pc:-1,ran:false,dec:null,ceil:120,cool:0,queued:false,sector:-1,offer:-1,tin:0,answer:"",awaiting:false,qa:[],adv:null,bom:null})}
+async function autoAct(k,tok){const ok=()=>tok===runTok;
+  if(k==="choose"){await wait(900);if(!ok())return;S.sc=Math.floor(Math.random()*3);render();await wait(900);if(!ok())return;S.pc=Math.floor(Math.random()*3);render();await wait(1200)}
+  if(k==="secure"){await wait(600);if(!ok())return;runAgent();await wait(1800);if(!ok())return;await decide(true);await wait(800)}
+  if(k==="operate"){await wait(700);if(!ok())return;S.cool=1;render();await wait(900);if(!ok())return;S.ceil=85;render();await wait(1600);if(!ok())return;await approveBatch();await wait(600)}
+  if(k==="meter")await wait(4000);
+  if(k==="book"){await wait(900);if(!ok())return;await pickSector(Math.floor(Math.random()*4));await wait(6000)}}
+async function waitVisitor(k,tok){const done={choose:()=>S.sc>=0&&S.pc>=0,secure:()=>S.dec!==null&&!talking,operate:()=>S.queued&&!talking,book:()=>(S.visitor&&!S.visitor.anon?S.answer:S.offer>=0)&&!talking}[k];
+  if(!done)return wait(3500);const t0=Date.now();while(tok===runTok&&!done()&&Date.now()-t0<60000)await wait(400);await wait(1500)}
+async function show(from){const tok=++runTok;showing=true;paused=false;setPlayLabel();
+  for(let i=from;i<=SEGS.indexOf("book");i++){if(tok!==runTok)return;S.seg=i;if(i===1&&from<=1&&$("auto").checked)reset();render();
+    await say(T().say[SEGS[i]],S.lang,SEGS[i]);if(tok!==runTok)return;
+    await extraLines(SEGS[i],tok);if(tok!==runTok)return;
+    if($("auto").checked)await autoAct(SEGS[i],tok);else await waitVisitor(SEGS[i],tok)}
+  if(tok!==runTok)return;
+  if($("auto").checked){reset();await wait(3000);if(tok===runTok)show(0)}else{showing=false;runTok=0;setPlayLabel()}}
+function stopShow(){runTok++;hush();paused=true;setPlayLabel()}
+function goTo(i){runTok++;showing=false;hush();S.seg=Math.max(0,Math.min(SEGS.length-1,i));if(SEGS[S.seg]==="welcome"&&!S.visitor){render();setPlayLabel();needCheckin();return}if(SEGS[S.seg]==="advise"){render();setPlayLabel();if(S.adv&&S.adv.started&&!S.adv.done)advAsk(runTok);return}render();setPlayLabel();const tok=runTok;(async()=>{await say(T().say[SEGS[S.seg]],S.lang,SEGS[S.seg]);if(tok===runTok)await extraLines(SEGS[S.seg],tok)})()}
+$("playB").onclick=()=>{if(!S.visitor&&!$("auto").checked&&S.seg===0&&!showing){needCheckin();return}if(showing&&!paused){stopShow()}else{if(!showing&&S.seg>=SEGS.indexOf("book")){reset();S.seg=0}show(S.seg)}};
+$("next").onclick=()=>goTo(S.seg+1);$("prev").onclick=()=>goTo(S.seg-1);
+$("chap").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)goTo(+b.dataset.go)});
+$("lEn").onclick=()=>{S.lang="en";hush();applyLang()};$("lAr").onclick=()=>{S.lang="ar";hush();applyLang()};
+$("voice").onchange=e=>S.voice=e.target.value;
+$("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")goTo(S.seg+1);if(e.key==="ArrowLeft")goTo(S.seg-1);if(e.key===" "){e.preventDefault();$("playB").click()}});
+
+/* ---------- Q&A ---------- */
+const KB=`You are Mindvidia, the warm, smart, softly spoken host robot on the Mindware stand at GITEX Global 2026 (8–11 December, Dubai Exhibition Centre, Expo City Dubai; GITEX Summit 7 December at DWTC). The stand is "The AI Factory Live": one bilingual operations agent, one visitor decision, three views of the same AI request.
+Showcase pillars:
+1) Cybersecurity for AI, "Give the agent a badge": agent reads a permitted runbook, policy holds a ticket write for human approval, a pre-scripted request for a restricted synthetic file is denied and logged. NVIDIA OpenShell governs agent activity at runtime (announced 21 Oct 2026); NVIDIA data center design adds Vera CPUs and BlueField-4 with Sentry. TrendAI may join for an approved integration. Offer: Secure Agent Assessment (tool permissions, egress, monitoring, audit evidence, approval workflow).
+2) AI for Infrastructure, "Give the factory a power ceiling": visitor applies a simulated cooling constraint; agent recommends queuing a batch job to protect interactive response time. NVIDIA DSX brings compute, networking, storage, power and cooling together; DSX POD turns it into factory-built modules (partners target worldwide modular delivery in early 2027). Partners: an OEM, DDN, Keysight (network validation), a cooling partner. Offer: AI Factory Readiness Workshop (power and cooling, GPU sizing, storage, network validation, modular options).
+3) AI as a Service, "Give the workload a receipt": choose customer premises, in-country partner hosting or approved cloud; receipt shows latency, input/output tokens and an indicative price on a sample tariff. NVIDIA inference reference architecture, NIM and Nemotron on DGX Spark, Dynamo for multi-node serving. Offer: scoped managed inference pilot; reserved GPU capacity and managed business agents quoted separately.
+The live demo runs on a DGX Spark on the stand. Visitors leave with an AI Factory Passport (use case, placement, top constraint, one observation, QR to book). Government and banks -> Secure Agent Assessment; telcos and colocation -> AI Factory Readiness Workshop; enterprise AI teams -> Managed Inference Pilot. Optional sessions: Forensics Replay, The Gulf Heat Test, private AI Offtaker Clinic.
+Rules: reply in the same language as the visitor (Arabic or English), in 2–3 short spoken sentences (max 60 words), plain text, no lists or markdown. Never quote prices, delivery dates, stock or availability in the Gulf; offer a meeting with the team instead. Say clearly that rack power, cooling and tariffs on screen are simulated or samples. Do not invent customers or results. If unsure, invite them to the demo bench or the Passport desk.`;
+const FAQ=[[/colo|hosting|gpu ?as|gpuaas|capacity|rent|استضافة|سعة|تأجير/i,{en:"",ar:""},"services"],[/openshell|secur|agent|badge|أمن|وكيل/i,{en:"OpenShell governs what an AI agent can do at runtime: allowed reads pass, sensitive writes wait for human approval, and restricted requests are denied and logged. After GITEX we offer a Secure Agent Assessment.",ar:"يتحكم OpenShell بما يمكن للوكيل الذكي فعله أثناء التشغيل: القراءة المسموحة تمر، والكتابة الحساسة تنتظر موافقة بشرية، والطلبات المقيّدة تُرفض وتُسجَّل. وبعد جيتكس نقدم تقييم الوكيل الآمن."},"faq0"],
+[/dsx|cool|power|rack|infra|تبريد|طاقة|بنية/i,{en:"NVIDIA DSX designs compute, networking, storage, power and cooling as one factory, and DSX POD builds it as modules. Our AI Factory Readiness Workshop sizes it for your site with our partners.",ar:"يصمم NVIDIA DSX الحوسبة والشبكات والتخزين والطاقة والتبريد كمصنع واحد، ويحوّله DSX POD إلى وحدات جاهزة. وورشة جاهزية مصنع الذكاء الاصطناعي تحدد الحجم المناسب لموقعكم مع شركائنا."},"faq1"],
+[/price|cost|token|receipt|service|pilot|سعر|تكلفة|خدمة/i,{en:"Every request gets a receipt with latency, tokens and an indicative price. The tariff on screen is a sample; our team scopes real pricing in a managed inference pilot.",ar:"كل طلب يحصل على إيصال بزمن الاستجابة والرموز وسعر تقديري. التعرفة المعروضة نموذجية، ويحدد فريقنا التسعير الفعلي ضمن تجربة الاستدلال المُدار."},"faq2"],
+[/spark|demo|gpu|عرض/i,{en:"Everything you see runs on the DGX Spark right here on our demo bench. Our solution engineer can walk you through it.",ar:"كل ما ترونه يعمل على جهاز DGX Spark هنا على طاولة العرض، ويمكن لمهندس الحلول أن يشرحه لكم."},"faq3"],
+[/passport|book|meet|workshop|جواز|احجز|اجتماع|ورشة/i,{en:"Your AI Factory Passport records your scenario and books the right next meeting: a Secure Agent Assessment, an AI Factory Readiness Workshop, or a managed inference pilot.",ar:"يسجّل جواز سفر مصنع الذكاء الاصطناعي السيناريو الخاص بكم ويحجز الاجتماع المناسب: تقييم الوكيل الآمن، أو ورشة الجاهزية، أو تجربة الاستدلال المُدار."},"faq4"]];
+async function ask(q){q=q.trim();if(!q)return;if(SEGS[S.seg]==="advise"&&S.adv&&S.adv.started&&!S.adv.done){hush();return advVoice(q)}if(S.awaiting)return recordAnswer(q);runTok++;hush();const lang=/[\u0600-\u06FF]/.test(q)?"ar":"en";
+  cap.dir=lang==="ar"?"rtl":"ltr";cap.textContent="…";
+  if(sample){try{const r=await sample([{role:"user",content:KB+visitorCtx()+"\n\nVisitor says: "+q}],{modelTier:"quick",cache:false,onText:({text})=>{cap.textContent=text}});
+      if(r&&r.text){const ans=r.text.replace(/[*#_`]/g,"").trim();S.qa.push({q,a:ans});saveLead();await speakLive(ans,lang);return}}catch(e){if(e&&e.code==="not_granted")sample=null}}
+  const hit=FAQ.find(f=>f[0].test(q));S.qa.push({q,a:hit?hit[1][lang]:L[lang].fall});saveLead();
+  await say(hit?hit[1][lang]:L[lang].fall,lang,hit?hit[2]:"fall")}
+$("askF").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value;$("q").value="";ask(q)});
+
+/* ---------- live visitor mode ---------- */
+const SECKEYS=["gov","bank","telco","colo","cloud","ent"],OFFER_OF={gov:0,bank:0,telco:1,colo:1,cloud:2,ent:3};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+Object.assign(L.en,{sec:["Government","Banking & finance","Telecom","Colocation / data center","AI cloud / GPU provider","Enterprise"],
+ off:["Secure Agent Assessment","AI Factory Readiness Workshop","AI Capacity Sourcing Review","Managed Inference Pilot"],
+ ci:{k:"Visitor check-in",h:"Welcome! Tell Mindvidia who you are",name:"Full name",company:"Company",role:"Job title",sector:"Sector",email:"Work email (optional)",phone:"Mobile (optional)",consent:"I agree that Mindware may keep these details and contact me about this demo.",start:"Start my live demo",skip:"Continue without saving",req:"Please add your name, company and sector to start.",hi:"Visitor",newv:"New visitor",prompt:"Hello! Please check in on the screen so I can tailor the demo to you."},
+ greet:"Welcome, {n}! Lovely to have {c} with us. I'll tailor today's demo to you.",
+ b2:{f:["Visitor","Use case","Placement","Top constraint","Observation","Your answer","Next step"],next:"Recommended next step",qk:"Mindvidia asks",ans:"Tap the mic and answer, or type in the box under Mindvidia.",note:"Scan to save Mindware's contact card with your Passport. Details are stored only with your consent."}});
+Object.assign(L.ar,{sec:["جهة حكومية","البنوك والخدمات المالية","الاتصالات","الاستضافة المشتركة / مراكز البيانات","سحابة ذكاء اصطناعي / مزود GPU","مؤسسة"],
+ off:["تقييم الوكيل الآمن","ورشة جاهزية مصنع الذكاء الاصطناعي","مراجعة توريد سعة الذكاء الاصطناعي","تجربة الاستدلال المُدار"],
+ ci:{k:"تسجيل الزائر",h:"أهلاً بكم! عرّفوا ميندفيديا بأنفسكم",name:"الاسم الكامل",company:"الشركة",role:"المسمى الوظيفي",sector:"القطاع",email:"البريد الإلكتروني للعمل (اختياري)",phone:"رقم الجوال (اختياري)",consent:"أوافق على أن تحتفظ مايندوير بهذه البيانات وتتواصل معي بخصوص هذا العرض.",start:"ابدأ عرضي المباشر",skip:"المتابعة دون حفظ",req:"يرجى إدخال الاسم والشركة والقطاع للبدء.",hi:"الزائر",newv:"زائر جديد",prompt:"مرحباً! يرجى التسجيل على الشاشة لأصمم العرض لكم."},
+ greet:"أهلاً {n}! يسعدنا وجود {c} معنا، وسأصمم عرض اليوم خصيصاً لكم.",
+ b2:{f:["الزائر","حالة الاستخدام","مكان التشغيل","أهم قيد","ملاحظة","إجابتكم","الخطوة التالية"],next:"الخطوة التالية المقترحة",qk:"سؤال ميندفيديا",ans:"اضغطوا على الميكروفون وأجيبوا، أو اكتبوا في المربع أسفل ميندفيديا.",note:"امسحوا الرمز لحفظ بطاقة اتصال مايندوير مع جوازكم. لا تُحفظ البيانات إلا بموافقتكم."}});
+Object.assign(L.en.say,{hook_gov:"For government teams, the question is sovereignty: keeping data, models and agent decisions inside the country, with evidence for every action. Keep that in mind as we go.",
+ hook_bank:"For banks, every AI action needs a control and an audit trail, and every token needs a cost. Watch for both as we go.",
+ hook_telco:"For telcos, AI is a new service to sell. Watch how the same factory runs your own operations and serves your customers.",
+ hook_colo:"For data center operators, AI changes the rack: more power, liquid cooling and new tenants. Watch the infrastructure screen closely.",
+ hook_cloud:"For AI clouds and GPU providers, the business is capacity: utilisation, service levels and price per GPU-hour. Watch the receipt at the end.",
+ hook_ent:"For enterprise AI teams, the goal is moving from pilot to production, safely and at a known cost. Let's see how.",
+ q_gov:"One question before you go: which AI workloads must stay in-country, and who approves an agent's actions today?",
+ q_bank:"One question before you go: what is your cost per million tokens today, and which agent actions need human approval?",
+ q_telco:"One question before you go: will you sell AI capacity by GPU-hour, by token, or as managed services for your enterprise customers?",
+ q_colo:"One question before you go: how many megawatts of liquid-cooled capacity will you need in the next three years?",
+ q_cloud:"One question before you go: at what utilisation does your GPU capacity break even, and what service levels do your tenants expect?",
+ q_ent:"One question before you go: who will run your AI platform on day two? Your team, a partner, or a managed service?",
+ services:"Beyond this demo, the same workload can run on your own systems in colocation, as managed hosting, or as GPU as a Service, priced per rack, per cluster, or per GPU-hour.",
+ ack:"Thank you, I've added that to your Passport."});
+Object.assign(L.ar.say,{hook_gov:"بالنسبة للجهات الحكومية، السؤال هو السيادة: إبقاء البيانات والنماذج وقرارات الوكيل الذكي داخل الدولة، مع دليل على كل إجراء. لنتذكر ذلك خلال العرض.",
+ hook_bank:"بالنسبة للبنوك، كل إجراء للذكاء الاصطناعي يحتاج إلى ضابط رقابي وسجل تدقيق، وكل رمز له تكلفة. لنتابع الأمرين خلال العرض.",
+ hook_telco:"بالنسبة لشركات الاتصالات، الذكاء الاصطناعي خدمة جديدة للبيع. شاهدوا كيف يشغّل المصنع نفسه عملياتكم ويخدم عملاءكم.",
+ hook_colo:"بالنسبة لمشغلي مراكز البيانات، يغيّر الذكاء الاصطناعي شكل الخزانة: طاقة أعلى، وتبريد سائل، ومستأجرون جدد. تابعوا شاشة البنية التحتية عن قرب.",
+ hook_cloud:"بالنسبة لسحابات الذكاء الاصطناعي ومزودي وحدات GPU، العمل هو السعة: نسبة الاستخدام، ومستويات الخدمة، والسعر لكل ساعة GPU. تابعوا الإيصال في النهاية.",
+ hook_ent:"بالنسبة لفرق الذكاء الاصطناعي في المؤسسات، الهدف هو الانتقال من التجربة إلى الإنتاج بأمان وبتكلفة معروفة. لنرَ كيف.",
+ q_gov:"سؤال واحد قبل أن تغادروا: ما أعباء الذكاء الاصطناعي التي يجب أن تبقى داخل الدولة، ومن يوافق اليوم على إجراءات الوكيل الذكي؟",
+ q_bank:"سؤال واحد قبل أن تغادروا: ما تكلفتكم اليوم لكل مليون رمز، وما إجراءات الوكيل التي تحتاج إلى موافقة بشرية؟",
+ q_telco:"سؤال واحد قبل أن تغادروا: هل ستبيعون سعة الذكاء الاصطناعي بالساعة لكل GPU، أم بالرمز، أم كخدمات مُدارة لعملائكم من المؤسسات؟",
+ q_colo:"سؤال واحد قبل أن تغادروا: كم ميغاواط من السعة المبرّدة بالسوائل ستحتاجون خلال السنوات الثلاث القادمة؟",
+ q_cloud:"سؤال واحد قبل أن تغادروا: عند أي نسبة استخدام تبلغ سعة GPU لديكم نقطة التعادل، وما مستويات الخدمة التي يتوقعها مستأجروكم؟",
+ q_ent:"سؤال واحد قبل أن تغادروا: من سيشغّل منصة الذكاء الاصطناعي لديكم بعد الإطلاق: فريقكم، أم شريك، أم خدمة مُدارة؟",
+ services:"وبعيداً عن هذا العرض، يمكن تشغيل عبء العمل نفسه على أنظمتكم في مركز استضافة مشتركة، أو كاستضافة مُدارة، أو كوحدات GPU كخدمة، بتسعير لكل خزانة أو لكل مجموعة أو لكل ساعة GPU.",
+ ack:"شكراً لكم، أضفت ذلك إلى جوازكم."});
+FAQ[0][1]={en:L.en.say.services,ar:L.ar.say.services};
+const KB2=`
+Additional services: Mindware also supplies the same NVIDIA factory as three commercial models: Colocation (customer-owned DGX or HGX systems in a partner data center with high-density power and liquid cooling, typically priced per kW and rack), Managed Hosting (dedicated clusters run by partners in-country under one SLA, typically priced per cluster per month) and GPU as a Service (reserved or on-demand in-country GPU capacity with managed inference endpoints, typically priced per GPU-hour or token). These are typical structures, never quotes. Offers: Secure Agent Assessment (government, banks), AI Factory Readiness Workshop (telcos, colocation), AI Capacity Sourcing Review (AI clouds, GPU buyers; compares owned, colocated, hosted and GPUaaS cost over 36 months), Managed Inference Pilot (enterprise AI teams).
+An Advisor session (Advise tab) runs twelve qualification questions and produces an indicative sizing and bill of quantities; invite serious buyers to it.
+Be a live host: answer, then when natural ask one short discovery question about workloads, residency, cost per token or GPU-hour, operating model, capacity in megawatts, or service levels.`;
+const CFG={name:"Ehab Adel",title:"Director, Cybersecurity & AI Factory",org:"Mindware",phone:"",email:"e.adel@mindware.net",web:""};
+try{Object.assign(CFG,JSON.parse(localStorage.getItem("mv_contact")||"{}"))}catch(e){}
+let db=null,mcp=null,leadsCache=null,leadsSub=false,leadsMsg="",drwOpen=false,dbErr=false;
+const secName=(k,lg=S.lang)=>{const i=SECKEYS.indexOf(k);return i<0?"":L[lg].sec[i]};
+function visitorCtx(){const v=S.visitor;if(!v||v.anon)return KB2;
+  return KB2+`\nYou are talking live with ${v.name}${v.role?" ("+v.role+")":""} from ${v.company}, sector: ${secName(v.sector,"en")}. Recommended next step: ${S.offer>=0?L.en.off[S.offer]:L.en.off[OFFER_OF[v.sector]]}. Tailor examples to that sector and use their first name now and then.`}
+function welcomeHTML(t){const v=S.visitor;
+  if(!v)return `<span class="k">${t.ci.k}</span><h2>${t.ci.h}</h2>
+  <form id="ciF" class="ci" novalidate>
+   <label>${t.ci.name}<input id="ciN" autocomplete="off"></label>
+   <label>${t.ci.company}<input id="ciC" autocomplete="off"></label>
+   <label>${t.ci.role}<input id="ciR" autocomplete="off"></label>
+   <label>${t.ci.sector}<select id="ciS"><option value="">—</option>${SECKEYS.map((k,i)=>`<option value="${k}">${t.sec[i]}</option>`).join("")}</select></label>
+   <label>${t.ci.email}<input id="ciE" type="email" autocomplete="off"></label>
+   <label>${t.ci.phone}<input id="ciP" type="tel" autocomplete="off"></label>
+   <label class="full chk"><input type="checkbox" id="ciK"><span>${t.ci.consent}</span></label>
+   <div class="full opts"><button class="go" type="submit">${t.ci.start}</button><button class="go" type="submit" data-mode="adv">${ADVT[S.lang].start}</button><button type="button" data-act="anon">${t.ci.skip}</button><button type="button" data-act="intro">${t.introBtn}</button></div>
+   <div class="full msg" id="ciM" aria-live="polite"></div></form>`;
+  return `<div class="vis">${t.ci.hi}: <b>${esc(v.anon?"—":v.name)}</b>${v.anon?"":` · ${esc(v.company)} · ${secName(v.sector)}`}<button data-act="newv">${t.ci.newv}</button></div>
+  <span class="k">${t.w.k}</span><h2>${t.w.h}</h2><div class="grid3">${t.w.p.map(p=>`<div class="card"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("")}</div><div class="opts"><button data-act="intro">${t.introBtn}</button></div>`}
+function bookHTML(t){const v=S.visitor,live=v&&!v.anon,b=t.b2;
+  const obs=S.dec===null?t.b.none:(S.dec?t.b.obsA:t.b.obsR)+(S.queued?` ${t.b.obsQ}`:"");
+  const f=[live?`${esc(v.name)} · ${esc(v.company)}`:t.b.none,S.sc<0?t.b.none:t.c.sc[S.sc],S.pc<0?t.b.none:t.c.pc[S.pc],constraint(),obs,S.answer?esc(S.answer):t.b.none,S.offer<0?t.b.none:t.off[S.offer]];
+  const qk=live?`<div class="card"><b>${b.qk}</b><span>${t.say["q_"+v.sector]}</span>${S.answer?"":`<div class="ansb" style="margin-top:8px">${dict?`<button class="go mic" data-act="ansmic" aria-label="Answer by voice">🎙</button>`:""}<span class="note">${b.ans}</span></div>`}</div>`:"";
+  return `<span class="k">${t.b.k}</span><h2>${t.b.h}</h2>${qk}<p>${b.next}</p><div class="opts">${pill(t.off,S.offer,"sector")}</div><div class="opts"><button class="go" data-act="advgo">${ADVT[S.lang].go}</button></div>
+  <div class="pass"><dl>${b.f.map((x,i)=>`<dt>${x}</dt><dd>${f[i]}</dd>`).join("")}</dl><div id="qr" role="img" aria-label="QR code: Mindware contact card with your Passport"></div></div><p class="note">${b.note}</p>`}
+function vcard(){const e=L.en,c=CFG,v=S.visitor,ve=x=>String(x||"").replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/([,;])/g,"\\$1");
+  const parts=String(c.name||"Mindware").trim().split(/\s+/),last=parts.length>1?parts.pop():"",first=parts.join(" ");
+  const note=`AI Factory Passport, GITEX Global 2026.`+(v&&!v.anon?` Visitor: ${v.name}, ${v.company}.`:"")+(S.sc>=0?` Use case: ${e.c.sc[S.sc]}.`:"")+(S.pc>=0?` Placement: ${e.c.pc[S.pc]}.`:"")+` Constraint: ${e.o.co[S.cool]}, ${S.ceil} kW.`+(S.offer>=0?` Next step: ${e.off[S.offer]}.`:"")+(S.bom?` Blueprint: ${S.bom.gpus} GPUs, ${S.bom.platform}, ${S.bom.dep}; indicative investment ${usdS(S.bom.capex*.9)}-${usdS(S.bom.capex*1.15)}.`:"");
+  const L2=["BEGIN:VCARD","VERSION:3.0",`N:${ve(last)};${ve(first)};;;`,`FN:${ve(c.name||"Mindware")}`,`ORG:${ve(c.org||"Mindware")}`];
+  if(c.title)L2.push(`TITLE:${ve(c.title)}`);if(c.phone)L2.push(`TEL;TYPE=WORK,CELL:${ve(c.phone)}`);if(c.email)L2.push(`EMAIL;TYPE=WORK:${ve(c.email)}`);if(c.web)L2.push(`URL:${ve(c.web)}`);
+  L2.push(`NOTE:${ve(note)}`,"END:VCARD");return L2.join("\r\n")}
+function needCheckin(){runTok++;showing=false;S.seg=0;render();setPlayLabel();const m=$("ciM");if(m)m.textContent=T().ci.req;const n=$("ciN");if(n)n.focus();cap.dir=S.lang==="ar"?"rtl":"ltr";cap.textContent=T().ci.prompt}
+panel.addEventListener("submit",e=>{if(e.target.id!=="ciF")return;e.preventDefault();const mode=e.submitter&&e.submitter.dataset?e.submitter.dataset.mode:"";const g=id=>($(id).value||"").trim();
+  const v={name:g("ciN"),company:g("ciC"),role:g("ciR"),sector:$("ciS").value,email:g("ciE"),phone:g("ciP"),consent:$("ciK").checked};
+  if(!v.name||!v.company||!v.sector){$("ciM").textContent=T().ci.req;return}
+  v.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);v.lang=S.lang;v.createdAt=new Date().toISOString();
+  hush();S.visitor=v;reset();S.offer=OFFER_OF[v.sector];saveLead();S.seg=0;render();
+  (async()=>{const tok=++runTok;await speakLive(T().greet.replace("{n}",v.name.split(/\s+/)[0]).replace("{c}",v.company),S.lang);if(tok===runTok){mode==="adv"?advStart():show(0)}})()});
+panel.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="anon"){hush();S.visitor={anon:true};reset();show(0)}
+  if(a==="newv"){runTok++;showing=false;hush();S.visitor=null;reset();S.seg=0;render();setPlayLabel();cap.textContent=T().ci.prompt}
+  if(a==="ansmic"){const m=$("mic");if(m&&!m.hidden)m.click();else $("q").focus()}});
+async function extraLines(k,tok){const v=S.visitor,live=v&&!v.anon;
+  if(k==="welcome"&&live)await say(T().say["hook_"+v.sector],S.lang,"hook_"+v.sector);
+  if(k==="meter"){if(tok!==runTok)return;await say(T().say.services,S.lang,"services")}
+  if(k==="book"&&live){if(S.offer<0)S.offer=OFFER_OF[v.sector];render();await say(T().say["q_"+v.sector],S.lang,"q_"+v.sector);if(tok!==runTok)return;S.awaiting=!S.answer;render()}}
+async function recordAnswer(q){S.awaiting=false;S.answer=q.slice(0,600);render();saveLead();const lang=/[\u0600-\u06FF]/.test(q)?"ar":S.lang;
+  if(sample&&S.visitor&&!S.visitor.anon){try{cap.textContent="…";const r=await sample([{role:"user",content:KB+visitorCtx()+`\n\nThe visitor just answered your discovery question ("${T().say["q_"+S.visitor.sector]}") with: "${q}". Reply in at most two short spoken sentences: thank them by first name, reflect one specific point they made, and confirm the recommended next step (${L[lang].off[S.offer>=0?S.offer:0]}) is on their Passport. Plain text, same language as the visitor.`}],{modelTier:"quick",cache:false});
+    if(r&&r.text){await speakLive(r.text.replace(/[*#_`]/g,"").trim(),lang);return}}catch(e){}}
+  await say(L[lang].say.ack,lang,"ack")}
+function b64Blob(b64,type){const bin=atob(b64.replace(/^data:[^,]+,/,"").replace(/\s/g,""));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:type||"audio/wav"})}
+function findAudio(o,d=0){if(!o||d>7)return null;if(typeof o==="string"){return o.startsWith("data:audio")?{b64:o,mime:o.slice(5,o.indexOf(";"))}:null}
+  if(typeof o!=="object")return null;
+  if(o.type==="audio"&&typeof o.data==="string")return{b64:o.data,mime:o.mimeType||o.mime_type||"audio/wav"};
+  for(const[k,v] of Object.entries(o)){if(typeof v==="string"&&v.length>400&&/base64|audio_?data|audio_?content|^audio$|^data$/i.test(k))return{b64:v,mime:o.content_type||o.contentType||o.mimeType||o.mime_type||"audio/wav"}}
+  for(const v of Object.values(o)){const r=findAudio(v,d+1);if(r)return r}return null}
+async function spekoAudio(text,lang){if(!mcp)throw new Error("no mcp");
+  const input={body:{text:text.slice(0,1500),intent:{language:lang},voice:"en-US-AvaMultilingualNeural",model:"DragonHDLatestNeural",constraints:{allowedProviders:{tts:["azure"]}}}};
+  const call=typeof mcp.callTool==="function"?mcp.callTool("Speko","audio_synthesize",input):mcp.server("Speko").then(s=>s.audio_synthesize(input));
+  const res=await Promise.race([call,new Promise((_,rj)=>setTimeout(()=>rj(new Error("timeout")),12000))]);
+  const a=findAudio(res&&res.payload)||findAudio(res);if(!a)throw new Error("no audio");return URL.createObjectURL(b64Blob(a.b64,a.mime))}
+async function speakLive(text,lang=S.lang){const id=++talkId;cap.textContent=text;cap.dir=lang==="ar"?"rtl":"ltr";
+  if(mcp){try{const url=await spekoAudio(text,lang);if(id!==talkId)return;try{await playClip(url,id)}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}return}catch(e){if(id!==talkId)return}}
+  await say(text,lang)}
+function leadData(){const v=S.visitor,e=L.en;return{id:v.id,name:v.name,company:v.company,role:v.role||"",sector:secName(v.sector,"en"),email:v.email||"",phone:v.phone||"",consent:true,lang:v.lang,createdAt:v.createdAt,updatedAt:new Date().toISOString(),
+  useCase:S.sc>=0?e.c.sc[S.sc]:"",placement:S.pc>=0?e.c.pc[S.pc]:"",constraint:`${e.o.co[S.cool]}, ${S.ceil} kW`,ticket:S.dec===null?"":S.dec?"approved":"rejected",batchQueued:!!S.queued,nextStep:S.offer>=0?e.off[S.offer]:"",answer:S.answer||"",qa:(S.qa||[]).slice(-6),advisor:S.adv&&S.adv.started?{answers:ADV.map((x,i)=>x.en[1][S.adv.a[i]]||""),notes:S.adv.notes.filter(Boolean)}:null,blueprint:S.bom?{platform:S.bom.platform,gpus:S.bom.gpus,itkw:S.bom.itkw,storTB:S.bom.storTB,deployment:S.bom.dep,capexLow:Math.round(S.bom.capex*.9),capexHigh:Math.round(S.bom.capex*1.15),annual:Math.round(S.bom.annual),tco3:Math.round(S.bom.tco3)}:null}}
+let saveT=null,saving=false,saveAgain=false;
+function saveLead(){if(!S.visitor||S.visitor.anon||!S.visitor.consent)return;clearTimeout(saveT);saveT=setTimeout(doSave,700)}
+function localLeads(){try{return JSON.parse(localStorage.getItem("mv_leads")||"{}")}catch(e){return{}}}
+async function doSave(){if(!S.visitor||S.visitor.anon)return;if(saving){saveAgain=true;return}saving=true;const d=leadData();
+  try{const all=localLeads();all[d.id]=d;localStorage.setItem("mv_leads",JSON.stringify(all))}catch(e){}
+  try{if(db){await db.doc("leads/"+d.id).set(d);dbErr=false}}catch(e){dbErr=true}
+  saving=false;if(saveAgain){saveAgain=false;doSave()}if(drwOpen)renderTeam()}
+function subLeads(){if(!db||leadsSub)return;leadsSub=true;const tm=setTimeout(()=>{if(!leadsCache){leadsMsg="Loading timed out; showing leads saved on this laptop.";renderTeam()}},10000);
+  try{db.collection("leads").orderBy("updatedAt","desc").limit(500).onSnapshot(snap=>{clearTimeout(tm);const docs=snap&&(snap.docs||snap);leadsCache=(Array.isArray(docs)?docs:[]).map(d=>d&&typeof d.data==="function"?d.data():(d&&d.data&&typeof d.data==="object"?d.data:d));leadsMsg="";if(drwOpen)renderTeam()},()=>{clearTimeout(tm);leadsMsg="Could not load the shared list; showing leads saved on this laptop.";if(drwOpen)renderTeam()})}catch(e){clearTimeout(tm);leadsMsg="Showing leads saved on this laptop."}}
+function leadRows(){const m=new Map();Object.values(localLeads()).forEach(r=>m.set(r.id,r));(leadsCache||[]).forEach(r=>r&&r.id&&m.set(r.id,r));return[...m.values()].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)))}
+function csv(rows){const H=["Date","Name","Company","Job title","Sector","Email","Mobile","Language","Use case","Placement","Constraint","Ticket write","Next step","Answer","Questions asked","Platform","GPUs","Deployment","Investment low (USD)","Investment high (USD)","Annual (USD)","3-year total (USD)","Advisor answers"];
+  const q=x=>`"${String(x??"").replace(/"/g,'""')}"`;return[H.map(q).join(",")].concat(rows.map(r=>[r.createdAt,r.name,r.company,r.role,r.sector,r.email,r.phone,r.lang,r.useCase,r.placement,r.constraint,r.ticket,r.nextStep,r.answer,(r.qa||[]).map(x=>x.q).join(" | "),r.blueprint?r.blueprint.platform:"",r.blueprint?r.blueprint.gpus:"",r.blueprint?r.blueprint.deployment:"",r.blueprint?r.blueprint.capexLow:"",r.blueprint?r.blueprint.capexHigh:"",r.blueprint?r.blueprint.annual:"",r.blueprint?r.blueprint.tco3:"",r.advisor?r.advisor.answers.join(" | "):""].map(q).join(","))).join("\n")}
+function renderTeam(){const rows=leadRows(),dk=x=>{const t=new Date(x);return isNaN(t)?"":t.toDateString()},today=new Date().toDateString(),nT=rows.filter(r=>dk(r.createdAt)===today).length,d=$("drw"),tf=x=>{const t=new Date(x);return isNaN(t)?"":t.toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})};
+  d.innerHTML=`<div class="row2"><h3>Team panel</h3><button data-t="close">Close</button></div>
+  <div class="row2"><span><b>${rows.length}</b> ${rows.length===1?"lead":"leads"} · <b>${nT}</b> today</span><button class="go" data-t="csv">Copy all as CSV</button></div>
+  <p class="note" id="tMsg">${esc(leadsMsg||(db&&!dbErr?"Leads are saved to this artifact's private database and on this laptop.":"Leads are saved on this laptop only. Open the page signed in to Claude to save them to the shared list."))}</p>
+  <div class="scroll"><table><thead><tr><th>Time</th><th>Name</th><th>Company</th><th>Sector</th><th>Next step</th></tr></thead><tbody>${rows.slice(0,80).map(r=>`<tr><td>${esc(tf(r.createdAt))}</td><td>${esc(r.name)}${r.email?`<br><span class="note">${esc(r.email)}</span>`:""}</td><td>${esc(r.company)}</td><td>${esc(r.sector)}</td><td>${esc(r.nextStep)}${r.blueprint?`<br><span class="note">${esc(r.blueprint.gpus+" GPUs · "+usdS(r.blueprint.capexLow)+"–"+usdS(r.blueprint.capexHigh))}</span>`:""}</td></tr>`).join("")||`<tr><td colspan="5" class="note">No visitors yet. Leads appear here after a visitor checks in with consent.</td></tr>`}</tbody></table></div>
+  <h3>Contact card in the QR</h3><div class="grid">${[["name","Name"],["title","Job title"],["org","Company"],["phone","Mobile (e.g. +9715…)"],["email","Email"],["web","Website (https://…)"]].map(([k,l])=>`<label>${l}<input data-c="${k}" value="${esc(CFG[k])}"></label>`).join("")}</div>
+  <div class="row2"><span class="note">Visitors' phones save this contact, with their Passport in the notes.</span><button class="go" data-t="savec">Save contact</button></div>
+  <h3>Rate card for the advisor BOQ (USD)</h3><p class="note">Defaults are list-price references and placeholders. Replace them with Mindware pricing; every new blueprint uses these values.</p>
+  <div class="grid">${Object.keys(RATES_DEF).map(k=>`<label>${esc(RATE_LBL[k])}<input data-r="${k}" inputmode="decimal" value="${esc(RATES[k])}"></label>`).join("")}</div>
+  <div class="row2"><button data-t="resetr">Restore defaults</button><button class="go" data-t="saver">Save rate card</button></div>`}
+$("teamB").onclick=()=>{drwOpen=!drwOpen;$("drw").classList.toggle("open",drwOpen);if(drwOpen){subLeads();renderTeam()}};
+$("drw").addEventListener("click",async e=>{const b=e.target.closest("[data-t]");if(!b)return;const t=b.dataset.t;
+  if(t==="close"){drwOpen=false;$("drw").classList.remove("open")}
+  if(t==="csv"){const rows=leadRows();try{await navigator.clipboard.writeText(csv(rows));$("tMsg").textContent=`Copied ${rows.length} leads. Paste into Excel.`}catch(err){$("tMsg").textContent="Copy was blocked by the browser; try again."}}
+  if(t==="saver"||t==="resetr"){if(t==="resetr")Object.assign(RATES,RATES_DEF);else $("drw").querySelectorAll("[data-r]").forEach(i=>{const n=parseFloat(i.value);if(isFinite(n)&&n>=0)RATES[i.dataset.r]=n});
+    try{localStorage.setItem("mv_rates",JSON.stringify(RATES))}catch(err){}try{if(db)await db.doc("config/rates").set({...RATES})}catch(err){}
+    if(S.adv&&S.adv.done){S.bom=sizeIt();render()}renderTeam();$("tMsg").textContent="Rate card saved.";return}
+  if(t==="savec"){$("drw").querySelectorAll("[data-c]").forEach(i=>CFG[i.dataset.c]=i.value.trim());try{localStorage.setItem("mv_contact",JSON.stringify(CFG))}catch(err){}
+    try{if(db)await db.doc("config/contact").set({...CFG})}catch(err){}$("tMsg").textContent="Contact card saved.";if(SEGS[S.seg]==="book")drawQR()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&drwOpen){drwOpen=false;$("drw").classList.remove("open")}});
+
+/* ---------- advisor session: qualification, sizing, BOQ ---------- */
+const PILLARS={en:["Use case and scale","AI for Infrastructure","Cybersecurity for AI","AI as a Service"],ar:["حالة الاستخدام والحجم","الذكاء الاصطناعي للبنية التحتية","الأمن السيبراني للذكاء الاصطناعي","الذكاء الاصطناعي كخدمة"]};
+const ADV=[
+ {p:0,en:["Let's start with the business outcome. What is the primary AI workload you need this platform to deliver?",["Internal copilots and knowledge assistants","Customer-facing AI services","Agentic automation of operations","Sovereign AI cloud or GPU resale","Model training and research"]],
+      ar:["لنبدأ بالنتيجة المرجوّة للأعمال. ما عبء العمل الأساسي الذي يجب أن تقدّمه هذه المنصة؟",["مساعدات داخلية وإدارة المعرفة","خدمات ذكاء اصطناعي للعملاء","أتمتة العمليات بالوكلاء الأذكياء","سحابة ذكاء اصطناعي سيادية أو إعادة بيع GPU","تدريب النماذج والبحث"]]},
+ {p:0,en:["Which class of model will carry that workload in production?",["Small, up to 13B parameters","Medium, 30 to 70B","Large, 100 to 400B","Frontier mixture-of-experts, above 400B"]],
+      ar:["ما فئة النموذج التي ستحمل هذا العبء في بيئة الإنتاج؟",["صغير، حتى 13 مليار معامل","متوسط، من 30 إلى 70 مليار","كبير، من 100 إلى 400 مليار","نموذج متقدم بمزيج الخبراء، أكثر من 400 مليار"]]},
+ {p:0,en:["How many people or systems will use it at peak in the first year?",["Up to 100","100 to 1,000","1,000 to 10,000","Over 10,000 or public-facing"]],
+      ar:["كم عدد المستخدمين أو الأنظمة التي ستستخدم المنصة في ذروة السنة الأولى؟",["حتى 100","من 100 إلى 1,000","من 1,000 إلى 10,000","أكثر من 10,000 أو خدمة عامة"]]},
+ {p:0,en:["Beyond inference, will you adapt or train models on your own data?",["Inference only","Inference plus fine-tuning","Training at scale"]],
+      ar:["إلى جانب الاستدلال، هل ستكيّفون النماذج أو تدرّبونها على بياناتكم؟",["استدلال فقط","استدلال مع ضبط دقيق","تدريب على نطاق واسع"]]},
+ {p:1,en:["Where must the platform run, considering data residency and ownership?",["Our own data center","Colocation in-country","Managed hosting by a partner","GPU as a Service","Hybrid"]],
+      ar:["أين يجب أن تعمل المنصة، مع مراعاة سيادة البيانات والملكية؟",["مركز بياناتنا الخاص","استضافة مشتركة داخل الدولة","استضافة مُدارة لدى شريك","وحدات GPU كخدمة","نموذج هجين"]]},
+ {p:1,en:["What power density can your facility deliver per rack today?",["Under 15 kW, air-cooled","15 to 40 kW","40 to 100 kW","Over 100 kW, liquid-ready","Not sure yet"]],
+      ar:["ما كثافة الطاقة التي يوفرها مرفقكم لكل خزانة اليوم؟",["أقل من 15 كيلوواط بتبريد هوائي","من 15 إلى 40 كيلوواط","من 40 إلى 100 كيلوواط","أكثر من 100 كيلوواط وجاهز للتبريد السائل","غير متأكد بعد"]]},
+ {p:1,en:["How much enterprise data will feed retrieval, fine-tuning or training?",["Under 10 TB","10 to 100 TB","100 TB to 1 PB","Over 1 PB"]],
+      ar:["ما حجم بيانات المؤسسة التي ستغذّي الاسترجاع أو الضبط الدقيق أو التدريب؟",["أقل من 10 تيرابايت","من 10 إلى 100 تيرابايت","من 100 تيرابايت إلى 1 بيتابايت","أكثر من 1 بيتابايت"]]},
+ {p:1,en:["When do you need the first production workload live?",["Within 3 months","3 to 6 months","6 to 12 months","Beyond 12 months"]],
+      ar:["متى تحتاجون إلى تشغيل أول عبء عمل في الإنتاج؟",["خلال 3 أشهر","من 3 إلى 6 أشهر","من 6 إلى 12 شهراً","بعد أكثر من 12 شهراً"]]},
+ {p:2,en:["Which regulatory regime governs this data?",["Government or critical national infrastructure","Regulated financial services","Healthcare or personal data","General enterprise"]],
+      ar:["ما الإطار التنظيمي الذي يحكم هذه البيانات؟",["جهة حكومية أو بنية تحتية وطنية حيوية","خدمات مالية خاضعة للتنظيم","رعاية صحية أو بيانات شخصية","مؤسسة عامة"]]},
+ {p:2,en:["How much autonomy will your AI agents have over business systems?",["Read-only assistants","Agents that act with human approval","Autonomous agents"]],
+      ar:["ما مستوى استقلالية وكلائكم الأذكياء على أنظمة الأعمال؟",["مساعدات للقراءة فقط","وكلاء يتصرفون بموافقة بشرية","وكلاء مستقلون"]]},
+ {p:2,en:["How mature are your security operations today?",["24/7 SOC with SIEM","Partial monitoring","No SOC yet"]],
+      ar:["ما مدى نضج عمليات الأمن لديكم اليوم؟",["مركز عمليات أمنية على مدار الساعة مع SIEM","مراقبة جزئية","لا يوجد مركز عمليات أمنية بعد"]]},
+ {p:3,en:["Finally, how do you prefer to own and run the platform?",["Own and operate, capex","Co-managed with Mindware partners","Fully managed service, opex","Pay per use, by GPU-hour or token"]],
+      ar:["أخيراً، كيف تفضّلون امتلاك المنصة وتشغيلها؟",["امتلاك وتشغيل ذاتي، نفقات رأسمالية","إدارة مشتركة مع شركاء مايندوير","خدمة مُدارة بالكامل، نفقات تشغيلية","الدفع حسب الاستخدام، بساعة GPU أو بالرمز"]]}];
+const ADVS={en:["Workload","Model class","Peak users","Training","Deployment","Rack power","Data volume","Go-live","Regulation","Agent autonomy","Security operations","Operating model"],ar:["عبء العمل","فئة النموذج","المستخدمون في الذروة","التدريب","نموذج النشر","طاقة الخزانة","حجم البيانات","موعد الإطلاق","الإطار التنظيمي","استقلالية الوكلاء","عمليات الأمن","نموذج التشغيل"]};
+const DEPN={en:["On-premises","In-country colocation","Managed hosting","GPU as a Service","Hybrid"],ar:["داخل مقر العميل","استضافة مشتركة داخل الدولة","استضافة مُدارة","وحدات GPU كخدمة","نموذج هجين"]};
+const ADVT={en:{k:"Advisor session",start:"Start advisor session",startH:"Design your AI factory with Mindvidia",startP:"Twelve qualification questions across Cybersecurity for AI, AI for Infrastructure and AI as a Service, with live advice after each answer, then an indicative sizing and bill of quantities.",
+  intro:"Let's design your AI factory together. I'll ask twelve questions across our three pillars, give you my advice as we go, and finish with an indicative sizing and bill of quantities.",
+  outro:"Here is your indicative blueprint and bill of quantities. These are budgetary figures; our solution architects will validate the design with you before any quotation.",
+  q:"Question",of:"of",back:"Back",voice:"Tap an answer, or tap the mic and say it.",adv:"Mindvidia's advice",think:"Thinking about your answer…",unclear:"I didn't catch which option that was. Please tap one of the answers.",
+  bh:"Your indicative AI factory blueprint",stats:["Platform","GPUs","Est. IT load","Storage","Deployment"],cols:["Pillar","Item","Qty","Unit price","Total"],capex:"One-time investment",annual:"Annual run-rate",tco:"3-year total cost",gpuaas:"Same capacity as GPU as a Service, 3 years",notes:"Advisor notes",
+  disc:"Budgetary estimate for discussion only, not a quotation. List-price references and placeholders; final design, pricing, availability and delivery are confirmed by Mindware after a solution workshop. Prices exclude VAT, shipping and facility works.",
+  copy:"Copy BOQ as CSV",restart:"Restart advisor",go:"Continue to advisor session",copied:"BOQ copied. Paste into Excel.",answers:"Your answers"},
+ ar:{k:"جلسة استشارية",start:"ابدأ الجلسة الاستشارية",startH:"صمّموا مصنع الذكاء الاصطناعي مع ميندفيديا",startP:"اثنا عشر سؤالاً تأهيلياً عبر الأمن السيبراني للذكاء الاصطناعي، والذكاء الاصطناعي للبنية التحتية، والذكاء الاصطناعي كخدمة، مع نصيحة مباشرة بعد كل إجابة، ثم تقدير أولي للحجم وجدول كميات مبدئي.",
+  intro:"لنصمم مصنع الذكاء الاصطناعي الخاص بكم معاً. سأطرح اثني عشر سؤالاً عبر ركائزنا الثلاث، وأقدّم لكم نصيحتي خلال ذلك، ثم أختم بتقدير أولي للحجم وجدول كميات مبدئي.",
+  outro:"إليكم المخطط الأولي وجدول الكميات المبدئي. هذه أرقام تقديرية للميزانية، وسيراجع مهندسو الحلول لدينا التصميم معكم قبل أي عرض سعر.",
+  q:"السؤال",of:"من",back:"رجوع",voice:"اضغطوا على إجابة، أو اضغطوا على الميكروفون وقولوها.",adv:"نصيحة ميندفيديا",think:"أفكر في إجابتكم…",unclear:"لم أتمكن من تحديد الخيار. يرجى الضغط على إحدى الإجابات.",
+  bh:"المخطط الأولي لمصنع الذكاء الاصطناعي",stats:["المنصة","وحدات GPU","الحمل التقني المقدّر","التخزين","نموذج النشر"],cols:["الركيزة","البند","الكمية","سعر الوحدة","الإجمالي"],capex:"الاستثمار لمرة واحدة",annual:"التكلفة السنوية",tco:"التكلفة الإجمالية لثلاث سنوات",gpuaas:"السعة نفسها كوحدات GPU كخدمة لثلاث سنوات",notes:"ملاحظات المستشار",
+  disc:"تقدير للميزانية لأغراض النقاش فقط وليس عرض سعر. يعتمد على أسعار قائمة مرجعية وقيم افتراضية؛ وتؤكد مايندوير التصميم والتسعير والتوفر والتسليم بعد ورشة حلول. الأسعار لا تشمل ضريبة القيمة المضافة والشحن وأعمال المرفق.",
+  copy:"نسخ جدول الكميات CSV",restart:"إعادة الجلسة",go:"المتابعة إلى الجلسة الاستشارية",copied:"تم نسخ جدول الكميات. الصقوه في Excel.",answers:"إجاباتكم"}};
+const RATES_DEF={hgx:480000,nvl72:4000000,rtx:150000,spark:4000,storTB:400,storSvc:15,fabric:60000,fabricE:30000,optic:1500,mgmt:15000,nvaie:4500,deployPct:8,colo:200,coman:10,fullman:15,gpuB:4.5,gpuR:1.8,
+ assess:25000,guard:45000,siem:80000,msoc:120000,ndr:60000,cyberrec:300,pam:30000,appr:30000,keysight:35000,facility:40000,onboard:30000};
+const RATE_LBL={hgx:"HGX B300 8-GPU server",nvl72:"GB300 NVL72 rack",rtx:"8x RTX PRO 6000 server",spark:"DGX Spark",storTB:"AI storage per usable TB",storSvc:"Managed storage per TB per month",fabric:"800G fabric switch",fabricE:"400G Ethernet switch (RTX PRO clusters)",optic:"Optics and cables per GPU",mgmt:"Management/front-end switch",nvaie:"NVIDIA AI Enterprise per GPU per year",deployPct:"Design and deployment, % of hardware",colo:"Colocation per kW per month",coman:"Co-managed ops, % of capex per year",fullman:"Fully managed ops, % of capex per year",gpuB:"GPUaaS B300-class per GPU-hour",gpuR:"GPUaaS RTX PRO-class per GPU-hour",assess:"Secure Agent Assessment",guard:"Agent runtime guardrails implementation",siem:"SIEM integration of AI telemetry",msoc:"Managed SOC per year",ndr:"NDR for the AI fabric",cyberrec:"Cyber recovery per protected TB",pam:"Privileged access and MFA for agents",appr:"Approval and audit workflow",keysight:"Network validation (Keysight)",facility:"Facility readiness assessment",onboard:"GPUaaS onboarding and integration"};
+const RATES={...RATES_DEF};try{Object.assign(RATES,JSON.parse(localStorage.getItem("mv_rates")||"{}"))}catch(e){}
+const usd=n=>"$"+Math.round(n).toLocaleString("en-US"),usdS=n=>n>=1e6?"$"+(n/1e6).toFixed(2)+"M":n>=1e3?"$"+Math.round(n/1e3)+"K":"$"+Math.round(n),aed=n=>"AED "+(n*3.6725>=1e6?(n*3.6725/1e6).toFixed(2)+"M":Math.round(n*3.6725/1e3)+"K");
+function newAdv(){return{i:0,a:Array(ADV.length).fill(-1),notes:[],done:false,started:false,advice:"",log:[]}}
+function sizeIt(){const A=S.adv.a.map(x=>Math.max(0,x)),R=RATES;
+  const[obj,model,users,work,dep,pow,data,time,reg,auto,soc,op]=A;const notes=[];
+  const mem=[16,80,450,800][model],streams=[10,80,600,2000][users]*(obj===1?1.3:1);
+  const rtxOK=model<=1&&work!==2&&obj!==3&&obj!==4;let type="b300",gpus=0;
+  if(rtxOK){const g=Math.ceil(mem*1.3/96),r=Math.max(1,Math.ceil(streams/[48,16][model]));const n=g*(r+1)+(work===1?Math.max(4,Math.ceil(g*(r+1)*.25)):0);if(n<=32){type="rtx";gpus=n}}
+  if(type!=="rtx"){const g=Math.ceil(mem*1.3/288),r=Math.max(1,Math.ceil(streams/[128,64,40,24][model]));gpus=g*(r+(obj===4?0:1));
+    if(work===1)gpus+=Math.max(8,Math.ceil(gpus*.25));if(work===2)gpus+=Math.max(32,gpus);if(obj===4)gpus=Math.max(gpus,16);if(obj===3)gpus=Math.max(gpus,64)}
+  const rackKW=[12,30,70,130,40][pow];let unitKW,units,platform,unitPrice,unitName;
+  if(type==="rtx"){units=Math.ceil(gpus/8);gpus=units*8;unitKW=6.5;platform="NVIDIA RTX PRO 6000 Blackwell servers";unitPrice=R.rtx;unitName="Server, 8x RTX PRO 6000 Blackwell Server Edition"}
+  else if(gpus>64&&(pow===3||dep===1||dep===2||dep===3)){units=Math.ceil(gpus/72);gpus=units*72;unitKW=135;type="nvl72";platform="NVIDIA GB300 NVL72";unitPrice=R.nvl72;unitName="NVIDIA GB300 NVL72 rack (72 Blackwell Ultra GPUs, liquid-cooled)"}
+  else{units=Math.ceil(gpus/8);gpus=units*8;unitKW=14;type="hgx";platform="NVIDIA HGX B300";unitPrice=R.hgx;unitName="Server, NVIDIA HGX B300 8-GPU";if(gpus>64)notes.push("Above 64 GPUs, GB300 NVL72 in a liquid-ready colocation site is usually more efficient than air-cooled HGX.")}
+  const onPrem=dep===0||dep===4,svc=dep===3||op===3;
+  let perRack=type==="nvl72"?1:Math.floor(rackKW/unitKW),gap=false;if(perRack<1){perRack=1;gap=onPrem}
+  if(type==="nvl72"&&onPrem&&pow!==3)gap=true;
+  const racks=type==="nvl72"?units:Math.ceil(units/perRack),itkw=Math.round(units*unitKW*1.12);
+  if(gap)notes.push(`Your facility's rack power is below what ${platform} needs (about ${unitKW} kW per ${type==="nvl72"?"rack":"server"}); plan a facility upgrade or place it in in-country colocation.`);
+  if(time===0&&type==="nvl72")notes.push("A 3-month go-live rarely fits GB300 NVL72 lead times and liquid-cooling readiness; start on GPU as a Service or HGX in colocation, then migrate.");
+  if(time<=1&&onPrem&&gap)notes.push("Your timeline is tight for facility works; colocation or managed hosting de-risks the first phase.");
+  if(svc)notes.push("GPU as a Service keeps capex near zero; compare the 3-year totals before committing to reserved capacity.");
+  let storTB=[5,50,400,1500][data]*1.5*(work===2?2:1);storTB=Math.max(type==="rtx"?20:50,Math.ceil(storTB/10)*10);
+  const L=[],add=(p,item,qty,price,kind="capex",unit="")=>{if(qty>0&&price>0)L.push({p,item,qty,price,kind,unit,total:qty*price})};
+  if(svc){const rate=type==="rtx"?R.gpuR:R.gpuB,util=op===3?.6:1;add(1,`Reserved GPU capacity, ${type==="rtx"?"RTX PRO":"Blackwell Ultra"}-class (${Math.round(util*100)}% of 8,760 h)`,gpus,rate*8760*util,"annual","GPU / year");
+    add(1,"Managed AI storage (usable TB, per year)",storTB,R.storSvc*12,"annual","TB / year");add(3,"GPU as a Service onboarding and integration",1,R.onboard)}
+  else{add(1,unitName,units,unitPrice);const perf=Math.min(storTB,500);add(1,`High-performance AI storage, DDN-class all-flash (usable TB)`,perf,R.storTB,"capex","TB");if(storTB>perf)add(1,"Capacity storage tier for datasets and checkpoints (usable TB)",storTB-perf,R.storTB*.4,"capex","TB");
+    if(units>1){const fab=type==="nvl72"?Math.max(2,Math.ceil(units*72/32)):Math.max(2,Math.ceil(gpus/32));if(type==="rtx")add(1,"400G Spectrum-X Ethernet switches",2,R.fabricE);else add(1,`800G compute fabric switches (Quantum-X800 InfiniBand or Spectrum-X Ethernet)`,fab,R.fabric);add(1,"Fabric optics and cables (per GPU)",gpus,R.optic)}
+    add(1,"Management and front-end switches",2,R.mgmt);add(3,"NVIDIA AI Enterprise subscription (per GPU per year)",gpus,R.nvaie,"annual","GPU / year")}
+  add(3,"NVIDIA DGX Spark developer workstations",2,R.spark);
+  if(units>1&&!svc)add(1,"Network validation and acceptance testing (Keysight)",1,R.keysight);
+  if(gap||(type==="nvl72"&&onPrem))add(1,"Facility readiness assessment: power and liquid cooling",1,R.facility);
+  add(2,"Secure Agent Assessment: tool permissions, egress, audit evidence",1,R.assess);
+  add(2,"Agent runtime guardrails and policy (NVIDIA OpenShell, NeMo Guardrails)",1,R.guard);
+  if(auto>=1)add(2,"Human-approval and audit-evidence workflow for agents",1,R.appr);
+  if(soc===0)add(2,"AI telemetry integration into existing SIEM (e.g. Splunk)",1,R.siem);
+  if(soc===1){add(2,"SIEM integration of AI telemetry (e.g. Splunk)",1,R.siem);add(2,"Network detection and response for the AI fabric (e.g. Vectra)",1,R.ndr)}
+  if(soc===2){add(2,"Managed SOC onboarding and monitoring (per year)",1,R.msoc,"annual","year");add(2,"Network detection and response for the AI fabric (e.g. Vectra)",1,R.ndr)}
+  if(reg<=2)add(2,"Cyber recovery for models, vector stores and data (e.g. Rubrik), per protected TB",Math.min(storTB,500),R.cyberrec,"capex","TB");
+  if(reg<=1||auto===2)add(2,"Privileged access and MFA for agents and administrators (e.g. RSA)",1,R.pam);
+  const hw=L.filter(x=>x.kind==="capex"&&x.p===1).reduce((s,x)=>s+x.total,0);
+  if(!svc&&hw>0)add(3,`Design, deployment and integration (${R.deployPct}% of infrastructure)`,1,hw*R.deployPct/100);
+  const capex=L.filter(x=>x.kind==="capex").reduce((s,x)=>s+x.total,0);
+  if(!svc&&(dep===1||dep===2))add(3,"In-country colocation, power and space (per year)",itkw,R.colo*12,"annual","kW / year");
+  const man=op===2?R.fullman:(op===1||dep===2)?R.coman:0;if(man&&!svc)add(3,`${op===2?"Fully managed":"Co-managed"} operations (${man}% of capex per year)`,1,capex*man/100,"annual","year");
+  const annual=L.filter(x=>x.kind==="annual").reduce((s,x)=>s+x.total,0);
+  const gpuaas3=svc?0:gpus*(type==="rtx"?R.gpuR:R.gpuB)*8760*3;
+  const depN=["On-premises","In-country colocation","Managed hosting","GPU as a Service","Hybrid"][dep];
+  return{type,platform,gpus,units,racks,itkw,storTB,lines:L,capex,annual,tco3:capex+annual*3,gpuaas3,notes,dep:depN,depI:dep,svc}}
+function adviseHTML(t){const a=ADVT[S.lang],v=S.adv;
+  if(!v||!v.started)return `<span class="k">${a.k}</span><h2>${a.startH}</h2><p>${a.startP}</p><div class="grid3">${(S.lang==="ar"?[["الأمن السيبراني للذكاء الاصطناعي","الإطار التنظيمي، واستقلالية الوكلاء، ونضج عمليات الأمن."],["الذكاء الاصطناعي للبنية التحتية","نموذج النشر، وطاقة المرفق، والبيانات، والجدول الزمني."],["الذكاء الاصطناعي كخدمة","الملكية ونموذج التشغيل، مع حجم الاستخدام وعبء العمل."]]:[["Cybersecurity for AI","Regulation, agent autonomy and security operations maturity."],["AI for Infrastructure","Deployment model, facility power, data volume and timeline."],["AI as a Service","Ownership and operating model, plus scale and workload."]]).map(c=>`<div class="card"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("")}</div><div class="opts"><button class="go" data-act="advstart">${a.start}</button></div>`;
+  if(!v.done){const q=ADV[v.i][S.lang];
+    return `<span class="k">${a.k} · ${a.q} ${v.i+1} ${a.of} ${ADV.length} · ${PILLARS[S.lang][ADV[v.i].p]}</span>
+    <div class="prog">${ADV.map((_,j)=>`<i class="${j<v.i?"d":j===v.i?"c":""}"></i>`).join("")}</div>
+    <h2 class="advq">${q[0]}</h2><div class="opts advo">${q[1].map((o,j)=>`<button data-act="advopt" data-i="${j}" class="${v.a[v.i]===j?"on":""}">${o}</button>`).join("")}</div>
+    <div class="ansb">${dict?`<button class="go mic" data-act="ansmic" aria-label="Answer by voice">🎙</button>`:""}<span class="note">${a.voice}</span>${v.i>0?`<button data-act="advback">${a.back}</button>`:""}</div>
+    ${v.advice?`<div class="card advice"><b>${a.adv}</b><span>${esc(v.advice)}</span></div>`:""}`}
+  const b=S.bom,st=[b.platform,`${b.gpus}`,`~${b.itkw} kW`,`${b.storTB.toLocaleString("en-US")} TB`,DEPN[S.lang][b.depI]];
+  const rows=b.lines.map(x=>`<tr><td>${PILLARS[S.lang][x.p]}</td><td>${esc(x.item)}${x.kind==="annual"?` <span class="tag">/yr</span>`:""}</td><td class="num"><bdi dir="ltr">${x.qty.toLocaleString("en-US")}</bdi></td><td class="num"><bdi dir="ltr">${usd(x.price)}</bdi></td><td class="num"><bdi dir="ltr">${usd(x.total)}</bdi></td></tr>`).join("");
+  return `<span class="k">${a.k}</span><h2>${a.bh}</h2>
+  <div class="stats">${a.stats.map((s,i)=>`<div class="card"><span>${s}</span><b>${esc(st[i])}</b></div>`).join("")}</div>
+  ${v.advice?`<div class="card advice"><b>${a.adv}</b><span>${esc(v.advice)}</span></div>`:""}
+  <div class="scroll"><table class="boq"><thead><tr>${a.cols.map((c,i)=>`<th class="${i>=2?"num":""}">${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="tot3"><div class="card"><span>${a.capex}</span><b><bdi dir="ltr">${usdS(b.capex*.9)} – ${usdS(b.capex*1.15)}</bdi></b><span class="note"><bdi dir="ltr">${aed(b.capex*.9)} – ${aed(b.capex*1.15)}</bdi></span></div>
+   <div class="card"><span>${a.annual}</span><b><bdi dir="ltr">${usdS(b.annual)}</bdi></b><span class="note"><bdi dir="ltr">${aed(b.annual)}</bdi></span></div>
+   <div class="card"><span>${a.tco}</span><b><bdi dir="ltr">${usdS(b.tco3)}</bdi></b><span class="note"><bdi dir="ltr">${aed(b.tco3)}</bdi></span></div></div>
+  ${b.gpuaas3?`<p class="note">${a.gpuaas}: <b><bdi dir="ltr">${usdS(b.gpuaas3)} (${aed(b.gpuaas3)})</bdi></b></p>`:""}
+  ${b.notes.length?`<div class="card"><b>${a.notes}</b><span>${b.notes.map(esc).join(" ")}</span></div>`:""}
+  <div class="pass"><dl>${ADV.map((q,i)=>`<dt>${ADVS[S.lang][i]}</dt><dd>${q[S.lang][1][S.adv.a[i]]||"—"}</dd>`).join("")}</dl><div id="qr" role="img" aria-label="QR code: Mindware contact card with your blueprint"></div></div>
+  <p class="note">${a.disc}</p><div class="opts"><button class="go" data-act="boqcsv">${a.copy}</button><button data-act="advstart">${a.restart}</button></div><p class="note" id="boqMsg"></p>`}
+function advAnsSummary(){return ADV.map((q,i)=>S.adv.a[i]>=0?`${i+1}. ${q.en[0]} -> ${q.en[1][S.adv.a[i]]}`:"").filter(Boolean).join("\n")}
+function advStart(){runTok++;hush();S.adv=newAdv();S.adv.started=true;S.bom=null;S.seg=SEGS.indexOf("advise");render();setPlayLabel();
+  const tok=runTok;(async()=>{await say(ADVT[S.lang].intro,S.lang,"adv_intro");if(tok===runTok)advAsk(tok)})()}
+async function advAsk(tok){render();const i=S.adv.i;await say(ADV[i][S.lang][0],S.lang,`adv_q${i+1}`)}
+function advAnswer(j,note){const v=S.adv;if(!v||v.done)return;const i0=v.i;v.a[i0]=j;if(note)v.notes[i0]=note;v.i=Math.min(ADV.length,i0+1);v.advice="";
+  if(v.i>=ADV.length){v.done=true;S.bom=sizeIt()}render();saveLead();hush();const tok=++runTok;
+  (async()=>{if(!v.done){await advComment(i0,tok);if(tok!==runTok)return;advAsk(tok)}else{await advFinish(tok)}})()}
+function withTO(p,ms){return Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj(new Error("timeout")),ms))])}
+async function advComment(i0,tok){if(!sample)return;const lang=S.lang;try{const v=S.adv;v.advice=ADVT[lang].think;render();
+  const r=await withTO(sample([{role:"user",content:KB+visitorCtx()+`\n\nYou are now running a formal advisory qualification session as a senior AI infrastructure and security advisor. Answers so far:\n${advAnsSummary()}${v.notes[i0]?`\nVisitor's own words for the last answer: "${v.notes[i0]}"`:""}\n\nReact to the LAST answer only with one or two short spoken sentences of concrete, expert advice (an implication for sizing, architecture, security or commercial model). No questions, no prices, no greetings. Reply in ${lang==="ar"?"Arabic":"English"}.`}],{modelTier:"quick",cache:false}),9000);
+  if(tok!==runTok)return;const txt=(r&&r.text||"").replace(/[*#_`]/g,"").trim();v.advice=txt;v.log.push({q:i0+1,advice:txt});render();if(txt)await speakLive(txt,lang)}catch(e){if(S.adv)S.adv.advice="";render()}}
+async function advFinish(tok){const b=S.bom,lang=S.lang;saveLead();drawQR();
+  if(sample){try{const r=await withTO(sample([{role:"user",content:KB+visitorCtx()+`\n\nAdvisory session complete. Answers:\n${advAnsSummary()}\n\nSizing result: ${b.gpus} GPUs on ${b.platform} (${b.units} units, ~${b.itkw} kW IT load), ${b.storTB} TB storage, deployment: ${b.dep}. Indicative one-time investment ${usdS(b.capex*.9)} to ${usdS(b.capex*1.15)}, annual run-rate ${usdS(b.annual)}, 3-year total ${usdS(b.tco3)}. Notes: ${b.notes.join(" ")}\n\nAs the senior advisor, summarise the recommendation in three short spoken sentences: the architecture and why, the biggest risk to manage, and the recommended next step with Mindware. Say the figures are budgetary. Reply in ${lang==="ar"?"Arabic":"English"}, plain text.`}],{modelTier:"default",cache:false}),15000);
+    if(tok!==runTok)return;const txt=(r&&r.text||"").replace(/[*#_`]/g,"").trim();if(txt){S.adv.advice=txt;render();await speakLive(txt,lang);return}}catch(e){}}
+  if(tok===runTok)await say(ADVT[lang].outro,lang,"adv_outro")}
+async function advVoice(q){const v=S.adv,opts=ADV[v.i][S.lang][1],optsEn=ADV[v.i].en[1];const s=q.toLowerCase();
+  let j=-1;const m=s.match(/\b(?:option|number|choice)?\s*([1-5])\b/);if(m&&+m[1]<=opts.length)j=+m[1]-1;
+  if(j<0){let best=0;[optsEn,opts].forEach(list=>list.forEach((o,k)=>{const w=o.toLowerCase().split(/[\s,]+/).filter(x=>x.length>3);const sc=w.filter(x=>s.includes(x)).length/(w.length||1);if(sc>best){best=sc;j=k}}));if(best<.34)j=-1}
+  if(j<0&&sample){try{const r=await withTO(sample([{role:"user",content:`Question: ${ADV[v.i].en[0]}\nOptions:\n${optsEn.map((o,k)=>`${k+1}. ${o}`).join("\n")}\nThe visitor said: "${q}"\nReply with only the number of the closest option, or 0 if none fits.`}],{modelTier:"quick",cache:false}),7000);const n=parseInt((r&&r.text||"").trim(),10);if(n>=1&&n<=opts.length)j=n-1}catch(e){}}
+  if(j<0){v.advice=ADVT[S.lang].unclear;render();await say(ADVT[S.lang].unclear,S.lang);return}
+  advAnswer(j,q.slice(0,300))}
+function boqCSV(){const b=S.bom,q=x=>`"${String(x??"").replace(/"/g,'""')}"`,v=S.visitor;
+  const head=[["Mindware AI Factory blueprint (indicative, not a quotation)"],["Customer",v&&!v.anon?`${v.name}, ${v.company}`:""],["Platform",b.platform],["GPUs",b.gpus],["IT load (kW)",b.itkw],["Storage (TB)",b.storTB],["Deployment",b.dep],[]];
+  const rows=[["Pillar","Item","Qty","Unit","Unit price (USD)","Total (USD)","Type"]].concat(b.lines.map(x=>[PILLARS.en[x.p],x.item,x.qty,x.unit,Math.round(x.price),Math.round(x.total),x.kind==="annual"?"Annual":"One-time"]));
+  const tail=[[],["One-time investment (USD)",Math.round(b.capex*.9)+" - "+Math.round(b.capex*1.15)],["Annual run-rate (USD)",Math.round(b.annual)],["3-year total (USD)",Math.round(b.tco3)],["3-year GPU as a Service equivalent (USD)",Math.round(b.gpuaas3)],[],["Answers"]].concat(ADV.map((x,i)=>[x.en[0],x.en[1][S.adv.a[i]]||""]));
+  return head.concat(rows,tail).map(r=>r.map(q).join(",")).join("\n")}
+panel.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="advstart"||a==="advgo")advStart();
+  if(a==="advopt")advAnswer(+b.dataset.i);
+  if(a==="advback"&&S.adv&&S.adv.i>0){runTok++;hush();S.adv.i--;S.adv.advice="";render();advAsk(runTok)}
+  if(a==="boqcsv"&&S.bom){try{await navigator.clipboard.writeText(boqCSV());$("boqMsg").textContent=ADVT[S.lang].copied}catch(err){$("boqMsg").textContent="Copy was blocked; try again."}}});
+
+/* ---------- capabilities ---------- */
+if(window.claude&&claude.use){
+  claude.use("tts").then(t=>{tts=t}).catch(()=>{});
+  claude.use("sample").then(s=>{sample=s}).catch(()=>{});
+  claude.use("mcp").then(m=>{mcp=m}).catch(()=>{});
+  claude.use("db").then(async d=>{if(!d)return;db=d;try{const r=await db.doc("config/contact").get();const c=r&&(typeof r.data==="function"?r.data():(r.data||r));if(c&&typeof c==="object"&&c.name){["name","title","org","phone","email","web"].forEach(k=>{if(typeof c[k]==="string")CFG[k]=c[k]})}}catch(e){}try{const r2=await db.doc("config/rates").get();const c2=r2&&(typeof r2.data==="function"?r2.data():(r2.data||r2));if(c2&&typeof c2==="object")Object.keys(RATES_DEF).forEach(k=>{if(typeof c2[k]==="number")RATES[k]=c2[k]})}catch(e){}if(drwOpen){subLeads();renderTeam()}}).catch(()=>{});
+  claude.use("dictation").then(d=>{if(!d)return;dict=d;if(SEGS[S.seg]==="book")render();const m=$("mic");m.hidden=false;let buf="";
+    d.onPartial(({text})=>{$("q").value=(buf+" "+text).trim()});d.onFinal(({text})=>{buf=(buf+" "+text).trim();$("q").value=buf});
+    d.onState(({state})=>{m.classList.toggle("live",state==="listening");if(state==="idle"&&buf){const q=buf;buf="";$("q").value="";ask(q)}});
+    m.onclick=()=>{if(m.classList.contains("live")){d.stop().catch(()=>{})}else{hush();buf="";d.start().catch(()=>{})}}}).catch(()=>{});
+}
+try{speechSynthesis.getVoices()}catch(e){}
+applyLang();cap.textContent=L.en.ci.prompt;
+}
+</script>
+</body>
+</html>
