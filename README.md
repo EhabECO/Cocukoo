@@ -85,7 +85,7 @@ Inputs are the 12 advisor answers. The rules are intentionally simple and transp
 
 ### Rate card
 
-Defaults live in `RATES_DEF` and can be edited on the stand under **Team → Rate card** (saved to the artifact database and the laptop). Researched references used for the defaults: HGX B300 server about $430K–$550K street (default $480K), NVIDIA AI Enterprise $4,500 per GPU per year list, colocation about $200 per kW per month. The GB300 NVL72 default ($4.0M per rack) is an estimate, and the security and services prices are placeholders. **Replace all of them with Mindware pricing before using the BOQ with customers.** Every screen labels the result as a budgetary estimate, not a quotation.
+Defaults live in `RATES_DEF` and can be edited on the stand under **Team → Rate card** (saved to the artifact database and the laptop). Researched references used for the defaults: HGX B300 8-GPU server set to $700K per node (Mindware rate; public street references were about $430K–$550K), NVIDIA AI Enterprise $4,500 per GPU per year list, colocation about $200 per kW per month. The GB300 NVL72 default ($4.0M per rack) is an estimate, and the security and services prices are placeholders. **Replace all of them with Mindware pricing before using the BOQ with customers.** Every screen labels the result as a budgetary estimate, not a quotation.
 
 ## Data and privacy
 
