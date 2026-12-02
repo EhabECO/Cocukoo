@@ -54,7 +54,7 @@ docs/
 | Advisor session | `ADV` (12 questions), `advStart()`, `advAnswer()`, live advice, `advVoice()` voice-to-option |
 | `sizeIt()` | Sizing engine and BOQ (see below) |
 | Team panel | Lead list, CSV export, QR contact card, editable rate card |
-| `vcard()` / `drawQR()` | Passport QR as a vCard 3.0 contact card (verified scannable) |
+| `vcard()` / `drawQR()` / `proposalText()` | Passport QR as a vCard 3.0 contact card. After an advisor session its NOTE carries the complete Mindware financial proposal (reference, client, solution, every BOQ line, totals in USD and AED, terms, contact). `qrFull()` shows it full screen for reliable scanning |
 
 ## Claude runtime features and fallbacks
 

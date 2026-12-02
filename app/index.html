@@ -89,7 +89,8 @@ input[type=range]{width:100%;accent-color:var(--cy)}
 .drw.open{display:flex}.drw h3{margin:0;font-size:20px}.drw .row2{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .drw table{width:100%;border-collapse:collapse;font-size:14px}.drw td,.drw th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}.drw th{color:var(--mute);font-weight:600}
 .drw .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.drw .grid label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
-#qr{width:216px;height:216px;padding:0}#qr svg{width:216px;height:216px}
+#qr{width:216px;height:216px;padding:0}#qr svg{width:216px;height:216px}#qr.big,#qr.big svg{width:360px;height:360px}@media(max-width:900px){#qr.big,#qr.big svg{width:min(360px,80vw);height:min(360px,80vw)}}
+.qrfull{position:fixed;inset:0;background:rgba(2,6,15,.94);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}.qrfull .qrbox{background:#fff;padding:12px;border-radius:14px;width:min(82vh,92vw);aspect-ratio:1}.qrfull .qrbox svg{width:100%;height:100%;display:block}.qrfull p{font-size:20px;max-width:40ch;margin:0}
 .prog{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.prog i{height:6px;border-radius:4px;background:#14284f}.prog i.d{background:var(--cy)}.prog i.c{background:var(--lime)}
 .advq{font-size:clamp(22px,2.2vw,32px)!important}.advo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.advo button{text-align:start;min-height:52px}
 .advice{border-color:var(--cy)}.advice span{color:var(--ink);font-size:15px}
@@ -2563,7 +2564,8 @@ function render(){
   const c=$("ceil");if(c)c.oninput=e=>{S.ceil=+e.target.value;render()};
   chapters()}
 function drawQR(){const el=$("qr");if(!el||typeof qrcode==="undefined")return;
-  try{qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];const q=qrcode(0,"M");q.addData(vcard(),"Byte");q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:4,scalable:true})}catch(err){el.textContent=""}}
+  try{qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];const big=!!S.bom&&SEGS[S.seg]==="advise",q=qrcode(0,big?"L":"M");q.addData(vcard(),"Byte");q.make();const svg=q.createSvgTag({cellSize:4,margin:4,scalable:true});el.innerHTML=svg;el.classList.toggle("big",big);S.qrSvg=svg}catch(err){el.textContent=""}}
+function qrFull(){if(!S.qrSvg)return;const o=document.createElement("div");o.className="qrfull";o.innerHTML=`<div class="qrbox">${S.qrSvg}</div><p>${S.lang==="ar"?"امسحوا الرمز لحفظ بطاقة اتصال مايندوير مع العرض المالي الكامل":"Scan to save Mindware's contact card with your complete financial proposal"}</p><button>${S.lang==="ar"?"إغلاق":"Close"}</button>`;o.onclick=()=>o.remove();document.body.appendChild(o)}
 function chapters(){const t=T();$("chap").innerHTML=t.chap.map((c,i)=>`<button data-go="${i}" class="${i===S.seg?"on":i<S.seg?"done":""}">${c[0]}<small>${c[1]}</small></button>`).join("")}
 function applyLang(){const t=T();document.body.classList.toggle("ar",S.lang==="ar");document.documentElement.lang=S.lang;
   $("lEn").classList.toggle("on",S.lang==="en");$("lAr").classList.toggle("on",S.lang==="ar");
@@ -2701,12 +2703,27 @@ function bookHTML(t){const v=S.visitor,live=v&&!v.anon,b=t.b2;
   const qk=live?`<div class="card"><b>${b.qk}</b><span>${t.say["q_"+v.sector]}</span>${S.answer?"":`<div class="ansb" style="margin-top:8px">${dict?`<button class="go mic" data-act="ansmic" aria-label="Answer by voice">🎙</button>`:""}<span class="note">${b.ans}</span></div>`}</div>`:"";
   return `<span class="k">${t.b.k}</span><h2>${t.b.h}</h2>${qk}<p>${b.next}</p><div class="opts">${pill(t.off,S.offer,"sector")}</div><div class="opts"><button class="go" data-act="advgo">${ADVT[S.lang].go}</button></div>
   <div class="pass"><dl>${b.f.map((x,i)=>`<dt>${x}</dt><dd>${f[i]}</dd>`).join("")}</dl><div id="qr" role="img" aria-label="QR code: Mindware contact card with your Passport"></div></div><p class="note">${b.note}</p>`}
+const SHORT=[[/HGX B300 8-GPU/,"HGX B300 8-GPU server"],[/GB300 NVL72 rack/,"GB300 NVL72 rack"],[/RTX PRO 6000 Blackwell Server/,"8x RTX PRO 6000 server"],[/High-performance AI storage/,"AI storage, all-flash (TB)"],[/Capacity storage tier/,"Capacity storage (TB)"],[/800G compute fabric/,"800G fabric switch"],[/400G Spectrum-X/,"400G Ethernet switch"],[/Fabric optics/,"Optics and cables"],[/Management and front-end/,"Management switch"],[/NVIDIA AI Enterprise/,"NVIDIA AI Enterprise (GPU/yr)"],[/DGX Spark/,"DGX Spark dev kit"],[/Keysight/,"Network validation (Keysight)"],[/Facility readiness/,"Facility readiness assessment"],[/Secure Agent Assessment/,"Secure Agent Assessment"],[/guardrails/i,"Agent guardrails (OpenShell)"],[/Human-approval/,"Agent approval and audit workflow"],[/Managed SOC/,"Managed SOC (yr)"],[/SIEM/,"SIEM integration (Splunk)"],[/Network detection/,"NDR (Vectra)"],[/Cyber recovery/,"Cyber recovery (Rubrik, TB)"],[/Privileged access/,"PAM and MFA (RSA)"],[/Design, deployment/,"Design and deployment"],[/colocation, power/i,"Colocation (kW/yr)"],[/operations \(/,"Managed operations (yr)"],[/Reserved GPU capacity/,"Reserved GPUaaS (GPU/yr)"],[/Managed AI storage/,"Managed storage (TB/yr)"],[/onboarding/,"GPUaaS onboarding"]];
+const shortItem=t=>{const m=SHORT.find(x=>x[0].test(t));return m?m[1]:t.slice(0,40)};
+const usdK=n=>n>=1e6?"$"+(n/1e6).toFixed(2)+"M":"$"+Math.max(1,Math.round(n/1e3))+"K";
+function proposalRef(){const id=(S.visitor&&S.visitor.id)||S.propId||(S.propId=Date.now().toString(36));return "MW-GTX26-"+id.slice(-5).toUpperCase()}
+function proposalText(){const b=S.bom,v=S.visitor,c=CFG,d=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+  const one=b.lines.filter(x=>x.kind==="capex"),ann=b.lines.filter(x=>x.kind==="annual"),ln=x=>`${x.qty.toLocaleString("en-US")}x ${shortItem(x.item)} ${usdK(x.total)}`;
+  const out=["MINDWARE FINANCIAL PROPOSAL (BUDGETARY)",`Ref ${proposalRef()} | ${d}`];
+  if(v&&!v.anon)out.push(`For: ${v.name}, ${v.company}`);
+  out.push(`Solution: ${b.gpus} GPUs, ${b.platform}, ${b.dep}, ~${b.itkw} kW, ${b.storTB} TB`,"","ONE-TIME",...one.map(ln));
+  if(ann.length)out.push("","ANNUAL",...ann.map(ln));
+  out.push("","TOTALS",`One-time: ${usdK(b.capex*.9)}-${usdK(b.capex*1.15)} (${aed(b.capex*.9)}-${aed(b.capex*1.15).replace("AED ","")})`,`Annual: ${usdK(b.annual)} | 3-year TCO: ${usdK(b.tco3)}`);
+  if(b.gpuaas3)out.push(`GPU as a Service, 3 years: ${usdK(b.gpuaas3)}`);
+  if(b.notes.length)out.push("","NOTES",...b.notes.map(n=>n.length>160?n.slice(0,157)+"...":n));
+  out.push("","Budgetary estimate, not a quotation. Valid 30 days, subject to a Mindware solution workshop. Excludes VAT, shipping and facility works.","",`Contact: ${c.name}${c.title?", "+c.title:""}, ${c.org||"Mindware"}`+(c.email?` | ${c.email}`:"")+(c.phone?` | ${c.phone}`:"")+(c.web?` | ${c.web}`:""));
+  return out.join("\n")}
 function vcard(){const e=L.en,c=CFG,v=S.visitor,ve=x=>String(x||"").replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/([,;])/g,"\\$1");
   const parts=String(c.name||"Mindware").trim().split(/\s+/),last=parts.length>1?parts.pop():"",first=parts.join(" ");
   const note=`AI Factory Passport, GITEX Global 2026.`+(v&&!v.anon?` Visitor: ${v.name}, ${v.company}.`:"")+(S.sc>=0?` Use case: ${e.c.sc[S.sc]}.`:"")+(S.pc>=0?` Placement: ${e.c.pc[S.pc]}.`:"")+` Constraint: ${e.o.co[S.cool]}, ${S.ceil} kW.`+(S.offer>=0?` Next step: ${e.off[S.offer]}.`:"")+(S.bom?` Blueprint: ${S.bom.gpus} GPUs, ${S.bom.platform}, ${S.bom.dep}; indicative investment ${usdS(S.bom.capex*.9)}-${usdS(S.bom.capex*1.15)}.`:"");
   const L2=["BEGIN:VCARD","VERSION:3.0",`N:${ve(last)};${ve(first)};;;`,`FN:${ve(c.name||"Mindware")}`,`ORG:${ve(c.org||"Mindware")}`];
   if(c.title)L2.push(`TITLE:${ve(c.title)}`);if(c.phone)L2.push(`TEL;TYPE=WORK,CELL:${ve(c.phone)}`);if(c.email)L2.push(`EMAIL;TYPE=WORK:${ve(c.email)}`);if(c.web)L2.push(`URL:${ve(c.web)}`);
-  L2.push(`NOTE:${ve(note)}`,"END:VCARD");return L2.join("\r\n")}
+  L2.push(`NOTE:${ve(S.bom?proposalText():note)}`,"END:VCARD");return L2.join("\r\n")}
 function needCheckin(){runTok++;showing=false;S.seg=0;render();setPlayLabel();const m=$("ciM");if(m)m.textContent=T().ci.req;const n=$("ciN");if(n)n.focus();cap.dir=S.lang==="ar"?"rtl":"ltr";cap.textContent=T().ci.prompt}
 panel.addEventListener("submit",e=>{if(e.target.id!=="ciF")return;e.preventDefault();const mode=e.submitter&&e.submitter.dataset?e.submitter.dataset.mode:"";const g=id=>($(id).value||"").trim();
   const v={name:g("ciN"),company:g("ciC"),role:g("ciR"),sector:$("ciS").value,email:g("ciE"),phone:g("ciP"),consent:$("ciK").checked};
@@ -2810,14 +2827,14 @@ const ADVT={en:{k:"Advisor session",start:"Start advisor session",startH:"Design
   q:"Question",of:"of",back:"Back",voice:"Tap an answer, or tap the mic and say it.",adv:"Mindvidia's advice",think:"Thinking about your answer…",unclear:"I didn't catch which option that was. Please tap one of the answers.",
   bh:"Your indicative AI factory blueprint",stats:["Platform","GPUs","Est. IT load","Storage","Deployment"],cols:["Pillar","Item","Qty","Unit price","Total"],capex:"One-time investment",annual:"Annual run-rate",tco:"3-year total cost",gpuaas:"Same capacity as GPU as a Service, 3 years",notes:"Advisor notes",
   disc:"Budgetary estimate for discussion only, not a quotation. List-price references and placeholders; final design, pricing, availability and delivery are confirmed by Mindware after a solution workshop. Prices exclude VAT, shipping and facility works.",
-  copy:"Copy BOQ as CSV",restart:"Restart advisor",go:"Continue to advisor session",copied:"BOQ copied. Paste into Excel.",answers:"Your answers"},
+  copy:"Copy BOQ as CSV",restart:"Restart advisor",scan:"Tap Show QR full screen, then scan it with your phone camera to save Ehab Adel's Mindware contact card with your complete financial proposal in its notes.",enlarge:"Show QR full screen",go:"Continue to advisor session",copied:"BOQ copied. Paste into Excel.",answers:"Your answers"},
  ar:{k:"جلسة استشارية",start:"ابدأ الجلسة الاستشارية",startH:"صمّموا مصنع الذكاء الاصطناعي مع ميندفيديا",startP:"اثنا عشر سؤالاً تأهيلياً عبر الأمن السيبراني للذكاء الاصطناعي، والذكاء الاصطناعي للبنية التحتية، والذكاء الاصطناعي كخدمة، مع نصيحة مباشرة بعد كل إجابة، ثم تقدير أولي للحجم وجدول كميات مبدئي.",
   intro:"لنصمم مصنع الذكاء الاصطناعي الخاص بكم معاً. سأطرح اثني عشر سؤالاً عبر ركائزنا الثلاث، وأقدّم لكم نصيحتي خلال ذلك، ثم أختم بتقدير أولي للحجم وجدول كميات مبدئي.",
   outro:"إليكم المخطط الأولي وجدول الكميات المبدئي. هذه أرقام تقديرية للميزانية، وسيراجع مهندسو الحلول لدينا التصميم معكم قبل أي عرض سعر.",
   q:"السؤال",of:"من",back:"رجوع",voice:"اضغطوا على إجابة، أو اضغطوا على الميكروفون وقولوها.",adv:"نصيحة ميندفيديا",think:"أفكر في إجابتكم…",unclear:"لم أتمكن من تحديد الخيار. يرجى الضغط على إحدى الإجابات.",
   bh:"المخطط الأولي لمصنع الذكاء الاصطناعي",stats:["المنصة","وحدات GPU","الحمل التقني المقدّر","التخزين","نموذج النشر"],cols:["الركيزة","البند","الكمية","سعر الوحدة","الإجمالي"],capex:"الاستثمار لمرة واحدة",annual:"التكلفة السنوية",tco:"التكلفة الإجمالية لثلاث سنوات",gpuaas:"السعة نفسها كوحدات GPU كخدمة لثلاث سنوات",notes:"ملاحظات المستشار",
   disc:"تقدير للميزانية لأغراض النقاش فقط وليس عرض سعر. يعتمد على أسعار قائمة مرجعية وقيم افتراضية؛ وتؤكد مايندوير التصميم والتسعير والتوفر والتسليم بعد ورشة حلول. الأسعار لا تشمل ضريبة القيمة المضافة والشحن وأعمال المرفق.",
-  copy:"نسخ جدول الكميات CSV",restart:"إعادة الجلسة",go:"المتابعة إلى الجلسة الاستشارية",copied:"تم نسخ جدول الكميات. الصقوه في Excel.",answers:"إجاباتكم"}};
+  copy:"نسخ جدول الكميات CSV",restart:"إعادة الجلسة",scan:"امسحوا الرمز لحفظ بطاقة اتصال مايندوير مع العرض المالي الكامل في الملاحظات.",enlarge:"عرض الرمز بملء الشاشة",go:"المتابعة إلى الجلسة الاستشارية",copied:"تم نسخ جدول الكميات. الصقوه في Excel.",answers:"إجاباتكم"}};
 const RATES_DEF={hgx:700000,nvl72:4000000,rtx:150000,spark:4000,storTB:400,storSvc:15,fabric:60000,fabricE:30000,optic:1500,mgmt:15000,nvaie:4500,deployPct:8,colo:200,coman:10,fullman:15,gpuB:4.5,gpuR:1.8,
  assess:25000,guard:45000,siem:80000,msoc:120000,ndr:60000,cyberrec:300,pam:30000,appr:30000,keysight:35000,facility:40000,onboard:30000};
 const RATE_LBL={hgx:"HGX B300 8-GPU server",nvl72:"GB300 NVL72 rack",rtx:"8x RTX PRO 6000 server",spark:"DGX Spark",storTB:"AI storage per usable TB",storSvc:"Managed storage per TB per month",fabric:"800G fabric switch",fabricE:"400G Ethernet switch (RTX PRO clusters)",optic:"Optics and cables per GPU",mgmt:"Management/front-end switch",nvaie:"NVIDIA AI Enterprise per GPU per year",deployPct:"Design and deployment, % of hardware",colo:"Colocation per kW per month",coman:"Co-managed ops, % of capex per year",fullman:"Fully managed ops, % of capex per year",gpuB:"GPUaaS B300-class per GPU-hour",gpuR:"GPUaaS RTX PRO-class per GPU-hour",assess:"Secure Agent Assessment",guard:"Agent runtime guardrails implementation",siem:"SIEM integration of AI telemetry",msoc:"Managed SOC per year",ndr:"NDR for the AI fabric",cyberrec:"Cyber recovery per protected TB",pam:"Privileged access and MFA for agents",appr:"Approval and audit workflow",keysight:"Network validation (Keysight)",facility:"Facility readiness assessment",onboard:"GPUaaS onboarding and integration"};
@@ -2889,8 +2906,8 @@ function adviseHTML(t){const a=ADVT[S.lang],v=S.adv;
    <div class="card"><span>${a.tco}</span><b><bdi dir="ltr">${usdS(b.tco3)}</bdi></b><span class="note"><bdi dir="ltr">${aed(b.tco3)}</bdi></span></div></div>
   ${b.gpuaas3?`<p class="note">${a.gpuaas}: <b><bdi dir="ltr">${usdS(b.gpuaas3)} (${aed(b.gpuaas3)})</bdi></b></p>`:""}
   ${b.notes.length?`<div class="card"><b>${a.notes}</b><span>${b.notes.map(esc).join(" ")}</span></div>`:""}
-  <div class="pass"><dl>${ADV.map((q,i)=>`<dt>${ADVS[S.lang][i]}</dt><dd>${q[S.lang][1][S.adv.a[i]]||"—"}</dd>`).join("")}</dl><div id="qr" role="img" aria-label="QR code: Mindware contact card with your blueprint"></div></div>
-  <p class="note">${a.disc}</p><div class="opts"><button class="go" data-act="boqcsv">${a.copy}</button><button data-act="advstart">${a.restart}</button></div><p class="note" id="boqMsg"></p>`}
+  <div class="pass"><dl>${ADV.map((q,i)=>`<dt>${ADVS[S.lang][i]}</dt><dd>${q[S.lang][1][S.adv.a[i]]||"—"}</dd>`).join("")}</dl><div id="qr" role="img" aria-label="QR code: Mindware contact card with your complete financial proposal"></div></div>
+  <p class="note"><b>${a.scan}</b></p><p class="note">${a.disc}</p><div class="opts"><button class="go" data-act="qrfull">${a.enlarge}</button><button data-act="boqcsv">${a.copy}</button><button data-act="advstart">${a.restart}</button></div><p class="note" id="boqMsg"></p>`}
 function advAnsSummary(){return ADV.map((q,i)=>S.adv.a[i]>=0?`${i+1}. ${q.en[0]} -> ${q.en[1][S.adv.a[i]]}`:"").filter(Boolean).join("\n")}
 function advStart(){runTok++;hush();S.adv=newAdv();S.adv.started=true;S.bom=null;S.seg=SEGS.indexOf("advise");render();setPlayLabel();
   const tok=runTok;(async()=>{await say(ADVT[S.lang].intro,S.lang,"adv_intro");if(tok===runTok)advAsk(tok)})()}
@@ -2919,6 +2936,7 @@ function boqCSV(){const b=S.bom,q=x=>`"${String(x??"").replace(/"/g,'""')}"`,v=S
   return head.concat(rows,tail).map(r=>r.map(q).join(",")).join("\n")}
 panel.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="advstart"||a==="advgo")advStart();
+  if(a==="qrfull")qrFull();
   if(a==="advopt")advAnswer(+b.dataset.i);
   if(a==="advback"&&S.adv&&S.adv.i>0){runTok++;hush();S.adv.i--;S.adv.advice="";render();advAsk(runTok)}
   if(a==="boqcsv"&&S.bom){try{await navigator.clipboard.writeText(boqCSV());$("boqMsg").textContent=ADVT[S.lang].copied}catch(err){$("boqMsg").textContent="Copy was blocked; try again."}}});
