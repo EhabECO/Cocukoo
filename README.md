@@ -68,7 +68,7 @@ When the page runs as a Claude artifact it uses `window.claude.use(...)`. Outsid
 | `tts` | Claude voice for unscripted lines | Browser `speechSynthesis` |
 | `sample` | Live answers, advice after each answer, blueprint summary, voice-to-option mapping | Prepared FAQ answers; advisor runs without the live advice |
 | `dictation` | Visitor speaks to Mindvidia | Typed questions; mic button hidden |
-| `mcp` (Speko `audio_synthesize`) | Live answers in Ava's voice | Claude voice or browser voice |
+| (removed) | Speko connector no longer used: live lines use the built-in `tts` voice | — |
 | `db` + `user` | Lead list, contact card and rate card shared across devices | `localStorage` on the stand laptop |
 
 Declared capabilities on the artifact: `tts`, `sample`, `dictation`, `user`, `db` (rules: `leads` read/write admin, `config` read view/write admin) and `mcp` (`Speko` → `audio_synthesize`).

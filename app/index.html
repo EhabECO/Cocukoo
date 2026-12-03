@@ -3058,7 +3058,6 @@ async function downloadQuotePdf(){const m=$("boqMsg");try{m.textContent=S.lang==
 if(window.claude&&claude.use){
   claude.use("tts").then(t=>{tts=t}).catch(()=>{});
   claude.use("sample").then(s=>{sample=s}).catch(()=>{});
-  claude.use("mcp").then(m=>{mcp=m}).catch(()=>{});
   claude.use("downloads").then(d=>{dl=d}).catch(()=>{});
   claude.use("db").then(async d=>{if(!d)return;db=d;try{const r=await db.doc("config/contact").get();const c=r&&(typeof r.data==="function"?r.data():(r.data||r));if(c&&typeof c==="object"&&c.name){["name","title","org","phone","email","web"].forEach(k=>{if(typeof c[k]==="string"&&c[k])CFG[k]=c[k]})}}catch(e){}try{const r2=await db.doc("config/rates").get();const c2=r2&&(typeof r2.data==="function"?r2.data():(r2.data||r2));if(c2&&typeof c2==="object")Object.keys(RATES_DEF).forEach(k=>{if(typeof c2[k]==="number")RATES[k]=c2[k]})}catch(e){}if(drwOpen){subLeads();renderTeam()}}).catch(()=>{});
   claude.use("dictation").then(d=>{if(!d)return;dict=d;if(SEGS[S.seg]==="book")render();const m=$("mic");m.hidden=false;let buf="";
