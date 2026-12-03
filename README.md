@@ -24,6 +24,9 @@ app/
   index.html            The whole application: HTML, CSS and JavaScript (no framework, no build)
   mindvidia.webp        Avatar cutout (logo-free, Mindware symbol on the chest)
   stage.webp            Stage background plate (original robot painted out)
+  quote_template.xlsx   Mindware Sales Quotation template (30 item lines); edit this, then regenerate the .json
+  quote_template.json   Same template as base64, which the page loads (artifact hosting cannot serve .xlsx)
+  vendor/jszip.min.js   JSZip 3.10.1 (MIT), bundled so quotations work offline
   intro.mp4             Main intro film "GTX26 MindVidia Version One" (720p, 2:32), played on the stage by the intro button
   vo/                   88 pre-recorded lines in Ava's voice, English and Arabic (<lang>_<key>.mp3)
   vo/manifest.json      Index of every voice line by key and language
@@ -86,6 +89,16 @@ Inputs are the 12 advisor answers. The rules are intentionally simple and transp
 ### Rate card
 
 Defaults live in `RATES_DEF` and can be edited on the stand under **Team → Rate card** (saved to the artifact database and the laptop). Researched references used for the defaults: HGX B300 8-GPU server set to $700K per node (Mindware rate; public street references were about $430K–$550K), NVIDIA AI Enterprise $4,500 per GPU per year list, colocation about $200 per kW per month. The GB300 NVL72 default ($4.0M per rack) is an estimate, and the security and services prices are placeholders. **Replace all of them with Mindware pricing before using the BOQ with customers.** Every screen labels the result as a budgetary estimate, not a quotation.
+
+## Mindware Sales Quotation (.xlsx)
+
+After an advisor session, **Download Mindware quotation (.xlsx)** fills the Mindware Sales Quotation template with the BOQ in AED (USD × 3.6725): addressed-to, end user, date, valid until (+10 days), quote number (the Passport reference), lead time, every BOQ line (item, description, qty, unit price, total formula, product/vendor, one-time or annual), the total, end-user details and a budgetary special note. Unused item rows are hidden. `quoteXlsx()` edits the sheet XML directly with JSZip, so the logo, styles and terms are untouched.
+
+To change the template: edit `app/quote_template.xlsx` (keep the item rows at 23–52 and the total at G53), then regenerate the JSON:
+
+```bash
+python3 -c "import base64,json;json.dump({'format':'xlsx','base64':base64.b64encode(open('app/quote_template.xlsx','rb').read()).decode()},open('app/quote_template.json','w'))"
+```
 
 ## Data and privacy
 
