@@ -148,6 +148,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-item
 </footer>
 </div>
 <script src="vendor/jszip.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js"></script>
 <script>
 //---------------------------------------------------------------------
 //
@@ -2832,14 +2834,14 @@ const ADVT={en:{k:"Advisor session",start:"Start advisor session",startH:"Design
   q:"Question",of:"of",back:"Back",voice:"Tap an answer, or tap the mic and say it.",adv:"Mindvidia's advice",think:"Thinking about your answer…",unclear:"I didn't catch which option that was. Please tap one of the answers.",
   bh:"Your indicative AI factory blueprint",stats:["Platform","GPUs","Est. IT load","Storage","Deployment"],cols:["Pillar","Item","Qty","Unit price","Total"],capex:"One-time investment",annual:"Annual run-rate",tco:"3-year total cost",gpuaas:"Same capacity as GPU as a Service, 3 years",notes:"Advisor notes",
   disc:"Budgetary estimate for discussion only, not a quotation. List-price references and placeholders; final design, pricing, availability and delivery are confirmed by Mindware after a solution workshop. Prices exclude VAT, shipping and facility works.",
-  copy:"Copy BOQ as CSV",restart:"Restart advisor",scan:"Tap Show QR full screen, then scan it with your phone camera to save Ehab Adel's Mindware contact card with your complete financial proposal in its notes.",enlarge:"Show QR full screen",quote:"Download Mindware quotation (.xlsx)",go:"Continue to advisor session",copied:"BOQ copied. Paste into Excel.",answers:"Your answers"},
+  copy:"Copy BOQ as CSV",restart:"Restart advisor",scan:"Tap Show QR full screen, then scan it with your phone camera to save Ehab Adel's Mindware contact card with your complete financial proposal in its notes.",enlarge:"Show QR full screen",quote:"Download quotation (PDF)",quoteX:"Editable Excel copy",go:"Continue to advisor session",copied:"BOQ copied. Paste into Excel.",answers:"Your answers"},
  ar:{k:"جلسة استشارية",start:"ابدأ الجلسة الاستشارية",startH:"صمّموا مصنع الذكاء الاصطناعي مع ميندفيديا",startP:"اثنا عشر سؤالاً تأهيلياً عبر الأمن السيبراني للذكاء الاصطناعي، والذكاء الاصطناعي للبنية التحتية، والذكاء الاصطناعي كخدمة، مع نصيحة مباشرة بعد كل إجابة، ثم تقدير أولي للحجم وجدول كميات مبدئي.",
   intro:"لنصمم مصنع الذكاء الاصطناعي الخاص بكم معاً. سأطرح اثني عشر سؤالاً عبر ركائزنا الثلاث، وأقدّم لكم نصيحتي خلال ذلك، ثم أختم بتقدير أولي للحجم وجدول كميات مبدئي.",
   outro:"إليكم المخطط الأولي وجدول الكميات المبدئي. هذه أرقام تقديرية للميزانية، وسيراجع مهندسو الحلول لدينا التصميم معكم قبل أي عرض سعر.",
   q:"السؤال",of:"من",back:"رجوع",voice:"اضغطوا على إجابة، أو اضغطوا على الميكروفون وقولوها.",adv:"نصيحة ميندفيديا",think:"أفكر في إجابتكم…",unclear:"لم أتمكن من تحديد الخيار. يرجى الضغط على إحدى الإجابات.",
   bh:"المخطط الأولي لمصنع الذكاء الاصطناعي",stats:["المنصة","وحدات GPU","الحمل التقني المقدّر","التخزين","نموذج النشر"],cols:["الركيزة","البند","الكمية","سعر الوحدة","الإجمالي"],capex:"الاستثمار لمرة واحدة",annual:"التكلفة السنوية",tco:"التكلفة الإجمالية لثلاث سنوات",gpuaas:"السعة نفسها كوحدات GPU كخدمة لثلاث سنوات",notes:"ملاحظات المستشار",
   disc:"تقدير للميزانية لأغراض النقاش فقط وليس عرض سعر. يعتمد على أسعار قائمة مرجعية وقيم افتراضية؛ وتؤكد مايندوير التصميم والتسعير والتوفر والتسليم بعد ورشة حلول. الأسعار لا تشمل ضريبة القيمة المضافة والشحن وأعمال المرفق.",
-  copy:"نسخ جدول الكميات CSV",restart:"إعادة الجلسة",scan:"امسحوا الرمز لحفظ بطاقة اتصال مايندوير مع العرض المالي الكامل في الملاحظات.",enlarge:"عرض الرمز بملء الشاشة",quote:"تنزيل عرض سعر مايندوير (.xlsx)",go:"المتابعة إلى الجلسة الاستشارية",copied:"تم نسخ جدول الكميات. الصقوه في Excel.",answers:"إجاباتكم"}};
+  copy:"نسخ جدول الكميات CSV",restart:"إعادة الجلسة",scan:"امسحوا الرمز لحفظ بطاقة اتصال مايندوير مع العرض المالي الكامل في الملاحظات.",enlarge:"عرض الرمز بملء الشاشة",quote:"تنزيل عرض السعر (PDF)",quoteX:"نسخة Excel قابلة للتعديل",go:"المتابعة إلى الجلسة الاستشارية",copied:"تم نسخ جدول الكميات. الصقوه في Excel.",answers:"إجاباتكم"}};
 const RATES_DEF={hgx:700000,nvl72:4000000,rtx:150000,spark:4000,storTB:400,storSvc:15,fabric:60000,fabricE:30000,optic:1500,mgmt:15000,nvaie:4500,deployPct:8,colo:200,coman:10,fullman:15,gpuB:4.5,gpuR:1.8,
  assess:25000,guard:45000,siem:80000,msoc:120000,ndr:60000,cyberrec:300,pam:30000,appr:30000,keysight:35000,facility:40000,onboard:30000};
 const RATE_LBL={hgx:"HGX B300 8-GPU server",nvl72:"GB300 NVL72 rack",rtx:"8x RTX PRO 6000 server",spark:"DGX Spark",storTB:"AI storage per usable TB",storSvc:"Managed storage per TB per month",fabric:"800G fabric switch",fabricE:"400G Ethernet switch (RTX PRO clusters)",optic:"Optics and cables per GPU",mgmt:"Management/front-end switch",nvaie:"NVIDIA AI Enterprise per GPU per year",deployPct:"Design and deployment, % of hardware",colo:"Colocation per kW per month",coman:"Co-managed ops, % of capex per year",fullman:"Fully managed ops, % of capex per year",gpuB:"GPUaaS B300-class per GPU-hour",gpuR:"GPUaaS RTX PRO-class per GPU-hour",assess:"Secure Agent Assessment",guard:"Agent runtime guardrails implementation",siem:"SIEM integration of AI telemetry",msoc:"Managed SOC per year",ndr:"NDR for the AI fabric",cyberrec:"Cyber recovery per protected TB",pam:"Privileged access and MFA for agents",appr:"Approval and audit workflow",keysight:"Network validation (Keysight)",facility:"Facility readiness assessment",onboard:"GPUaaS onboarding and integration"};
@@ -2912,7 +2914,7 @@ function adviseHTML(t){const a=ADVT[S.lang],v=S.adv;
   ${b.gpuaas3?`<p class="note">${a.gpuaas}: <b><bdi dir="ltr">${usdS(b.gpuaas3)} (${aed(b.gpuaas3)})</bdi></b></p>`:""}
   ${b.notes.length?`<div class="card"><b>${a.notes}</b><span>${b.notes.map(esc).join(" ")}</span></div>`:""}
   <div class="pass"><dl>${ADV.map((q,i)=>`<dt>${ADVS[S.lang][i]}</dt><dd>${q[S.lang][1][S.adv.a[i]]||"—"}</dd>`).join("")}</dl><div id="qr" role="img" aria-label="QR code: Mindware contact card with your complete financial proposal"></div></div>
-  <p class="note"><b>${a.scan}</b></p><p class="note">${a.disc}</p><div class="opts"><button class="go" data-act="qrfull">${a.enlarge}</button><button class="go" data-act="quote">${a.quote}</button><button data-act="boqcsv">${a.copy}</button><button data-act="advstart">${a.restart}</button></div><p class="note" id="boqMsg"></p>`}
+  <p class="note"><b>${a.scan}</b></p><p class="note">${a.disc}</p><div class="opts"><button class="go" data-act="qrfull">${a.enlarge}</button><button class="go" data-act="quotepdf">${a.quote}</button><button data-act="quote">${a.quoteX}</button><button data-act="boqcsv">${a.copy}</button><button data-act="advstart">${a.restart}</button></div><p class="note" id="boqMsg"></p>`}
 function advAnsSummary(){return ADV.map((q,i)=>S.adv.a[i]>=0?`${i+1}. ${q.en[0]} -> ${q.en[1][S.adv.a[i]]}`:"").filter(Boolean).join("\n")}
 function advStart(){runTok++;hush();S.adv=newAdv();S.adv.started=true;S.bom=null;S.seg=SEGS.indexOf("advise");render();setPlayLabel();
   const tok=runTok;(async()=>{await say(ADVT[S.lang].intro,S.lang,"adv_intro");if(tok===runTok)advAsk(tok)})()}
@@ -2943,6 +2945,7 @@ panel.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");
   if(a==="advstart"||a==="advgo")advStart();
   if(a==="qrfull")qrFull();
   if(a==="quote"&&S.bom)downloadQuote();
+  if(a==="quotepdf"&&S.bom)downloadQuotePdf();
   if(a==="advopt")advAnswer(+b.dataset.i);
   if(a==="advback"&&S.adv&&S.adv.i>0){runTok++;hush();S.adv.i--;S.adv.advice="";render();advAsk(runTok)}
   if(a==="boqcsv"&&S.bom){try{await navigator.clipboard.writeText(boqCSV());$("boqMsg").textContent=ADVT[S.lang].copied}catch(err){$("boqMsg").textContent="Copy was blocked; try again."}}});
@@ -2987,6 +2990,74 @@ async function quoteXlsx(){if(typeof JSZip==="undefined")throw new Error("zip li
 let dl=null;
 async function downloadQuote(){const m=$("boqMsg");try{m.textContent=S.lang==="ar"?"جارٍ إعداد عرض السعر…":"Preparing the Mindware quotation…";
   const blob=await quoteXlsx(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`Mindware_Quotation_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").slice(0,30):""}.xlsx`;
+  if(dl){await dl.save({filename:name,data:blob});m.textContent=S.lang==="ar"?"تم حفظ عرض السعر.":"Quotation saved: "+name;return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);m.textContent="Quotation downloaded: "+name}
+  catch(e){m.textContent=e&&e.code==="declined"?(S.lang==="ar"?"تم إلغاء الحفظ.":"Save cancelled."):(S.lang==="ar"?"تعذّر إنشاء عرض السعر.":"Could not create the quotation: ")+(e&&e.message?e.message:"")}}
+
+/* ---------- Mindware Sales Quotation (PDF) — customer copy ---------- */
+const MW={navy:[27,60,140],blue:[41,128,201],cyan:[41,169,224],ink:[33,37,41],mute:[108,117,125],line:[214,222,232],band:[238,244,251]};
+let mwLogo=null;
+async function logoData(){if(mwLogo)return mwLogo;const r=await fetch("mw_logo.jpg");if(!r.ok)return null;const b=await r.blob();
+  mwLogo=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>ok(null);f.readAsDataURL(b)});return mwLogo}
+const pUSD=n=>"USD "+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtD=d=>d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+async function quotePdf(){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Error("PDF library missing");
+  const b=S.bom,v=S.visitor&&!S.visitor.anon?S.visitor:null,doc=new J({unit:"mm",format:"a4",compress:true});
+  if(typeof doc.autoTable!=="function")throw new Error("PDF table plugin missing");
+  const W=210,M=14,today=new Date(),until=new Date(today.getTime()+10*864e5),ref=proposalRef(),logo=await logoData();
+  doc.setProperties({title:`Mindware Sales Quotation ${ref}`,subject:"Budgetary quotation",author:CFG.name+", "+CFG.org,creator:"Mindvidia, GITEX Global 2026"});
+  const F=(st,sz,c)=>{doc.setFont("helvetica",st);doc.setFontSize(sz);doc.setTextColor(...(c||MW.ink))};
+  // header
+  if(logo)doc.addImage(logo,"JPEG",M,12,46,22.8);
+  F("bold",20,MW.navy);doc.text("SALES QUOTATION",W-M,20,{align:"right"});
+  F("normal",9.5,MW.mute);doc.text("Budgetary  |  Quote # "+ref,W-M,26,{align:"right"});
+  doc.text(fmtD(today),W-M,31,{align:"right"});
+  doc.setDrawColor(...MW.navy);doc.setLineWidth(.8);doc.line(M,39,W-M,39);doc.setDrawColor(...MW.cyan);doc.setLineWidth(.8);doc.line(M+((W-2*M)*.62),39,W-M,39);
+  // info blocks
+  const L=[["Addressed to",v?v.name:"—"],["Title",v&&v.role?v.role:"—"],["End user",v&&v.company?v.company:"—"],["Country","UAE"],["Email",v&&v.email?v.email:"—"],["Telephone",v&&v.phone?v.phone:"—"],["Prepared by",CFG.name]];
+  const R=[["Date",fmtD(today)],["Valid until",fmtD(until)],["Payment terms","In advance"],["Currency","USD"],["Incoterm","DDP"],["Lead time","TBC (NVIDIA allocation)"],["PO addressed to","Mindware Technologies"]];
+  const box=(x,y,w,title,rows)=>{doc.setFillColor(...MW.band);doc.roundedRect(x,y,w,8+R.length*6.2,1.5,1.5,"F");
+    F("bold",8.5,MW.navy);doc.text(title.toUpperCase(),x+4,y+5.5);
+    rows.forEach((r,i)=>{const yy=y+11.5+i*6.2;F("normal",8.5,MW.mute);doc.text(r[0],x+4,yy);F("bold",9,MW.ink);doc.text(doc.splitTextToSize(String(r[1]),w-40)[0],x+36,yy)})};
+  box(M,45,(W-2*M)*.5-3,"Customer",L);box(M+(W-2*M)*.5+3,45,(W-2*M)*.5-3,"Quotation details",R);
+  // items
+  const lines=b.lines;let total=0;
+  const rows=lines.map((l,i)=>{const unit=Math.round(l.price*100)/100,tot=Math.round(unit*l.qty*100)/100;total+=tot;
+    return [i+1,shortItem(l.item),l.item,Number(l.qty).toLocaleString("en-US"),pUSD(unit).slice(4),pUSD(tot).slice(4),productOf(l.item),l.kind==="annual"?"Annual":"One-time"]});
+  doc.autoTable({startY:45+8+R.length*6.2+7,margin:{left:M,right:M,bottom:22},
+    head:[["#","Item","Description","Qty","Unit price (USD)","Total (USD)","Vendor","Invoicing"]],body:rows,
+    foot:[[{content:"Total excluding VAT",colSpan:5,styles:{halign:"right"}},{content:pUSD(total),colSpan:3,styles:{halign:"left"}}]],showFoot:"lastPage",
+    theme:"grid",styles:{font:"helvetica",fontSize:7.8,cellPadding:{top:2,bottom:2,left:1.8,right:1.8},textColor:MW.ink,lineColor:MW.line,lineWidth:.2,valign:"top",overflow:"linebreak"},
+    headStyles:{fillColor:MW.navy,textColor:255,fontStyle:"bold",fontSize:7.8,valign:"middle"},
+    footStyles:{fillColor:MW.band,textColor:MW.navy,fontStyle:"bold",fontSize:10,cellPadding:3},
+    alternateRowStyles:{fillColor:[247,250,254]},
+    columnStyles:{0:{cellWidth:7,halign:"center"},1:{cellWidth:32,fontStyle:"bold",textColor:MW.navy},2:{cellWidth:"auto",textColor:[73,80,87]},3:{cellWidth:11,halign:"right"},4:{cellWidth:21,halign:"right"},5:{cellWidth:23,halign:"right",fontStyle:"bold"},6:{cellWidth:19},7:{cellWidth:17}}});
+  let y=doc.lastAutoTable.finalY+7;const need=h=>{if(y+h>297-24){doc.addPage();y=20}};
+  // notes
+  const sec=(t)=>{need(14);F("bold",9.5,MW.navy);doc.text(t,M,y);doc.setDrawColor(...MW.cyan);doc.setLineWidth(.4);doc.line(M,y+1.6,M+18,y+1.6);y+=6};
+  const para=(t,sz=8.4,c)=>{F("normal",sz,c||MW.ink);const ls=doc.splitTextToSize(t,W-2*M-4);need(ls.length*4+1);doc.text(ls,M,y);y+=ls.length*3.9+1.2};
+  const bullet=t=>{F("normal",8.2,MW.ink);const ls=doc.splitTextToSize(t,W-2*M-6);need(ls.length*3.8+1);doc.setFillColor(...MW.cyan);doc.circle(M+1.2,y-1.1,.7,"F");doc.text(ls,M+4,y);y+=ls.length*3.7+1.3};
+  sec("Special notes");
+  [`Budgetary quotation from the GITEX Global 2026 advisor session (${b.gpus} GPUs, ${b.platform}). Final pricing follows a Mindware solution workshop.`,
+   "Annual items show the first-year price and are invoiced yearly.","LPP is required for each end user.","Supply only, unless services are listed above.","The full end-user details must be stated on the purchase order."].forEach(bullet);
+  y+=3;sec("End-user details");
+  const eu=[["Company",v&&v.company||""],["Street address",""],["PO Box",""],["City",""],["Country","UAE"],["Contact person",v&&v.name||""],["Email",v&&v.email||""],["Telephone",v&&v.phone||""]];
+  need(eu.length/2*6.5+4);const cw=(W-2*M)/2;
+  eu.forEach((r,i)=>{const x=M+(i%2)*cw,yy=y+Math.floor(i/2)*6.5;F("normal",8.2,MW.mute);doc.text(r[0],x,yy);
+    doc.setDrawColor(...MW.line);doc.setLineWidth(.2);doc.line(x+26,yy+1,x+cw-6,yy+1);F("bold",8.6,MW.ink);if(r[1])doc.text(String(r[1]).slice(0,48),x+27,yy)});
+  y+=Math.ceil(eu.length/2)*6.5+4;
+  sec("Terms and conditions");
+  ["Prices include shipping charges.","Prices exclude customs duty and taxes (including withholding taxes), excise, duties or other government charges. Any such taxes now or hereafter imposed on sales, shipment or payments are for the buyer's account and will be added to the purchase price.",
+   "All orders must include the full end-user details and the full ship-to address.","Due to the current geopolitical situation, air freight may increase due to war and fuel surcharges beyond our control. Any such surcharges will be notified through our channel managers.",
+   "Purchase order, proforma invoice or quotation confirmation: if signed and/or stamped by the client or confirmed by email, this quotation is binding and acts as a purchase order."].forEach(bullet);
+  y+=4;need(16);F("bold",10,MW.navy);doc.text("Thank you for your business!",M,y);y+=5;
+  para("For any enquiry about this quotation, please contact:",8.4,MW.mute);F("bold",9,MW.ink);doc.text(`${CFG.name}, ${CFG.title}, ${CFG.org}`,M,y);y+=4.4;F("normal",8.6,MW.blue);doc.text(`${CFG.phone}   |   ${CFG.email}`,M,y);y+=4;
+  // footer on every page
+  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setDrawColor(...MW.line);doc.setLineWidth(.3);doc.line(M,297-15,W-M,297-15);
+    F("normal",7.5,MW.mute);doc.text(`${CFG.org} Technologies  |  ${CFG.name}  |  ${CFG.phone}  |  ${CFG.email}`,M,297-10);doc.text(`Quote ${ref}  ·  Page ${i} of ${n}`,W-M,297-10,{align:"right"})}
+  return doc.output("blob")}
+async function downloadQuotePdf(){const m=$("boqMsg");try{m.textContent=S.lang==="ar"?"جارٍ إعداد عرض السعر PDF…":"Preparing the PDF quotation…";
+  const blob=await quotePdf(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`Mindware_Quotation_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").slice(0,30):""}.pdf`;
   if(dl){await dl.save({filename:name,data:blob});m.textContent=S.lang==="ar"?"تم حفظ عرض السعر.":"Quotation saved: "+name;return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);m.textContent="Quotation downloaded: "+name}
   catch(e){m.textContent=e&&e.code==="declined"?(S.lang==="ar"?"تم إلغاء الحفظ.":"Save cancelled."):(S.lang==="ar"?"تعذّر إنشاء عرض السعر.":"Could not create the quotation: ")+(e&&e.message?e.message:"")}}
