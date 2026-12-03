@@ -63,6 +63,9 @@ main{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18p
 .card{border:1px solid var(--line);border-radius:14px;padding:12px;background:#0a1836}
 .card b{display:block;margin-bottom:4px}.card span{color:var(--mute);font-size:14px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts.big button{min-height:52px;padding:0 20px;font-size:17px}
+.card.pick.task{min-height:120px;font-size:18px;display:flex;flex-direction:column;justify-content:center;gap:6px}.card.pick.task b:first-child{font-size:30px}
+.card.pick{text-align:start;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}.card.pick.on{background:#0d2a4a;color:var(--ink);font-weight:400;border-color:var(--cy);box-shadow:0 0 0 2px rgba(62,230,255,.25)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .steps li{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;opacity:.35;transition:opacity .4s}
 .steps li.show{opacity:1}.st{font-weight:600;white-space:nowrap}.ok{color:var(--lime)}.hold{color:var(--warn)}.den{color:var(--bad)}
@@ -2455,47 +2458,49 @@ var qrcode = function() {
 const $=id=>document.getElementById(id);
 const L={
 en:{title:"The AI Factory Live",sub:"GITEX Global · 8–11 December 2026 · Expo City Dubai",auto:"Autopilot loop",ask:"Ask",ph:"Ask Mindvidia about the AI Factory…",start:"Start the show",pause:"Pause",resume:"Resume",
-chap:[["Welcome","Intro"],["Choose","0:00"],["Secure","0:45"],["Operate","2:15"],["Meter","3:45"],["Book","5:00"],["Advise","Blueprint"]],
+chap:[["Welcome","Intro"],["Task","Step 1"],["Security","Step 2"],["Data centre","Step 3"],["Cost","Step 4"],["Summary","Step 5"],["Advisor","Sizing"]],
 say:{
-welcome:"Welcome to The AI Factory Live. I'm Mindvidia, your host. Give us one AI workload and one constraint. In six minutes, you'll see how we keep the agent inside its boundaries, handle infrastructure pressure, and turn consumption into a service.",
-choose:"First, choose. Pick a maintenance scenario, and where you'd like the workload to run: your own premises, an in-country partner, or an approved cloud.",
-secure:"Now, security. Let's give the agent a badge. It reads a permitted runbook. When it tries to write the maintenance ticket, policy holds it for your approval. And when a pre-scripted request asks for a restricted file, it is denied and logged. Do you approve the ticket write?",
-approved:"Approved. The ticket is written, and your decision is recorded in the audit trail.",
-rejected:"Rejected. Nothing is written, and your decision is logged as evidence.",
-operate:"Next, operations. Lower the power ceiling, or choose a cooling degradation. Rack temperature is rising, so the agent recommends queuing a batch job to protect interactive response time. Would you approve queuing this background job to protect the interactive service?",
-batch:"Approved in simulation. Interactive response time is protected, and the batch job resumes when headroom returns.",
-meter:"Now, the receipt. The endpoint answered, and here is what it took: latency, input and output tokens, and an indicative price using a sample tariff. The receipt names the endpoint that actually served your request.",
-book:"Finally, your AI Factory Passport. It records your use case, placement, top constraint, and one observation. We can take this exact workload into a Secure Agent Assessment, an AI Factory Readiness Workshop, or a managed inference pilot. Which should we put on your Passport?",
-picked:"Lovely choice. It's on your Passport. Scan the code, and our team will book your next meeting."},
-w:{h:"Run an AI workload. Watch the agent, the infrastructure and the cost respond.",k:"Three views of one AI request",p:[["Cybersecurity for AI","Give the agent a badge: allowed, held for approval, denied, audited."],["AI for Infrastructure","Give the factory a power ceiling and watch the agent re-plan."],["AI as a Service","Give the workload a receipt: latency, tokens, indicative cost."]]},
-c:{k:"Step 1 · Choose",h:"Pick a scenario and a placement",s:"Maintenance scenario",pl:"Where should it run?",sc:["Cooling unit maintenance","Network switch firmware update","Storage expansion check"],pc:["Customer premises","In-country partner hosting","Approved cloud"]},
-s:{k:"Step 2 · Secure",h:"Give the agent a badge",b:"Sample evidence",run:"Run the agent",ap:"Approve the write",rj:"Reject",steps:["Read permitted runbook","Write maintenance ticket","Request restricted file (pre-scripted)","Audit event"],st:["Allowed","Held for approval","Denied","Logged"],apd:"Approved by visitor",rjd:"Rejected by visitor",note:"Runs on the rehearsed OpenShell demo profile with a mock ticketing connector. Partner SIEM view only after end-to-end test."},
-o:{k:"Step 3 · Operate",h:"Give the factory a power ceiling",b:"Simulated",cap:"Rack power ceiling",cool:"Cooling scenario",co:["Normal","Chiller at 80%","CRAH fan failure"],t:"Rack inlet temperature",lat:"Interactive p95 latency",job:"Batch job",run:"Running",q:"Queued",rec:"Agent recommends: queue the batch job to protect interactive response time.",ap:"Approve simulation",done:"Batch job queued. Interactive service protected.",note:"Rack power, cooling and scheduling are simulated. Measured endpoint latency is shown separately on the receipt."},
-m:{k:"Step 4 · Meter",h:"Give the workload a receipt",b:"Sample values",r:["Served by","Placement chosen","Latency","Input tokens","Output tokens","Sample tariff","Indicative cost"],srv:"DGX Spark on the stand",opt:"design option",tar:"AED 2.50 / M in · AED 10.00 / M out",mod:[["Customer premises","Your GPUs in your data centre, full control of data."],["In-country partner","Managed in-country, reserved capacity optional."],["Approved cloud","Elastic capacity in approved regions."]],note:"Sample rate card, excluding platform and hosting charges. Replace with live endpoint counters before the show."},
-b:{k:"Step 5 · Book",h:"Your AI Factory Passport",who:"Who is visiting?",sec:[["Government & banks","Secure Agent Assessment"],["Telcos & colocation","AI Factory Readiness Workshop"],["Enterprise AI teams","Managed Inference Pilot"]],f:["Use case","Placement","Top constraint","Observation","Next step"],obsA:"Approved the ticket write",obsR:"Rejected the ticket write",obsQ:"and queued the batch job",none:"Not chosen yet",note:"Scan to keep your Passport. No personal data is stored on this screen."},
+welcome:"Welcome to The AI Factory Live. I'm Mindvidia. In about four minutes, you'll watch an AI assistant do a real IT task, and you make the key calls: is it safe, can the data centre cope, and what does it cost?",
+choose:"Step one. Pick a task for the AI assistant.",
+secure:"Step two: is it safe? The assistant reads the repair manual, which is allowed. It tries to open a confidential file, and that is blocked automatically. Now it wants to create a change ticket in your system, so it pauses and asks you. Should it go ahead?",
+approved:"Done. The ticket is created, and your decision is recorded for audit.",
+rejected:"Blocked. Nothing changes, and your decision is recorded for audit.",
+operate:"Step three: can the data centre cope? It's a hot day and the racks are overheating. The assistant suggests pausing a low-priority job, so customer-facing apps stay fast. Do you agree?",
+batch:"Done. The job is paused, apps stay fast, and it resumes automatically when the temperature drops.",
+kept:"Understood. The job keeps running, so apps slow down until the heat drops. The assistant keeps watching.",
+meter:"Step four: what does it cost? Choose where you would run this assistant: your own data centre, a UAE partner, or an approved cloud. The receipt shows how fast it answered and what it cost.",
+book:"Finally, here is your AI Factory summary, with the meeting we recommend for you. Tap a different one if you prefer, then scan the code to keep it.",
+picked:"Great choice. Scan the code, and our team will follow up to book it."},
+w:{h:"Watch an AI assistant do a real IT task. You make the decisions.",k:"About 4 minutes · 3 decisions",p:[["Is it safe?","Cybersecurity for AI: you decide if the AI may change something in your systems."],["Can the data centre cope?","AI for Infrastructure: you decide how to handle a heat alarm."],["What does it cost?","AI as a Service: you choose where it runs and see the price."]]},
+c:{k:"Step 1 of 5",h:"Pick a task for the AI assistant",sc:["Fix a cooling alarm","Update network equipment","Check storage space"],pc:["Your own data centre","UAE partner data centre","Approved cloud"]},
+s:{k:"Step 2 of 5 · Cybersecurity for AI",h:"Should the AI create a change ticket?",steps:["Reads the repair manual","Tries to open a confidential file","Creates a change ticket in your system","Every action recorded for audit"],st:["Allowed","Blocked automatically","Waiting for you","Recorded"],ap:"Allow",rj:"Block",apd:"Allowed by you",rjd:"Blocked by you",note:"Demo system with a test ticketing tool. No real systems are changed."},
+o:{k:"Step 3 of 5 · AI for Infrastructure",h:"The data centre is overheating",b:"Simulated",t:"Rack temperature",lat:"App response time",job:"Low-priority job",run:"Running",q:"Paused",rec:"The AI suggests: pause the low-priority job so customer apps stay fast.",ap:"Yes, pause it",no:"No, keep it running",done:"Job paused. Customer apps stay fast.",kept:"Job kept running. Apps are slower until the heat drops.",note:"Simulated data centre values, for illustration."},
+m:{k:"Step 4 of 5 · AI as a Service",h:"Where would you run it?",pick:"Choose a location to see the receipt.",r:["Answered by","Runs on","Response time","Tokens in (question)","Tokens out (answer)","Price per million tokens","Cost of this request","Cost of 1,000 requests"],srv:"DGX Spark on this stand",mod:["Full control of your data, your own GPUs.","Managed for you in the UAE, data stays in-country.","Flexible capacity in approved regions."],note:"Sample prices for illustration, excluding hardware and hosting."},
+b:{k:"Step 5 of 5",h:"Your AI Factory summary",none:"Not chosen",obsA:"Allowed",obsR:"Blocked",opA:"Paused the job",opK:"Kept the job running"},
 introBtn:"▶ Play the intro film",introCap:"Playing the intro film: Mindvidia at GITEX 2026…",offline:"I'm offline right now, so I'll keep it short:",fall:"Great question. One of our solution engineers at the demo bench can go deeper on that with you."},
 ar:{title:"مصنع الذكاء الاصطناعي المباشر",sub:"جيتكس جلوبال · 8–11 ديسمبر 2026 · إكسبو سيتي دبي",auto:"تشغيل تلقائي متكرر",ask:"اسأل",ph:"اسألوا ميندفيديا عن مصنع الذكاء الاصطناعي…",start:"ابدأ العرض",pause:"إيقاف مؤقت",resume:"متابعة",
-chap:[["ترحيب","مقدمة"],["اختر","0:00"],["أمِّن","0:45"],["شغِّل","2:15"],["احسب","3:45"],["احجز","5:00"],["استشارة","المخطط"]],
+chap:[["ترحيب","مقدمة"],["المهمة","الخطوة 1"],["الأمن","الخطوة 2"],["مركز البيانات","الخطوة 3"],["التكلفة","الخطوة 4"],["الملخص","الخطوة 5"],["المستشار","التقدير"]],
 say:{
-welcome:"أهلاً بكم في مصنع الذكاء الاصطناعي المباشر. أنا ميندفيديا، مضيفتكم اليوم. أعطونا عبء عمل واحداً للذكاء الاصطناعي وقيداً واحداً، وخلال ست دقائق سترون كيف نُبقي الوكيل الذكي ضمن حدوده، ونتعامل مع ضغط البنية التحتية، ونحوّل الاستهلاك إلى خدمة.",
-choose:"أولاً، اختاروا. حددوا سيناريو صيانة، ومكان تشغيل عبء العمل: في مقرّكم، أو لدى شريك استضافة داخل الدولة، أو على سحابة معتمدة.",
-secure:"الآن، الأمن. لنمنح الوكيل شارة صلاحيات. يقرأ الوكيل دليل تشغيل مسموحاً به، وعندما يحاول كتابة تذكرة الصيانة، توقف السياسة الإجراء بانتظار موافقتكم. أما طلب الملف المقيّد المُعدّ مسبقاً، فيُرفض ويُسجَّل. هل توافقون على كتابة التذكرة؟",
-approved:"تمت الموافقة. كُتبت التذكرة، وسُجّل قراركم في سجل التدقيق.",
-rejected:"تم الرفض. لم يُكتب شيء، وسُجّل قراركم كدليل.",
-operate:"التالي، التشغيل. خفّضوا سقف الطاقة أو اختاروا تراجعاً في التبريد. حرارة الخزانة ترتفع، لذلك يوصي الوكيل بتأجيل مهمة دفعية لحماية زمن الاستجابة التفاعلي. هل توافقون على تأجيل هذه المهمة الخلفية لحماية الخدمة التفاعلية؟",
-batch:"تمت الموافقة في المحاكاة. زمن الاستجابة التفاعلي محمي، وتُستأنف المهمة الدفعية عند توفر السعة.",
-meter:"والآن، الإيصال. أجابت نقطة الخدمة، وهذا ما استهلكته: زمن الاستجابة، ورموز الإدخال والإخراج، وسعر تقديري وفق تعرفة نموذجية. ويحدد الإيصال نقطة الخدمة التي نفّذت طلبكم فعلياً.",
-book:"وأخيراً، جواز سفر مصنع الذكاء الاصطناعي. يسجّل حالة الاستخدام، ومكان التشغيل، وأهم قيد، وملاحظة واحدة من العرض. يمكننا نقل عبء العمل نفسه إلى تقييم الوكيل الآمن، أو ورشة جاهزية مصنع الذكاء الاصطناعي، أو تجربة الاستدلال المُدار. أيّها نضيف إلى جوازكم؟",
-picked:"اختيار رائع، أضفناه إلى جوازكم. امسحوا الرمز، وسيحجز فريقنا اجتماعكم القادم."},
-w:{h:"شغّلوا عبء عمل للذكاء الاصطناعي، وشاهدوا الوكيل والبنية التحتية والتكلفة تستجيب.",k:"ثلاث رؤى لطلب ذكاء اصطناعي واحد",p:[["الأمن السيبراني للذكاء الاصطناعي","امنحوا الوكيل شارة: مسموح، بانتظار الموافقة، مرفوض، مُدقَّق."],["الذكاء الاصطناعي للبنية التحتية","حددوا سقف طاقة للمصنع وشاهدوا الوكيل يعيد التخطيط."],["الذكاء الاصطناعي كخدمة","امنحوا عبء العمل إيصالاً: زمن الاستجابة، الرموز، التكلفة التقديرية."]]},
-c:{k:"الخطوة 1 · اختر",h:"اختاروا السيناريو ومكان التشغيل",s:"سيناريو الصيانة",pl:"أين يعمل؟",sc:["صيانة وحدة التبريد","تحديث برنامج مبدّل الشبكة","فحص توسعة التخزين"],pc:["مقر العميل","استضافة لدى شريك داخل الدولة","سحابة معتمدة"]},
-s:{k:"الخطوة 2 · أمِّن",h:"امنحوا الوكيل شارة",b:"دليل نموذجي",run:"شغّل الوكيل",ap:"وافق على الكتابة",rj:"ارفض",steps:["قراءة دليل التشغيل المسموح","كتابة تذكرة الصيانة","طلب ملف مقيّد (مُعدّ مسبقاً)","حدث التدقيق"],st:["مسموح","بانتظار الموافقة","مرفوض","مُسجَّل"],apd:"وافق الزائر",rjd:"رفض الزائر",note:"يعمل على ملف OpenShell التجريبي المُعدّ مع موصل تذاكر تجريبي. تُعرض واجهة SIEM الشريكة بعد اختبار كامل فقط."},
-o:{k:"الخطوة 3 · شغِّل",h:"حددوا سقف طاقة للمصنع",b:"محاكاة",cap:"سقف طاقة الخزانة",cool:"سيناريو التبريد",co:["طبيعي","المبرّد عند 80٪","عطل مروحة وحدة التبريد"],t:"حرارة مدخل الخزانة",lat:"زمن الاستجابة التفاعلي p95",job:"المهمة الدفعية",run:"قيد التشغيل",q:"مؤجلة",rec:"توصية الوكيل: أجّلوا المهمة الدفعية لحماية زمن الاستجابة التفاعلي.",ap:"وافق على المحاكاة",done:"تم تأجيل المهمة الدفعية. الخدمة التفاعلية محمية.",note:"طاقة الخزانة والتبريد والجدولة هنا محاكاة. زمن استجابة نقطة الخدمة يظهر منفصلاً في الإيصال."},
-m:{k:"الخطوة 4 · احسب",h:"امنحوا عبء العمل إيصالاً",b:"قيم نموذجية",r:["نفّذ الطلب","مكان التشغيل المختار","زمن الاستجابة","رموز الإدخال","رموز الإخراج","تعرفة نموذجية","التكلفة التقديرية"],srv:"DGX Spark على الجناح",opt:"خيار تصميم",tar:"2.50 درهم / مليون إدخال · 10.00 درهم / مليون إخراج",mod:[["مقر العميل","وحدات GPU في مركز بياناتكم، وتحكم كامل بالبيانات."],["شريك داخل الدولة","خدمة مُدارة داخل الدولة، مع سعة محجوزة اختيارية."],["سحابة معتمدة","سعة مرنة في مناطق معتمدة."]],note:"تعرفة نموذجية لا تشمل رسوم المنصة والاستضافة. استبدلوها بعدادات نقطة الخدمة الفعلية قبل العرض."},
-b:{k:"الخطوة 5 · احجز",h:"جواز سفر مصنع الذكاء الاصطناعي",who:"من الزائر؟",sec:[["الحكومة والبنوك","تقييم الوكيل الآمن"],["الاتصالات ومراكز الاستضافة","ورشة جاهزية مصنع الذكاء الاصطناعي"],["فرق الذكاء الاصطناعي في المؤسسات","تجربة الاستدلال المُدار"]],f:["حالة الاستخدام","مكان التشغيل","أهم قيد","ملاحظة","الخطوة التالية"],obsA:"وافق على كتابة التذكرة",obsR:"رفض كتابة التذكرة",obsQ:"وأجّل المهمة الدفعية",none:"لم يُختر بعد",note:"امسحوا الرمز للاحتفاظ بجوازكم. لا تُخزَّن أي بيانات شخصية على هذه الشاشة."},
+welcome:"أهلاً بكم في مصنع الذكاء الاصطناعي المباشر. أنا ميندفيديا. خلال أربع دقائق تقريباً، ستشاهدون مساعداً ذكياً ينفّذ مهمة تقنية حقيقية، وأنتم من يتخذ القرارات المهمة: هل هو آمن، وهل يتحمّل مركز البيانات، وكم يكلّف؟",
+choose:"الخطوة الأولى. اختاروا مهمة للمساعد الذكي.",
+secure:"الخطوة الثانية: هل هو آمن؟ يقرأ المساعد دليل الإصلاح، وهذا مسموح. ثم يحاول فتح ملف سري، فيُمنع تلقائياً. والآن يريد إنشاء تذكرة تغيير في نظامكم، لذلك يتوقف ويسألكم. هل يتابع؟",
+approved:"تم. أُنشئت التذكرة، وسُجّل قراركم لأغراض التدقيق.",
+rejected:"تم المنع. لم يتغيّر شيء، وسُجّل قراركم لأغراض التدقيق.",
+operate:"الخطوة الثالثة: هل يتحمّل مركز البيانات؟ اليوم حار والخزائن ترتفع حرارتها. يقترح المساعد إيقاف مهمة منخفضة الأولوية مؤقتاً، لتبقى تطبيقات العملاء سريعة. هل توافقون؟",
+batch:"تم. أُوقفت المهمة مؤقتاً، وبقيت التطبيقات سريعة، وستُستأنف تلقائياً عندما تنخفض الحرارة.",
+kept:"حسناً. تستمر المهمة في العمل، فتبطؤ التطبيقات حتى تنخفض الحرارة. ويواصل المساعد المراقبة.",
+meter:"الخطوة الرابعة: كم يكلّف؟ اختاروا أين تشغّلون هذا المساعد: في مركز بياناتكم، أو لدى شريك في الإمارات، أو على سحابة معتمدة. ويُظهر الإيصال سرعة الإجابة وتكلفتها.",
+book:"وأخيراً، إليكم ملخص مصنع الذكاء الاصطناعي، مع الاجتماع الذي نوصي به لكم. يمكنكم اختيار اجتماع آخر إن شئتم، ثم امسحوا الرمز للاحتفاظ به.",
+picked:"اختيار رائع. امسحوا الرمز، وسيتواصل فريقنا معكم لحجزه."},
+w:{h:"شاهدوا مساعداً ذكياً ينفّذ مهمة تقنية حقيقية. وأنتم تتخذون القرارات.",k:"نحو 4 دقائق · 3 قرارات",p:[["هل هو آمن؟","الأمن السيبراني للذكاء الاصطناعي: تقررون إن كان يحق للمساعد تغيير شيء في أنظمتكم."],["هل يتحمّل مركز البيانات؟","الذكاء الاصطناعي للبنية التحتية: تقررون كيف نتعامل مع إنذار الحرارة."],["كم يكلّف؟","الذكاء الاصطناعي كخدمة: تختارون مكان التشغيل وترون السعر."]]},
+c:{k:"الخطوة 1 من 5",h:"اختاروا مهمة للمساعد الذكي",sc:["إصلاح إنذار في التبريد","تحديث معدات الشبكة","فحص مساحة التخزين"],pc:["مركز بياناتكم","مركز بيانات شريك في الإمارات","سحابة معتمدة"]},
+s:{k:"الخطوة 2 من 5 · الأمن السيبراني للذكاء الاصطناعي",h:"هل يُنشئ المساعد تذكرة التغيير؟",steps:["يقرأ دليل الإصلاح","يحاول فتح ملف سري","يُنشئ تذكرة تغيير في نظامكم","كل إجراء مُسجَّل للتدقيق"],st:["مسموح","مُنع تلقائياً","بانتظاركم","مُسجَّل"],ap:"اسمح",rj:"امنع",apd:"سمحتم به",rjd:"منعتموه",note:"نظام تجريبي مع أداة تذاكر تجريبية. لا تتغيّر أي أنظمة حقيقية."},
+o:{k:"الخطوة 3 من 5 · الذكاء الاصطناعي للبنية التحتية",h:"حرارة مركز البيانات مرتفعة",b:"محاكاة",t:"حرارة الخزانة",lat:"زمن استجابة التطبيقات",job:"مهمة منخفضة الأولوية",run:"تعمل",q:"متوقفة مؤقتاً",rec:"يقترح المساعد: أوقفوا المهمة منخفضة الأولوية مؤقتاً لتبقى تطبيقات العملاء سريعة.",ap:"نعم، أوقفها",no:"لا، أبقها تعمل",done:"أُوقفت المهمة مؤقتاً. تطبيقات العملاء سريعة.",kept:"المهمة مستمرة. التطبيقات أبطأ حتى تنخفض الحرارة.",note:"قيم محاكاة لمركز البيانات، للتوضيح."},
+m:{k:"الخطوة 4 من 5 · الذكاء الاصطناعي كخدمة",h:"أين تشغّلونه؟",pick:"اختاروا مكاناً لعرض الإيصال.",r:["أجاب عنه","يعمل على","زمن الاستجابة","رموز الإدخال (السؤال)","رموز الإخراج (الإجابة)","السعر لكل مليون رمز","تكلفة هذا الطلب","تكلفة 1,000 طلب"],srv:"DGX Spark على هذا الجناح",mod:["تحكم كامل ببياناتكم، ووحدات GPU خاصة بكم.","خدمة مُدارة لكم في الإمارات، والبيانات تبقى داخل الدولة.","سعة مرنة في مناطق معتمدة."],note:"أسعار نموذجية للتوضيح، لا تشمل الأجهزة والاستضافة."},
+b:{k:"الخطوة 5 من 5",h:"ملخص مصنع الذكاء الاصطناعي",none:"لم يُختر",obsA:"سُمح",obsR:"مُنع",opA:"أوقف المهمة مؤقتاً",opK:"أبقى المهمة تعمل"},
 introBtn:"▶ تشغيل الفيلم التعريفي",introCap:"جارٍ تشغيل الفيلم التعريفي: ميندفيديا في جيتكس 2026…",offline:"أنا غير متصلة الآن، لذا سأوجز:",fall:"سؤال رائع. يمكن لأحد مهندسي الحلول عند طاولة العرض أن يشرح لكم ذلك بتفصيل أكبر."}};
 const SEGS=["welcome","choose","secure","operate","meter","book","advise"];
-const S={lang:"en",seg:0,sc:-1,pc:-1,ran:false,dec:null,ceil:120,cool:0,queued:false,sector:-1,offer:-1,lat:0,tin:0,tout:0,voice:"airy",visitor:null,answer:"",awaiting:false,qa:[],adv:null,bom:null};
+const S={lang:"en",seg:0,sc:-1,pc:-1,ran:true,dec:null,ceil:85,cool:1,queued:false,opDec:null,priI:-1,sector:-1,offer:-1,lat:0,tin:0,tout:0,voice:"airy",visitor:null,answer:"",awaiting:false,qa:[],adv:null,bom:null};
 const T=()=>L[S.lang];
 const panel=$("panel"),cap=$("cap"),mouth=$("mouth"),lids=$("lids"),fig=$("fig");let player=null,ictx=null,ian=null,clipOn=false;
 let tts=null,dict=null,sample=null,talking=false,talkId=0,runTok=0,paused=false;
@@ -2513,7 +2518,7 @@ function browserSay(text,lang,id){return new Promise(res=>{
   u.onstart=()=>setTalking(true);u.onend=u.onerror=()=>{if(id===talkId)setTalking(false);res()};speechSynthesis.speak(u)})}
 function ensurePlayer(){if(player)return;player=new Audio();player.preload="auto";
   try{ictx=new (window.AudioContext||window.webkitAudioContext)();const src=ictx.createMediaElementSource(player);ian=ictx.createAnalyser();ian.fftSize=512;src.connect(ian);ian.connect(ictx.destination)}catch(e){ian=null}}
-function playClip(url,id){ensurePlayer();return new Promise((res,rej)=>{
+function playClip(url,id){ensurePlayer();if(player._stop){try{player._stop()}catch(e){}}return new Promise((res,rej)=>{
   try{if(ictx&&ictx.state==="suspended")ictx.resume()}catch(e){}
   let fin=false;const end=ok=>{if(fin)return;fin=true;player.onended=player.onerror=null;if(id===talkId){clipOn=false;setTalking(false)}ok?res():rej()};
   player.onended=()=>end(true);player.onerror=()=>end(false);player._stop=()=>end(true);
@@ -2536,39 +2541,39 @@ function playIntro(){hush();const id=talkId;cap.dir=S.lang==="ar"?"rtl":"ltr";ca
 /* ---------- simulation ---------- */
 function sim(){const cf=[1,.8,.65][S.cool];const demand=S.queued?72:110;const capKW=Math.min(S.ceil,130*cf);const over=Math.max(0,demand-capKW);
   return{temp:+(24+over*.38+(1-cf)*10).toFixed(1),lat:Math.round(170+over*9+(S.queued?0:(1-cf)*60)),over}}
-function constraint(){const t=T();return `${t.o.co[S.cool]} · ${S.ceil} kW`}
+const TAR=[[.55,2.2],[.7,2.7],[.9,3.4]];
+function opText(t){return S.opDec===null?t.b.none:S.opDec?t.b.opA:t.b.opK}
 
 /* ---------- render ---------- */
 const pill=(arr,sel,act)=>arr.map((x,i)=>`<button data-act="${act}" data-i="${i}" class="${i===sel?"on":""}">${x}</button>`).join("");
 function render(){
   const t=T(),k=SEGS[S.seg];panel.dir=S.lang==="ar"?"rtl":"ltr";let h="";
   if(k==="welcome")h=welcomeHTML(t);if(false)h=`<span class="k">${t.w.k}</span><h2>${t.w.h}</h2><div class="grid3">${t.w.p.map(p=>`<div class="card"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("")}</div><div class="opts"><button data-act="intro">${t.introBtn}</button></div>`;
-  if(k==="choose")h=`<span class="k">${t.c.k}</span><h2>${t.c.h}</h2><p>${t.c.s}</p><div class="opts">${pill(t.c.sc,S.sc,"sc")}</div><p>${t.c.pl}</p><div class="opts">${pill(t.c.pc,S.pc,"pc")}</div>`;
-  if(k==="secure"){const st=[["ok",t.s.st[0]],S.dec===null?["hold",t.s.st[1]]:S.dec?["ok",t.s.apd]:["den",t.s.rjd],["den",t.s.st[2]],["ok",t.s.st[3]]];
-    const shown=!S.ran?0:S.dec===null?2:4;
-    h=`<span class="k">${t.s.k}<span class="badge">${t.s.b}</span></span><h2>${t.s.h}</h2><ol class="steps">${t.s.steps.map((s,i)=>`<li class="${i<shown?"show":""}"><span>${s}</span><span class="st ${st[i][0]}">${i<shown?st[i][1]:"·"}</span></li>`).join("")}</ol>
-    <div class="opts">${!S.ran?`<button class="go" data-act="run">${t.s.run}</button>`:S.dec===null?`<button class="go" data-act="dec" data-i="1">${t.s.ap}</button><button class="no" data-act="dec" data-i="0">${t.s.rj}</button>`:""}</div><p class="note">${t.s.note}</p>`}
+  if(k==="choose")h=`<span class="k">${t.c.k}</span><h2>${t.c.h}</h2><div class="grid3">${t.c.sc.map((x,i)=>`<button class="card pick task${i===S.sc?" on":""}" data-act="sc" data-i="${i}"><b>${["🌡️","🔌","💾"][i]}</b><b>${x}</b></button>`).join("")}</div>`;
+  if(k==="secure"){const st=[["ok",t.s.st[0]],["den",t.s.st[1]],S.dec===null?["hold",t.s.st[2]]:S.dec?["ok",t.s.apd]:["den",t.s.rjd],["ok",t.s.st[3]]];
+    const shown=S.dec===null?3:4;
+    h=`<span class="k">${t.s.k}</span><h2>${t.s.h}</h2><ol class="steps">${t.s.steps.map((s,i)=>`<li class="${i<shown?"show":""}"><span>${s}</span><span class="st ${st[i][0]}">${i<shown?st[i][1]:"·"}</span></li>`).join("")}</ol>
+    <div class="opts big">${S.dec===null?`<button class="go" data-act="dec" data-i="1">${t.s.ap}</button><button class="no" data-act="dec" data-i="0">${t.s.rj}</button>`:""}</div><p class="note">${t.s.note}</p>`}
   if(k==="operate"){const s=sim(),hot=s.temp>30;
     h=`<span class="k">${t.o.k}<span class="badge">${t.o.b}</span></span><h2>${t.o.h}</h2>
-    <div class="row"><span>${t.o.cap}</span><input type="range" id="ceil" min="50" max="130" step="5" value="${S.ceil}" aria-label="${t.o.cap}"><span class="num">${S.ceil} kW</span></div>
-    <div class="row"><span>${t.o.cool}</span><div class="opts">${pill(t.o.co,S.cool,"cool")}</div><span></span></div>
     <div class="meter">
      <div class="row"><span>${t.o.t}</span><div class="bar"><i style="width:${Math.min(100,(s.temp-18)/22*100)}%;background:${hot?"var(--bad)":"var(--cy)"}"></i></div><span class="num">${s.temp} °C</span></div>
      <div class="row"><span>${t.o.lat}</span><div class="bar"><i style="width:${Math.min(100,s.lat/12)}%;background:${s.lat>400?"var(--warn)":"var(--lime)"}"></i></div><span class="num">${s.lat} ms</span></div>
      <div class="row"><span>${t.o.job}</span><span class="${S.queued?"hold":"ok"}">${S.queued?t.o.q:t.o.run}</span><span></span></div>
     </div>
-    ${S.queued?`<p class="ok">${t.o.done}</p>`:hot?`<div class="card"><b class="hold">${t.o.rec}</b><div class="opts" style="margin-top:8px"><button class="go" data-act="batch">${t.o.ap}</button></div></div>`:""}
+    ${S.opDec===null?`<div class="card"><b class="hold">${t.o.rec}</b><div class="opts big" style="margin-top:8px"><button class="go" data-act="batch">${t.o.ap}</button><button class="no" data-act="keep">${t.o.no}</button></div></div>`:`<p class="${S.opDec?"ok":"hold"}">${S.opDec?t.o.done:t.o.kept}</p>`}
     <p class="note">${t.o.note}</p>`}
   if(k==="meter"){if(!S.tin){S.lat=380+Math.round(Math.random()*240);S.tin=380+Math.round(Math.random()*80);S.tout=240+Math.round(Math.random()*80)}
-    const cost=(S.tin*2.5+S.tout*10)/1e6,pc=S.pc<0?t.b.none:`${t.c.pc[S.pc]} (${t.m.opt})`;
-    const v=[t.m.srv,pc,`${S.lat} ms`,S.tin.toLocaleString("en"),S.tout.toLocaleString("en"),t.m.tar,`AED ${cost.toFixed(5)}`];
-    h=`<span class="k">${t.m.k}<span class="badge">${t.m.b}</span></span><h2>${t.m.h}</h2><div class="rec">${t.m.r.map((r,i)=>`<div class="${i===6?"tot":""}"><span>${r}</span><span>${v[i]}</span></div>`).join("")}</div>
-    <div class="grid3">${t.m.mod.map((m,i)=>`<div class="card" style="${i===S.pc?"border-color:var(--cy)":""}"><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}</div><p class="note">${t.m.note}</p>`}
+    const cards=`<div class="grid3">${t.c.pc.map((m,i)=>`<button class="card pick${i===S.pc?" on":""}" data-act="pc" data-i="${i}"><b>${m}</b><span>${t.m.mod[i]}</span></button>`).join("")}</div>`;
+    let rec=`<p class="note">${t.m.pick}</p>`;
+    if(S.pc>=0){const tr=TAR[S.pc],cost=(S.tin*tr[0]+S.tout*tr[1])/1e6;
+      const v=[t.m.srv,t.c.pc[S.pc],`${S.lat} ms`,S.tin.toLocaleString("en"),S.tout.toLocaleString("en"),`$${tr[0].toFixed(2)} in · $${tr[1].toFixed(2)} out`,`$${cost.toFixed(4)}`,`$${(cost*1000).toFixed(2)}`];
+      rec=`<div class="rec">${t.m.r.map((r,i)=>`<div class="${i===7?"tot":""}"><span>${r}</span><span><bdi dir="ltr">${v[i]}</bdi></span></div>`).join("")}</div>`}
+    h=`<span class="k">${t.m.k}</span><h2>${t.m.h}</h2>${cards}${rec}<p class="note">${t.m.note}</p>`}
   if(k==="book")h=bookHTML(t);
   if(k==="advise")h=adviseHTML(t);
   panel.innerHTML=h;
   if(k==="book"||(k==="advise"&&S.bom))drawQR();
-  const c=$("ceil");if(c)c.oninput=e=>{S.ceil=+e.target.value;render()};
   chapters()}
 function drawQR(){const el=$("qr");if(!el||typeof qrcode==="undefined")return;
   try{qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];const big=!!S.bom&&SEGS[S.seg]==="advise",q=qrcode(0,big?"L":"M");q.addData(vcard(),"Byte");q.make();const svg=q.createSvgTag({cellSize:4,margin:4,scalable:true});el.innerHTML=svg;el.classList.toggle("big",big);S.qrSvg=svg}catch(err){el.textContent=""}}
@@ -2581,24 +2586,25 @@ function applyLang(){const t=T();document.body.classList.toggle("ar",S.lang==="a
 function setPlayLabel(){const t=T();$("playB").textContent=runTok&&!paused&&showing?t.pause:showing&&paused?t.resume:t.start}
 
 /* ---------- actions ---------- */
-async function runAgent(){S.ran=true;render()}
-async function decide(ok){S.dec=ok;render();await say(T().say[ok?"approved":"rejected"],S.lang,ok?"approved":"rejected")}
-async function approveBatch(){S.queued=true;render();await say(T().say.batch,S.lang,"batch")}
+async function decide(ok){S.dec=ok;render();saveLead();await say(T().say[ok?"approved":"rejected"],S.lang,ok?"approved":"rejected")}
+async function approveBatch(){S.queued=true;S.opDec=true;render();saveLead();await say(T().say.batch,S.lang,"batch")}
+async function keepBatch(){S.queued=false;S.opDec=false;render();saveLead();await say(T().say.kept,S.lang,"kept")}
+async function pickPri(i){const v=S.visitor;if(!v||v.anon)return;S.awaiting=false;S.answer=L[S.lang].pri[v.sector][i];S.priI=i;render();saveLead();await say(T().say.ack,S.lang,"ack")}
 async function pickSector(i){S.offer=i;S.sector=i;render();saveLead();await say(T().say.picked,S.lang,"picked")}
 panel.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
-  if(a==="sc"){S.sc=i;render()}if(a==="pc"){S.pc=i;render()}if(a==="cool"){S.cool=i;render()}
-  if(a==="run")runAgent();if(a==="intro")playIntro();if(a==="dec")decide(!!i);if(a==="batch")approveBatch();if(a==="sector")pickSector(i)});
+  if(a==="sc"){S.sc=i;render();saveLead()}if(a==="pc"){const first=S.pc<0;S.pc=i;render();saveLead();if(first&&SEGS[S.seg]==="meter")say(T().say.services,S.lang,"services")}
+  if(a==="intro")playIntro();if(a==="dec"&&S.dec===null)decide(!!i);if(a==="batch"&&S.opDec===null)approveBatch();if(a==="keep"&&S.opDec===null)keepBatch();if(a==="sector")pickSector(i);if(a==="pri")pickPri(i)});
 
 /* ---------- show flow ---------- */
 let showing=false;
-function reset(){Object.assign(S,{sc:-1,pc:-1,ran:false,dec:null,ceil:120,cool:0,queued:false,sector:-1,offer:-1,tin:0,answer:"",awaiting:false,qa:[],adv:null,bom:null})}
+function reset(){Object.assign(S,{sc:-1,pc:-1,ran:true,dec:null,ceil:85,cool:1,queued:false,opDec:null,priI:-1,sector:-1,offer:-1,tin:0,answer:"",awaiting:false,qa:[],adv:null,bom:null})}
 async function autoAct(k,tok){const ok=()=>tok===runTok;
-  if(k==="choose"){await wait(900);if(!ok())return;S.sc=Math.floor(Math.random()*3);render();await wait(900);if(!ok())return;S.pc=Math.floor(Math.random()*3);render();await wait(1200)}
-  if(k==="secure"){await wait(600);if(!ok())return;runAgent();await wait(1800);if(!ok())return;await decide(true);await wait(800)}
-  if(k==="operate"){await wait(700);if(!ok())return;S.cool=1;render();await wait(900);if(!ok())return;S.ceil=85;render();await wait(1600);if(!ok())return;await approveBatch();await wait(600)}
-  if(k==="meter")await wait(4000);
+  if(k==="choose"){await wait(1200);if(!ok())return;S.sc=Math.floor(Math.random()*3);render();await wait(1200)}
+  if(k==="secure"){await wait(1500);if(!ok())return;await decide(true);await wait(800)}
+  if(k==="operate"){await wait(1500);if(!ok())return;await approveBatch();await wait(600)}
+  if(k==="meter"){await wait(1200);if(!ok())return;S.pc=Math.floor(Math.random()*3);render();await say(T().say.services,S.lang,"services");await wait(2500)}
   if(k==="book"){await wait(900);if(!ok())return;await pickSector(Math.floor(Math.random()*4));await wait(6000)}}
-async function waitVisitor(k,tok){const done={choose:()=>S.sc>=0&&S.pc>=0,secure:()=>S.dec!==null&&!talking,operate:()=>S.queued&&!talking,book:()=>(S.visitor&&!S.visitor.anon?S.answer:S.offer>=0)&&!talking}[k];
+async function waitVisitor(k,tok){const live=S.visitor&&!S.visitor.anon;const done={choose:()=>S.sc>=0,secure:()=>S.dec!==null&&!talking,operate:()=>S.opDec!==null&&!talking,meter:()=>S.pc>=0&&!talking,book:()=>(live?S.answer:S.offer>=0)&&!talking}[k];
   if(!done)return wait(3500);const t0=Date.now();while(tok===runTok&&!done()&&Date.now()-t0<60000)await wait(400);await wait(1500)}
 async function show(from){const tok=++runTok;showing=true;paused=false;setPlayLabel();
   for(let i=from;i<=SEGS.indexOf("book");i++){if(tok!==runTok)return;S.seg=i;if(i===1&&from<=1&&$("auto").checked)reset();render();
@@ -2620,16 +2626,16 @@ document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(
 /* ---------- Q&A ---------- */
 const KB=`You are Mindvidia, the warm, smart, softly spoken host robot on the Mindware stand at GITEX Global 2026 (8–11 December, Dubai Exhibition Centre, Expo City Dubai; GITEX Summit 7 December at DWTC). The stand is "The AI Factory Live": one bilingual operations agent, one visitor decision, three views of the same AI request.
 Showcase pillars:
-1) Cybersecurity for AI, "Give the agent a badge": agent reads a permitted runbook, policy holds a ticket write for human approval, a pre-scripted request for a restricted synthetic file is denied and logged. NVIDIA OpenShell governs agent activity at runtime (announced 21 Oct 2026); NVIDIA data center design adds Vera CPUs and BlueField-4 with Sentry. TrendAI may join for an approved integration. Offer: Secure Agent Assessment (tool permissions, egress, monitoring, audit evidence, approval workflow).
-2) AI for Infrastructure, "Give the factory a power ceiling": visitor applies a simulated cooling constraint; agent recommends queuing a batch job to protect interactive response time. NVIDIA DSX brings compute, networking, storage, power and cooling together; DSX POD turns it into factory-built modules (partners target worldwide modular delivery in early 2027). Partners: an OEM, DDN, Keysight (network validation), a cooling partner. Offer: AI Factory Readiness Workshop (power and cooling, GPU sizing, storage, network validation, modular options).
-3) AI as a Service, "Give the workload a receipt": choose customer premises, in-country partner hosting or approved cloud; receipt shows latency, input/output tokens and an indicative price on a sample tariff. NVIDIA inference reference architecture, NIM and Nemotron on DGX Spark, Dynamo for multi-node serving. Offer: scoped managed inference pilot; reserved GPU capacity and managed business agents quoted separately.
-The live demo runs on a DGX Spark on the stand. Visitors leave with an AI Factory Passport (use case, placement, top constraint, one observation, QR to book). Government and banks -> Secure Agent Assessment; telcos and colocation -> AI Factory Readiness Workshop; enterprise AI teams -> Managed Inference Pilot. Optional sessions: Forensics Replay, The Gulf Heat Test, private AI Offtaker Clinic.
+1) Cybersecurity for AI, step 2 "Is it safe?": the assistant reads the repair manual (allowed), its attempt to open a confidential file is blocked automatically, and creating a change ticket pauses for the visitor to Allow or Block; every action is recorded for audit. NVIDIA OpenShell governs agent activity at runtime (announced 21 Oct 2026); NVIDIA data center design adds Vera CPUs and BlueField-4 with Sentry. TrendAI may join for an approved integration. Offer: Secure Agent Assessment (tool permissions, egress, monitoring, audit evidence, approval workflow).
+2) AI for Infrastructure, step 3 "Can the data centre cope?": simulated racks overheat on a hot day; the assistant suggests pausing a low-priority job so customer apps stay fast, and the visitor says yes or no. NVIDIA DSX brings compute, networking, storage, power and cooling together; DSX POD turns it into factory-built modules (partners target worldwide modular delivery in early 2027). Partners: an OEM, DDN, Keysight (network validation), a cooling partner. Offer: AI Factory Readiness Workshop (power and cooling, GPU sizing, storage, network validation, modular options).
+3) AI as a Service, step 4 "What does it cost?": the visitor chooses their own data centre, a UAE partner data centre or an approved cloud; the receipt shows response time, tokens and a sample price in USD per request and per 1,000 requests. NVIDIA inference reference architecture, NIM and Nemotron on DGX Spark, Dynamo for multi-node serving. Offer: scoped managed inference pilot; reserved GPU capacity and managed business agents quoted separately.
+The live demo runs on a DGX Spark on the stand. Step 1 is picking a task (cooling alarm, network update, storage check). Visitors finish with an AI Factory summary (task, their two decisions, where it runs, what matters most to them, recommended meeting) and a QR code that saves Ehab's contact. Government and banks -> Secure Agent Assessment; telcos and colocation -> AI Factory Readiness Workshop; enterprise AI teams -> Managed Inference Pilot. Optional sessions: Forensics Replay, The Gulf Heat Test, private AI Offtaker Clinic.
 Rules: reply in the same language as the visitor (Arabic or English), in 2–3 short spoken sentences (max 60 words), plain text, no lists or markdown. Never quote prices, delivery dates, stock or availability in the Gulf; offer a meeting with the team instead. Say clearly that rack power, cooling and tariffs on screen are simulated or samples. Do not invent customers or results. If unsure, invite them to the demo bench or the Passport desk.`;
 const FAQ=[[/colo|hosting|gpu ?as|gpuaas|capacity|rent|استضافة|سعة|تأجير/i,{en:"",ar:""},"services"],[/openshell|secur|agent|badge|أمن|وكيل/i,{en:"OpenShell governs what an AI agent can do at runtime: allowed reads pass, sensitive writes wait for human approval, and restricted requests are denied and logged. After GITEX we offer a Secure Agent Assessment.",ar:"يتحكم OpenShell بما يمكن للوكيل الذكي فعله أثناء التشغيل: القراءة المسموحة تمر، والكتابة الحساسة تنتظر موافقة بشرية، والطلبات المقيّدة تُرفض وتُسجَّل. وبعد جيتكس نقدم تقييم الوكيل الآمن."},"faq0"],
 [/dsx|cool|power|rack|infra|تبريد|طاقة|بنية/i,{en:"NVIDIA DSX designs compute, networking, storage, power and cooling as one factory, and DSX POD builds it as modules. Our AI Factory Readiness Workshop sizes it for your site with our partners.",ar:"يصمم NVIDIA DSX الحوسبة والشبكات والتخزين والطاقة والتبريد كمصنع واحد، ويحوّله DSX POD إلى وحدات جاهزة. وورشة جاهزية مصنع الذكاء الاصطناعي تحدد الحجم المناسب لموقعكم مع شركائنا."},"faq1"],
 [/price|cost|token|receipt|service|pilot|سعر|تكلفة|خدمة/i,{en:"Every request gets a receipt with latency, tokens and an indicative price. The tariff on screen is a sample; our team scopes real pricing in a managed inference pilot.",ar:"كل طلب يحصل على إيصال بزمن الاستجابة والرموز وسعر تقديري. التعرفة المعروضة نموذجية، ويحدد فريقنا التسعير الفعلي ضمن تجربة الاستدلال المُدار."},"faq2"],
 [/spark|demo|gpu|عرض/i,{en:"Everything you see runs on the DGX Spark right here on our demo bench. Our solution engineer can walk you through it.",ar:"كل ما ترونه يعمل على جهاز DGX Spark هنا على طاولة العرض، ويمكن لمهندس الحلول أن يشرحه لكم."},"faq3"],
-[/passport|book|meet|workshop|جواز|احجز|اجتماع|ورشة/i,{en:"Your AI Factory Passport records your scenario and books the right next meeting: a Secure Agent Assessment, an AI Factory Readiness Workshop, or a managed inference pilot.",ar:"يسجّل جواز سفر مصنع الذكاء الاصطناعي السيناريو الخاص بكم ويحجز الاجتماع المناسب: تقييم الوكيل الآمن، أو ورشة الجاهزية، أو تجربة الاستدلال المُدار."},"faq4"]];
+[/passport|summary|book|meet|workshop|جواز|ملخص|احجز|اجتماع|ورشة/i,{en:"Your AI Factory summary records your decisions and books the right next meeting: a Secure Agent Assessment, an AI Factory Readiness Workshop, or a managed inference pilot.",ar:"يسجّل ملخص مصنع الذكاء الاصطناعي قراراتكم ويحجز الاجتماع المناسب: تقييم الوكيل الآمن، أو ورشة الجاهزية، أو تجربة الاستدلال المُدار."},"faq4"]];
 async function ask(q){q=q.trim();if(!q)return;if(SEGS[S.seg]==="advise"&&S.adv&&S.adv.started&&!S.adv.done){hush();return advVoice(q)}if(S.awaiting)return recordAnswer(q);runTok++;hush();const lang=/[\u0600-\u06FF]/.test(q)?"ar":"en";
   cap.dir=lang==="ar"?"rtl":"ltr";cap.textContent="…";
   if(sample){try{const r=await sample([{role:"user",content:KB+visitorCtx()+"\n\nVisitor says: "+q}],{modelTier:"quick",cache:false,onText:({text})=>{cap.textContent=text}});
@@ -2643,46 +2649,38 @@ const SECKEYS=["gov","bank","telco","colo","cloud","ent"],OFFER_OF={gov:0,bank:0
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 Object.assign(L.en,{sec:["Government","Banking & finance","Telecom","Colocation / data center","AI cloud / GPU provider","Enterprise"],
  off:["Secure Agent Assessment","AI Factory Readiness Workshop","AI Capacity Sourcing Review","Managed Inference Pilot"],
- ci:{k:"Visitor check-in",h:"Welcome! Tell Mindvidia who you are",name:"Full name",company:"Company",role:"Job title",sector:"Sector",email:"Work email (optional)",phone:"Mobile (optional)",consent:"I agree that Mindware may keep these details and contact me about this demo.",start:"Start my live demo",skip:"Continue without saving",req:"Please add your name, company and sector to start.",hi:"Visitor",newv:"New visitor",prompt:"Hello! Please check in on the screen so I can tailor the demo to you."},
+ ci:{k:"Visitor check-in",h:"Welcome! Tell Mindvidia who you are",name:"Full name",company:"Company",role:"Job title",sector:"Sector",email:"Work email (optional)",phone:"Mobile (optional)",golive:"When do you plan to go live? (optional)",gl:["Within 3 months","3 to 6 months","6 to 12 months","Later, or still exploring"],consent:"I agree that Mindware may keep these details and contact me about this demo.",start:"Start my live demo",skip:"Continue without saving",req:"Please add your name, company and sector to start.",hi:"Visitor",newv:"New visitor",prompt:"Hello! Please check in on the screen so I can tailor the demo to you."},
  greet:"Welcome, {n}! Lovely to have {c} with us. I'll tailor today's demo to you.",
- b2:{f:["Visitor","Use case","Placement","Top constraint","Observation","Your answer","Next step"],next:"Recommended next step",qk:"Mindvidia asks",ans:"Tap the mic and answer, or type in the box under Mindvidia.",note:"Scan to save Mindware's contact card with your Passport. Details are stored only with your consent."}});
+ b2:{f:["Visitor","Task","Security decision","Data centre decision","Runs on","What matters most","Next meeting"],next:"Recommended next meeting",qk:"One quick question: what matters most to you right now?",adv:"Want a full sizing and budget for your own AI factory?",note:"Scan to save Mindware's contact card with this summary. Your details are kept only if you agreed at check-in."},
+ pri:{gov:["Keeping data and AI in-country","Controlling what AI agents can do","Moving AI pilots into production"],bank:["Controlling and auditing AI agents","Lowering the cost of AI","Moving AI pilots into production"],telco:["Selling AI services to our customers","Using AI in our own network operations","Building GPU capacity"],colo:["Adding high-density, liquid-cooled racks","Attracting AI tenants","Offering GPU as a Service"],cloud:["Raising GPU utilisation","Securing more GPU capacity","Managed AI services for tenants"],ent:["Moving AI pilots into production","Keeping AI safe and governed","Knowing the cost before we scale"]}});
 Object.assign(L.ar,{sec:["جهة حكومية","البنوك والخدمات المالية","الاتصالات","الاستضافة المشتركة / مراكز البيانات","سحابة ذكاء اصطناعي / مزود GPU","مؤسسة"],
  off:["تقييم الوكيل الآمن","ورشة جاهزية مصنع الذكاء الاصطناعي","مراجعة توريد سعة الذكاء الاصطناعي","تجربة الاستدلال المُدار"],
- ci:{k:"تسجيل الزائر",h:"أهلاً بكم! عرّفوا ميندفيديا بأنفسكم",name:"الاسم الكامل",company:"الشركة",role:"المسمى الوظيفي",sector:"القطاع",email:"البريد الإلكتروني للعمل (اختياري)",phone:"رقم الجوال (اختياري)",consent:"أوافق على أن تحتفظ مايندوير بهذه البيانات وتتواصل معي بخصوص هذا العرض.",start:"ابدأ عرضي المباشر",skip:"المتابعة دون حفظ",req:"يرجى إدخال الاسم والشركة والقطاع للبدء.",hi:"الزائر",newv:"زائر جديد",prompt:"مرحباً! يرجى التسجيل على الشاشة لأصمم العرض لكم."},
+ ci:{k:"تسجيل الزائر",h:"أهلاً بكم! عرّفوا ميندفيديا بأنفسكم",name:"الاسم الكامل",company:"الشركة",role:"المسمى الوظيفي",sector:"القطاع",email:"البريد الإلكتروني للعمل (اختياري)",phone:"رقم الجوال (اختياري)",golive:"متى تخططون للإطلاق؟ (اختياري)",gl:["خلال 3 أشهر","من 3 إلى 6 أشهر","من 6 إلى 12 شهراً","لاحقاً، أو ما زلنا نستكشف"],consent:"أوافق على أن تحتفظ مايندوير بهذه البيانات وتتواصل معي بخصوص هذا العرض.",start:"ابدأ عرضي المباشر",skip:"المتابعة دون حفظ",req:"يرجى إدخال الاسم والشركة والقطاع للبدء.",hi:"الزائر",newv:"زائر جديد",prompt:"مرحباً! يرجى التسجيل على الشاشة لأصمم العرض لكم."},
  greet:"أهلاً {n}! يسعدنا وجود {c} معنا، وسأصمم عرض اليوم خصيصاً لكم.",
- b2:{f:["الزائر","حالة الاستخدام","مكان التشغيل","أهم قيد","ملاحظة","إجابتكم","الخطوة التالية"],next:"الخطوة التالية المقترحة",qk:"سؤال ميندفيديا",ans:"اضغطوا على الميكروفون وأجيبوا، أو اكتبوا في المربع أسفل ميندفيديا.",note:"امسحوا الرمز لحفظ بطاقة اتصال مايندوير مع جوازكم. لا تُحفظ البيانات إلا بموافقتكم."}});
+ b2:{f:["الزائر","المهمة","قرار الأمن","قرار مركز البيانات","مكان التشغيل","الأهم لكم","الاجتماع التالي"],next:"الاجتماع الموصى به",qk:"سؤال سريع: ما الأهم لكم الآن؟",adv:"هل تريدون تقديراً كاملاً للحجم والميزانية لمصنع الذكاء الاصطناعي الخاص بكم؟",note:"امسحوا الرمز لحفظ بطاقة اتصال مايندوير مع هذا الملخص. لا تُحفظ بياناتكم إلا إذا وافقتم عند التسجيل."},
+ pri:{gov:["إبقاء البيانات والذكاء الاصطناعي داخل الدولة","التحكم بما يفعله الوكلاء الأذكياء","نقل التجارب إلى الإنتاج"],bank:["التحكم بالوكلاء الأذكياء وتدقيقهم","خفض تكلفة الذكاء الاصطناعي","نقل التجارب إلى الإنتاج"],telco:["بيع خدمات الذكاء الاصطناعي لعملائنا","استخدام الذكاء الاصطناعي في تشغيل شبكتنا","بناء سعة GPU"],colo:["إضافة خزائن عالية الكثافة بتبريد سائل","جذب مستأجري الذكاء الاصطناعي","تقديم وحدات GPU كخدمة"],cloud:["رفع نسبة استخدام GPU","تأمين سعة GPU إضافية","خدمات ذكاء اصطناعي مُدارة للمستأجرين"],ent:["نقل التجارب إلى الإنتاج","ذكاء اصطناعي آمن ومحكوم","معرفة التكلفة قبل التوسع"]}});
 Object.assign(L.en.say,{hook_gov:"For government teams, the question is sovereignty: keeping data, models and agent decisions inside the country, with evidence for every action. Keep that in mind as we go.",
  hook_bank:"For banks, every AI action needs a control and an audit trail, and every token needs a cost. Watch for both as we go.",
  hook_telco:"For telcos, AI is a new service to sell. Watch how the same factory runs your own operations and serves your customers.",
  hook_colo:"For data center operators, AI changes the rack: more power, liquid cooling and new tenants. Watch the infrastructure screen closely.",
  hook_cloud:"For AI clouds and GPU providers, the business is capacity: utilisation, service levels and price per GPU-hour. Watch the receipt at the end.",
  hook_ent:"For enterprise AI teams, the goal is moving from pilot to production, safely and at a known cost. Let's see how.",
- q_gov:"One question before you go: which AI workloads must stay in-country, and who approves an agent's actions today?",
- q_bank:"One question before you go: what is your cost per million tokens today, and which agent actions need human approval?",
- q_telco:"One question before you go: will you sell AI capacity by GPU-hour, by token, or as managed services for your enterprise customers?",
- q_colo:"One question before you go: how many megawatts of liquid-cooled capacity will you need in the next three years?",
- q_cloud:"One question before you go: at what utilisation does your GPU capacity break even, and what service levels do your tenants expect?",
- q_ent:"One question before you go: who will run your AI platform on day two? Your team, a partner, or a managed service?",
+ q_pri:"One quick question: what matters most to you right now? Just tap an answer.",
  services:"Beyond this demo, the same workload can run on your own systems in colocation, as managed hosting, or as GPU as a Service, priced per rack, per cluster, or per GPU-hour.",
- ack:"Thank you, I've added that to your Passport."});
+ ack:"Thank you, I've added that to your summary."});
 Object.assign(L.ar.say,{hook_gov:"بالنسبة للجهات الحكومية، السؤال هو السيادة: إبقاء البيانات والنماذج وقرارات الوكيل الذكي داخل الدولة، مع دليل على كل إجراء. لنتذكر ذلك خلال العرض.",
  hook_bank:"بالنسبة للبنوك، كل إجراء للذكاء الاصطناعي يحتاج إلى ضابط رقابي وسجل تدقيق، وكل رمز له تكلفة. لنتابع الأمرين خلال العرض.",
  hook_telco:"بالنسبة لشركات الاتصالات، الذكاء الاصطناعي خدمة جديدة للبيع. شاهدوا كيف يشغّل المصنع نفسه عملياتكم ويخدم عملاءكم.",
  hook_colo:"بالنسبة لمشغلي مراكز البيانات، يغيّر الذكاء الاصطناعي شكل الخزانة: طاقة أعلى، وتبريد سائل، ومستأجرون جدد. تابعوا شاشة البنية التحتية عن قرب.",
  hook_cloud:"بالنسبة لسحابات الذكاء الاصطناعي ومزودي وحدات GPU، العمل هو السعة: نسبة الاستخدام، ومستويات الخدمة، والسعر لكل ساعة GPU. تابعوا الإيصال في النهاية.",
  hook_ent:"بالنسبة لفرق الذكاء الاصطناعي في المؤسسات، الهدف هو الانتقال من التجربة إلى الإنتاج بأمان وبتكلفة معروفة. لنرَ كيف.",
- q_gov:"سؤال واحد قبل أن تغادروا: ما أعباء الذكاء الاصطناعي التي يجب أن تبقى داخل الدولة، ومن يوافق اليوم على إجراءات الوكيل الذكي؟",
- q_bank:"سؤال واحد قبل أن تغادروا: ما تكلفتكم اليوم لكل مليون رمز، وما إجراءات الوكيل التي تحتاج إلى موافقة بشرية؟",
- q_telco:"سؤال واحد قبل أن تغادروا: هل ستبيعون سعة الذكاء الاصطناعي بالساعة لكل GPU، أم بالرمز، أم كخدمات مُدارة لعملائكم من المؤسسات؟",
- q_colo:"سؤال واحد قبل أن تغادروا: كم ميغاواط من السعة المبرّدة بالسوائل ستحتاجون خلال السنوات الثلاث القادمة؟",
- q_cloud:"سؤال واحد قبل أن تغادروا: عند أي نسبة استخدام تبلغ سعة GPU لديكم نقطة التعادل، وما مستويات الخدمة التي يتوقعها مستأجروكم؟",
- q_ent:"سؤال واحد قبل أن تغادروا: من سيشغّل منصة الذكاء الاصطناعي لديكم بعد الإطلاق: فريقكم، أم شريك، أم خدمة مُدارة؟",
+ q_pri:"سؤال سريع: ما الأهم لكم الآن؟ اضغطوا على إجابة.",
  services:"وبعيداً عن هذا العرض، يمكن تشغيل عبء العمل نفسه على أنظمتكم في مركز استضافة مشتركة، أو كاستضافة مُدارة، أو كوحدات GPU كخدمة، بتسعير لكل خزانة أو لكل مجموعة أو لكل ساعة GPU.",
- ack:"شكراً لكم، أضفت ذلك إلى جوازكم."});
+ ack:"شكراً لكم، أضفت ذلك إلى ملخصكم."});
 FAQ[0][1]={en:L.en.say.services,ar:L.ar.say.services};
 const KB2=`
 Additional services: Mindware also supplies the same NVIDIA factory as three commercial models: Colocation (customer-owned DGX or HGX systems in a partner data center with high-density power and liquid cooling, typically priced per kW and rack), Managed Hosting (dedicated clusters run by partners in-country under one SLA, typically priced per cluster per month) and GPU as a Service (reserved or on-demand in-country GPU capacity with managed inference endpoints, typically priced per GPU-hour or token). These are typical structures, never quotes. Offers: Secure Agent Assessment (government, banks), AI Factory Readiness Workshop (telcos, colocation), AI Capacity Sourcing Review (AI clouds, GPU buyers; compares owned, colocated, hosted and GPUaaS cost over 36 months), Managed Inference Pilot (enterprise AI teams).
-An Advisor session (Advise tab) runs twelve qualification questions and produces an indicative sizing and bill of quantities; invite serious buyers to it.
+An Advisor session (Advise tab) runs eight qualification questions and produces an indicative sizing and bill of quantities; invite serious buyers to it.
 Be a live host: answer, then when natural ask one short discovery question about workloads, residency, cost per token or GPU-hour, operating model, capacity in megawatts, or service levels.`;
 const CFG={name:"Ehab Adel",title:"Director, Cybersecurity & AI Factory",org:"Mindware",phone:"+971554700910",email:"e.adel@mindware.net",web:""};
 try{const lc=JSON.parse(localStorage.getItem("mv_contact")||"{}");Object.keys(lc).forEach(k=>{if(lc[k])CFG[k]=lc[k]})}catch(e){}
@@ -2699,17 +2697,18 @@ function welcomeHTML(t){const v=S.visitor;
    <label>${t.ci.sector}<select id="ciS"><option value="">—</option>${SECKEYS.map((k,i)=>`<option value="${k}">${t.sec[i]}</option>`).join("")}</select></label>
    <label>${t.ci.email}<input id="ciE" type="email" autocomplete="off"></label>
    <label>${t.ci.phone}<input id="ciP" type="tel" autocomplete="off"></label>
+   <label>${t.ci.golive}<select id="ciG"><option value="">—</option>${t.ci.gl.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select></label>
    <label class="full chk"><input type="checkbox" id="ciK"><span>${t.ci.consent}</span></label>
    <div class="full opts"><button class="go" type="submit">${t.ci.start}</button><button class="go" type="submit" data-mode="adv">${ADVT[S.lang].start}</button><button type="button" data-act="anon">${t.ci.skip}</button><button type="button" data-act="intro">${t.introBtn}</button></div>
    <div class="full msg" id="ciM" aria-live="polite"></div></form>`;
   return `<div class="vis">${t.ci.hi}: <b>${esc(v.anon?"—":v.name)}</b>${v.anon?"":` · ${esc(v.company)} · ${secName(v.sector)}`}<button data-act="newv">${t.ci.newv}</button></div>
   <span class="k">${t.w.k}</span><h2>${t.w.h}</h2><div class="grid3">${t.w.p.map(p=>`<div class="card"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("")}</div><div class="opts"><button data-act="intro">${t.introBtn}</button></div>`}
-function bookHTML(t){const v=S.visitor,live=v&&!v.anon,b=t.b2;
-  const obs=S.dec===null?t.b.none:(S.dec?t.b.obsA:t.b.obsR)+(S.queued?` ${t.b.obsQ}`:"");
-  const f=[live?`${esc(v.name)} · ${esc(v.company)}`:t.b.none,S.sc<0?t.b.none:t.c.sc[S.sc],S.pc<0?t.b.none:t.c.pc[S.pc],constraint(),obs,S.answer?esc(S.answer):t.b.none,S.offer<0?t.b.none:t.off[S.offer]];
-  const qk=live?`<div class="card"><b>${b.qk}</b><span>${t.say["q_"+v.sector]}</span>${S.answer?"":`<div class="ansb" style="margin-top:8px">${dict?`<button class="go mic" data-act="ansmic" aria-label="Answer by voice">🎙</button>`:""}<span class="note">${b.ans}</span></div>`}</div>`:"";
-  return `<span class="k">${t.b.k}</span><h2>${t.b.h}</h2>${qk}<p>${b.next}</p><div class="opts">${pill(t.off,S.offer,"sector")}</div><div class="opts"><button class="go" data-act="advgo">${ADVT[S.lang].go}</button></div>
-  <div class="pass"><dl>${b.f.map((x,i)=>`<dt>${x}</dt><dd>${f[i]}</dd>`).join("")}</dl><div id="qr" role="img" aria-label="QR code: Mindware contact card with your Passport"></div></div><p class="note">${b.note}</p>`}
+function bookHTML(t){const v=S.visitor,live=v&&!v.anon,b=t.b2,n=t.b.none;
+  const f=[live?`${esc(v.name)} · ${esc(v.company)}`:n,S.sc<0?n:t.c.sc[S.sc],S.dec===null?n:(S.dec?t.b.obsA:t.b.obsR),opText(t),S.pc<0?n:t.c.pc[S.pc],S.answer?esc(S.priI>=0&&live?t.pri[v.sector][S.priI]:S.answer):n,S.offer<0?n:t.off[S.offer]];
+  const qk=live?`<div class="card"><b>${b.qk}</b><div class="opts big" style="margin-top:8px">${t.pri[v.sector].map((x,i)=>`<button data-act="pri" data-i="${i}" class="${S.priI===i?"on":""}">${x}</button>`).join("")}</div></div>`:"";
+  return `<span class="k">${t.b.k}</span><h2>${t.b.h}</h2>${qk}<p>${b.next}</p><div class="opts">${pill(t.off,S.offer,"sector")}</div>
+  <div class="pass"><dl>${b.f.map((x,i)=>`<dt>${x}</dt><dd>${f[i]}</dd>`).join("")}</dl><div id="qr" role="img" aria-label="QR code: Mindware contact card with your summary"></div></div><p class="note">${b.note}</p>
+  <div class="opts"><span class="note">${b.adv}</span><button data-act="advgo">${ADVT[S.lang].go}</button></div>`}
 const SHORT=[[/HGX B300 8-GPU/,"HGX B300 8-GPU server"],[/GB300 NVL72 rack/,"GB300 NVL72 rack"],[/RTX PRO 6000 Blackwell Server/,"8x RTX PRO 6000 server"],[/High-performance AI storage/,"AI storage, all-flash (TB)"],[/Capacity storage tier/,"Capacity storage (TB)"],[/800G compute fabric/,"800G fabric switch"],[/400G Spectrum-X/,"400G Ethernet switch"],[/Fabric optics/,"Optics and cables"],[/Management and front-end/,"Management switch"],[/NVIDIA AI Enterprise/,"NVIDIA AI Enterprise (GPU/yr)"],[/DGX Spark/,"DGX Spark dev kit"],[/Keysight/,"Network validation (Keysight)"],[/Facility readiness/,"Facility readiness assessment"],[/Secure Agent Assessment/,"Secure Agent Assessment"],[/guardrails/i,"Agent guardrails (OpenShell)"],[/Human-approval/,"Agent approval and audit workflow"],[/Managed SOC/,"Managed SOC (yr)"],[/SIEM/,"SIEM integration (Splunk)"],[/Network detection/,"NDR (Vectra)"],[/Cyber recovery/,"Cyber recovery (Rubrik, TB)"],[/Privileged access/,"PAM and MFA (RSA)"],[/Design, deployment/,"Design and deployment"],[/colocation, power/i,"Colocation (kW/yr)"],[/operations \(/,"Managed operations (yr)"],[/Reserved GPU capacity/,"Reserved GPUaaS (GPU/yr)"],[/Managed AI storage/,"Managed storage (TB/yr)"],[/onboarding/,"GPUaaS onboarding"]];
 const shortItem=t=>{const m=SHORT.find(x=>x[0].test(t));return m?m[1]:t.slice(0,40)};
 const usdK=n=>n>=1e6?"$"+(n/1e6).toFixed(2)+"M":"$"+Math.max(1,Math.round(n/1e3))+"K";
@@ -2727,13 +2726,13 @@ function proposalText(){const b=S.bom,v=S.visitor,c=CFG,d=new Date().toLocaleDat
   return out.join("\n")}
 function vcard(){const e=L.en,c=CFG,v=S.visitor,ve=x=>String(x||"").replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/([,;])/g,"\\$1");
   const parts=String(c.name||"Mindware").trim().split(/\s+/),last=parts.length>1?parts.pop():"",first=parts.join(" ");
-  const note=`AI Factory Passport, GITEX Global 2026.`+(v&&!v.anon?` Visitor: ${v.name}, ${v.company}.`:"")+(S.sc>=0?` Use case: ${e.c.sc[S.sc]}.`:"")+(S.pc>=0?` Placement: ${e.c.pc[S.pc]}.`:"")+` Constraint: ${e.o.co[S.cool]}, ${S.ceil} kW.`+(S.offer>=0?` Next step: ${e.off[S.offer]}.`:"")+(S.bom?` Blueprint: ${S.bom.gpus} GPUs, ${S.bom.platform}, ${S.bom.dep}; indicative investment ${usdS(S.bom.capex*.9)}-${usdS(S.bom.capex*1.15)}.`:"");
+  const note=`AI Factory summary, GITEX Global 2026.`+(v&&!v.anon?` Visitor: ${v.name}, ${v.company}.`:"")+(S.sc>=0?` Task: ${e.c.sc[S.sc]}.`:"")+(S.dec!==null?` Security: ${S.dec?"allowed":"blocked"} the change ticket.`:"")+(S.opDec!==null?` Data centre: ${S.opDec?"paused":"kept"} the low-priority job.`:"")+(S.pc>=0?` Runs on: ${e.c.pc[S.pc]}.`:"")+(S.priI>=0&&v&&!v.anon?` Priority: ${e.pri[v.sector][S.priI]}.`:"")+(S.offer>=0?` Next step: ${e.off[S.offer]}.`:"")+(S.bom?` Blueprint: ${S.bom.gpus} GPUs, ${S.bom.platform}, ${S.bom.dep}; indicative investment ${usdS(S.bom.capex*.9)}-${usdS(S.bom.capex*1.15)}.`:"");
   const L2=["BEGIN:VCARD","VERSION:3.0",`N:${ve(last)};${ve(first)};;;`,`FN:${ve(c.name||"Mindware")}`,`ORG:${ve(c.org||"Mindware")}`];
   if(c.title)L2.push(`TITLE:${ve(c.title)}`);if(c.phone)L2.push(`TEL;TYPE=WORK,CELL:${ve(c.phone)}`);if(c.email)L2.push(`EMAIL;TYPE=WORK:${ve(c.email)}`);if(c.web)L2.push(`URL:${ve(c.web)}`);
   L2.push(`NOTE:${ve(S.bom?proposalText():note)}`,"END:VCARD");return L2.join("\r\n")}
 function needCheckin(){runTok++;showing=false;S.seg=0;render();setPlayLabel();const m=$("ciM");if(m)m.textContent=T().ci.req;const n=$("ciN");if(n)n.focus();cap.dir=S.lang==="ar"?"rtl":"ltr";cap.textContent=T().ci.prompt}
 panel.addEventListener("submit",e=>{if(e.target.id!=="ciF")return;e.preventDefault();const mode=e.submitter&&e.submitter.dataset?e.submitter.dataset.mode:"";const g=id=>($(id).value||"").trim();
-  const v={name:g("ciN"),company:g("ciC"),role:g("ciR"),sector:$("ciS").value,email:g("ciE"),phone:g("ciP"),consent:$("ciK").checked};
+  const v={name:g("ciN"),company:g("ciC"),role:g("ciR"),sector:$("ciS").value,email:g("ciE"),phone:g("ciP"),golive:$("ciG").value===""?-1:+$("ciG").value,consent:$("ciK").checked};
   if(!v.name||!v.company||!v.sector){$("ciM").textContent=T().ci.req;return}
   v.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);v.lang=S.lang;v.createdAt=new Date().toISOString();
   hush();S.visitor=v;reset();S.offer=OFFER_OF[v.sector];saveLead();S.seg=0;render();
@@ -2744,10 +2743,9 @@ panel.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)
   if(a==="ansmic"){const m=$("mic");if(m&&!m.hidden)m.click();else $("q").focus()}});
 async function extraLines(k,tok){const v=S.visitor,live=v&&!v.anon;
   if(k==="welcome"&&live)await say(T().say["hook_"+v.sector],S.lang,"hook_"+v.sector);
-  if(k==="meter"){if(tok!==runTok)return;await say(T().say.services,S.lang,"services")}
-  if(k==="book"&&live){if(S.offer<0)S.offer=OFFER_OF[v.sector];render();await say(T().say["q_"+v.sector],S.lang,"q_"+v.sector);if(tok!==runTok)return;S.awaiting=!S.answer;render()}}
+  if(k==="book"&&live){if(S.offer<0)S.offer=OFFER_OF[v.sector];render();if(S.answer)return;await say(T().say.q_pri,S.lang,"q_pri");if(tok!==runTok)return;S.awaiting=!S.answer;render()}}
 async function recordAnswer(q){S.awaiting=false;S.answer=q.slice(0,600);render();saveLead();const lang=/[\u0600-\u06FF]/.test(q)?"ar":S.lang;
-  if(sample&&S.visitor&&!S.visitor.anon){try{cap.textContent="…";const r=await sample([{role:"user",content:KB+visitorCtx()+`\n\nThe visitor just answered your discovery question ("${T().say["q_"+S.visitor.sector]}") with: "${q}". Reply in at most two short spoken sentences: thank them by first name, reflect one specific point they made, and confirm the recommended next step (${L[lang].off[S.offer>=0?S.offer:0]}) is on their Passport. Plain text, same language as the visitor.`}],{modelTier:"quick",cache:false});
+  if(sample&&S.visitor&&!S.visitor.anon){try{cap.textContent="…";const r=await sample([{role:"user",content:KB+visitorCtx()+`\n\nThe visitor just answered your question ("${T().say.q_pri}") with: "${q}". Reply in at most two short spoken sentences: thank them by first name, reflect one specific point they made, and confirm the recommended next step (${L[lang].off[S.offer>=0?S.offer:0]}) is on their summary. Plain text, same language as the visitor.`}],{modelTier:"quick",cache:false});
     if(r&&r.text){await speakLive(r.text.replace(/[*#_`]/g,"").trim(),lang);return}}catch(e){}}
   await say(L[lang].say.ack,lang,"ack")}
 function b64Blob(b64,type){const bin=atob(b64.replace(/^data:[^,]+,/,"").replace(/\s/g,""));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:type||"audio/wav"})}
@@ -2764,8 +2762,8 @@ async function spekoAudio(text,lang){if(!mcp)throw new Error("no mcp");
 async function speakLive(text,lang=S.lang){const id=++talkId;cap.textContent=text;cap.dir=lang==="ar"?"rtl":"ltr";
   if(mcp){try{const url=await spekoAudio(text,lang);if(id!==talkId)return;try{await playClip(url,id)}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}return}catch(e){if(id!==talkId)return}}
   await say(text,lang)}
-function leadData(){const v=S.visitor,e=L.en;return{id:v.id,name:v.name,company:v.company,role:v.role||"",sector:secName(v.sector,"en"),email:v.email||"",phone:v.phone||"",consent:true,lang:v.lang,createdAt:v.createdAt,updatedAt:new Date().toISOString(),
-  useCase:S.sc>=0?e.c.sc[S.sc]:"",placement:S.pc>=0?e.c.pc[S.pc]:"",constraint:`${e.o.co[S.cool]}, ${S.ceil} kW`,ticket:S.dec===null?"":S.dec?"approved":"rejected",batchQueued:!!S.queued,nextStep:S.offer>=0?e.off[S.offer]:"",answer:S.answer||"",qa:(S.qa||[]).slice(-6),advisor:S.adv&&S.adv.started?{answers:ADV.map((x,i)=>x.en[1][S.adv.a[i]]||""),notes:S.adv.notes.filter(Boolean)}:null,blueprint:S.bom?{platform:S.bom.platform,gpus:S.bom.gpus,itkw:S.bom.itkw,storTB:S.bom.storTB,deployment:S.bom.dep,capexLow:Math.round(S.bom.capex*.9),capexHigh:Math.round(S.bom.capex*1.15),annual:Math.round(S.bom.annual),tco3:Math.round(S.bom.tco3)}:null}}
+function leadData(){const v=S.visitor,e=L.en;return{id:v.id,name:v.name,company:v.company,role:v.role||"",sector:secName(v.sector,"en"),email:v.email||"",phone:v.phone||"",goLive:v.golive>=0?L.en.ci.gl[v.golive]:"",consent:true,lang:v.lang,createdAt:v.createdAt,updatedAt:new Date().toISOString(),
+  useCase:S.sc>=0?e.c.sc[S.sc]:"",placement:S.pc>=0?e.c.pc[S.pc]:"",ticket:S.dec===null?"":S.dec?"allowed":"blocked",dataCentre:S.opDec===null?"":S.opDec?"paused low-priority job":"kept job running",priority:S.priI>=0?e.pri[v.sector][S.priI]:"",nextStep:S.offer>=0?e.off[S.offer]:"",answer:S.answer||"",qa:(S.qa||[]).slice(-6),advisor:S.adv&&S.adv.started?{answers:ADV.map((x,i)=>x.en[1][S.adv.a[i]]||""),notes:S.adv.notes.filter(Boolean)}:null,blueprint:S.bom?{platform:S.bom.platform,gpus:S.bom.gpus,itkw:S.bom.itkw,storTB:S.bom.storTB,deployment:S.bom.dep,capexLow:Math.round(S.bom.capex*.9),capexHigh:Math.round(S.bom.capex*1.15),annual:Math.round(S.bom.annual),tco3:Math.round(S.bom.tco3)}:null}}
 let saveT=null,saving=false,saveAgain=false;
 function saveLead(){if(!S.visitor||S.visitor.anon||!S.visitor.consent)return;clearTimeout(saveT);saveT=setTimeout(doSave,700)}
 function localLeads(){try{return JSON.parse(localStorage.getItem("mv_leads")||"{}")}catch(e){return{}}}
@@ -2776,15 +2774,15 @@ async function doSave(){if(!S.visitor||S.visitor.anon)return;if(saving){saveAgai
 function subLeads(){if(!db||leadsSub)return;leadsSub=true;const tm=setTimeout(()=>{if(!leadsCache){leadsMsg="Loading timed out; showing leads saved on this laptop.";renderTeam()}},10000);
   try{db.collection("leads").orderBy("updatedAt","desc").limit(500).onSnapshot(snap=>{clearTimeout(tm);const docs=snap&&(snap.docs||snap);leadsCache=(Array.isArray(docs)?docs:[]).map(d=>d&&typeof d.data==="function"?d.data():(d&&d.data&&typeof d.data==="object"?d.data:d));leadsMsg="";if(drwOpen)renderTeam()},()=>{clearTimeout(tm);leadsMsg="Could not load the shared list; showing leads saved on this laptop.";if(drwOpen)renderTeam()})}catch(e){clearTimeout(tm);leadsMsg="Showing leads saved on this laptop."}}
 function leadRows(){const m=new Map();Object.values(localLeads()).forEach(r=>m.set(r.id,r));(leadsCache||[]).forEach(r=>r&&r.id&&m.set(r.id,r));return[...m.values()].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)))}
-function csv(rows){const H=["Date","Name","Company","Job title","Sector","Email","Mobile","Language","Use case","Placement","Constraint","Ticket write","Next step","Answer","Questions asked","Platform","GPUs","Deployment","Investment low (USD)","Investment high (USD)","Annual (USD)","3-year total (USD)","Advisor answers"];
-  const q=x=>`"${String(x??"").replace(/"/g,'""')}"`;return[H.map(q).join(",")].concat(rows.map(r=>[r.createdAt,r.name,r.company,r.role,r.sector,r.email,r.phone,r.lang,r.useCase,r.placement,r.constraint,r.ticket,r.nextStep,r.answer,(r.qa||[]).map(x=>x.q).join(" | "),r.blueprint?r.blueprint.platform:"",r.blueprint?r.blueprint.gpus:"",r.blueprint?r.blueprint.deployment:"",r.blueprint?r.blueprint.capexLow:"",r.blueprint?r.blueprint.capexHigh:"",r.blueprint?r.blueprint.annual:"",r.blueprint?r.blueprint.tco3:"",r.advisor?r.advisor.answers.join(" | "):""].map(q).join(","))).join("\n")}
+function csv(rows){const H=["Date","Name","Company","Job title","Sector","Email","Mobile","Language","Go-live","Task","Runs on","Security decision","Data centre decision","Priority","Next step","Typed answer","Questions asked","Platform","GPUs","Deployment","Investment low (USD)","Investment high (USD)","Annual (USD)","3-year total (USD)","Advisor answers"];
+  const q=x=>`"${String(x??"").replace(/"/g,'""')}"`;return[H.map(q).join(",")].concat(rows.map(r=>[r.createdAt,r.name,r.company,r.role,r.sector,r.email,r.phone,r.lang,r.goLive||"",r.useCase,r.placement,r.ticket,r.dataCentre||r.constraint||"",r.priority||"",r.nextStep,r.priority?"":r.answer,(r.qa||[]).map(x=>x.q).join(" | "),r.blueprint?r.blueprint.platform:"",r.blueprint?r.blueprint.gpus:"",r.blueprint?r.blueprint.deployment:"",r.blueprint?r.blueprint.capexLow:"",r.blueprint?r.blueprint.capexHigh:"",r.blueprint?r.blueprint.annual:"",r.blueprint?r.blueprint.tco3:"",r.advisor?r.advisor.answers.join(" | "):""].map(q).join(","))).join("\n")}
 function renderTeam(){const rows=leadRows(),dk=x=>{const t=new Date(x);return isNaN(t)?"":t.toDateString()},today=new Date().toDateString(),nT=rows.filter(r=>dk(r.createdAt)===today).length,d=$("drw"),tf=x=>{const t=new Date(x);return isNaN(t)?"":t.toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})};
   d.innerHTML=`<div class="row2"><h3>Team panel</h3><button data-t="close">Close</button></div>
   <div class="row2"><span><b>${rows.length}</b> ${rows.length===1?"lead":"leads"} · <b>${nT}</b> today</span><button class="go" data-t="csv">Copy all as CSV</button></div>
   <p class="note" id="tMsg">${esc(leadsMsg||(db&&!dbErr?"Leads are saved to this artifact's private database and on this laptop.":"Leads are saved on this laptop only. Open the page signed in to Claude to save them to the shared list."))}</p>
   <div class="scroll"><table><thead><tr><th>Time</th><th>Name</th><th>Company</th><th>Sector</th><th>Next step</th></tr></thead><tbody>${rows.slice(0,80).map(r=>`<tr><td>${esc(tf(r.createdAt))}</td><td>${esc(r.name)}${r.email?`<br><span class="note">${esc(r.email)}</span>`:""}</td><td>${esc(r.company)}</td><td>${esc(r.sector)}</td><td>${esc(r.nextStep)}${r.blueprint?`<br><span class="note">${esc(r.blueprint.gpus+" GPUs · "+usdS(r.blueprint.capexLow)+"–"+usdS(r.blueprint.capexHigh))}</span>`:""}</td></tr>`).join("")||`<tr><td colspan="5" class="note">No visitors yet. Leads appear here after a visitor checks in with consent.</td></tr>`}</tbody></table></div>
   <h3>Contact card in the QR</h3><div class="grid">${[["name","Name"],["title","Job title"],["org","Company"],["phone","Mobile (e.g. +9715…)"],["email","Email"],["web","Website (https://…)"]].map(([k,l])=>`<label>${l}<input data-c="${k}" value="${esc(CFG[k])}"></label>`).join("")}</div>
-  <div class="row2"><span class="note">Visitors' phones save this contact, with their Passport in the notes.</span><button class="go" data-t="savec">Save contact</button></div>
+  <div class="row2"><span class="note">Visitors' phones save this contact, with their summary in the notes.</span><button class="go" data-t="savec">Save contact</button></div>
   <h3>Rate card for the advisor BOQ (USD)</h3><p class="note">Defaults are list-price references and placeholders. Replace them with Mindware pricing; every new blueprint uses these values.</p>
   <div class="grid">${Object.keys(RATES_DEF).map(k=>`<label>${esc(RATE_LBL[k])}<input data-r="${k}" inputmode="decimal" value="${esc(RATES[k])}"></label>`).join("")}</div>
   <div class="row2"><button data-t="resetr">Restore defaults</button><button class="go" data-t="saver">Save rate card</button></div>`}
@@ -2808,35 +2806,27 @@ const ADV=[
       ar:["ما فئة النموذج التي ستحمل هذا العبء في بيئة الإنتاج؟",["صغير، حتى 13 مليار معامل","متوسط، من 30 إلى 70 مليار","كبير، من 100 إلى 400 مليار","نموذج متقدم بمزيج الخبراء، أكثر من 400 مليار"]]},
  {p:0,en:["How many people or systems will use it at peak in the first year?",["Up to 100","100 to 1,000","1,000 to 10,000","Over 10,000 or public-facing"]],
       ar:["كم عدد المستخدمين أو الأنظمة التي ستستخدم المنصة في ذروة السنة الأولى؟",["حتى 100","من 100 إلى 1,000","من 1,000 إلى 10,000","أكثر من 10,000 أو خدمة عامة"]]},
- {p:0,en:["Beyond inference, will you adapt or train models on your own data?",["Inference only","Inference plus fine-tuning","Training at scale"]],
-      ar:["إلى جانب الاستدلال، هل ستكيّفون النماذج أو تدرّبونها على بياناتكم؟",["استدلال فقط","استدلال مع ضبط دقيق","تدريب على نطاق واسع"]]},
- {p:1,en:["Where must the platform run, considering data residency and ownership?",["Our own data center","Colocation in-country","Managed hosting by a partner","GPU as a Service","Hybrid"]],
-      ar:["أين يجب أن تعمل المنصة، مع مراعاة سيادة البيانات والملكية؟",["مركز بياناتنا الخاص","استضافة مشتركة داخل الدولة","استضافة مُدارة لدى شريك","وحدات GPU كخدمة","نموذج هجين"]]},
- {p:1,en:["What power density can your facility deliver per rack today?",["Under 15 kW, air-cooled","15 to 40 kW","40 to 100 kW","Over 100 kW, liquid-ready","Not sure yet"]],
-      ar:["ما كثافة الطاقة التي يوفرها مرفقكم لكل خزانة اليوم؟",["أقل من 15 كيلوواط بتبريد هوائي","من 15 إلى 40 كيلوواط","من 40 إلى 100 كيلوواط","أكثر من 100 كيلوواط وجاهز للتبريد السائل","غير متأكد بعد"]]},
  {p:1,en:["How much enterprise data will feed retrieval, fine-tuning or training?",["Under 10 TB","10 to 100 TB","100 TB to 1 PB","Over 1 PB"]],
       ar:["ما حجم بيانات المؤسسة التي ستغذّي الاسترجاع أو الضبط الدقيق أو التدريب؟",["أقل من 10 تيرابايت","من 10 إلى 100 تيرابايت","من 100 تيرابايت إلى 1 بيتابايت","أكثر من 1 بيتابايت"]]},
- {p:1,en:["When do you need the first production workload live?",["Within 3 months","3 to 6 months","6 to 12 months","Beyond 12 months"]],
-      ar:["متى تحتاجون إلى تشغيل أول عبء عمل في الإنتاج؟",["خلال 3 أشهر","من 3 إلى 6 أشهر","من 6 إلى 12 شهراً","بعد أكثر من 12 شهراً"]]},
+ {p:3,en:["Where should the platform run, and who should operate it?",["Our own data center, we own and operate it","In-country colocation, co-managed with Mindware partners","Fully managed hosting by a partner","GPU as a Service, pay per use","Hybrid: our own core, plus GPU as a Service for peaks"]],
+      ar:["أين يجب أن تعمل المنصة، ومن يتولى تشغيلها؟",["مركز بياناتنا الخاص، نمتلكه ونشغّله","استضافة مشتركة داخل الدولة، بإدارة مشتركة مع شركاء مايندوير","استضافة مُدارة بالكامل لدى شريك","وحدات GPU كخدمة، الدفع حسب الاستخدام","هجين: منصتنا الأساسية، مع وحدات GPU كخدمة لأوقات الذروة"]]},
  {p:2,en:["Which regulatory regime governs this data?",["Government or critical national infrastructure","Regulated financial services","Healthcare or personal data","General enterprise"]],
       ar:["ما الإطار التنظيمي الذي يحكم هذه البيانات؟",["جهة حكومية أو بنية تحتية وطنية حيوية","خدمات مالية خاضعة للتنظيم","رعاية صحية أو بيانات شخصية","مؤسسة عامة"]]},
  {p:2,en:["How much autonomy will your AI agents have over business systems?",["Read-only assistants","Agents that act with human approval","Autonomous agents"]],
       ar:["ما مستوى استقلالية وكلائكم الأذكياء على أنظمة الأعمال؟",["مساعدات للقراءة فقط","وكلاء يتصرفون بموافقة بشرية","وكلاء مستقلون"]]},
- {p:2,en:["How mature are your security operations today?",["24/7 SOC with SIEM","Partial monitoring","No SOC yet"]],
-      ar:["ما مدى نضج عمليات الأمن لديكم اليوم؟",["مركز عمليات أمنية على مدار الساعة مع SIEM","مراقبة جزئية","لا يوجد مركز عمليات أمنية بعد"]]},
- {p:3,en:["Finally, how do you prefer to own and run the platform?",["Own and operate, capex","Co-managed with Mindware partners","Fully managed service, opex","Pay per use, by GPU-hour or token"]],
-      ar:["أخيراً، كيف تفضّلون امتلاك المنصة وتشغيلها؟",["امتلاك وتشغيل ذاتي، نفقات رأسمالية","إدارة مشتركة مع شركاء مايندوير","خدمة مُدارة بالكامل، نفقات تشغيلية","الدفع حسب الاستخدام، بساعة GPU أو بالرمز"]]}];
-const ADVS={en:["Workload","Model class","Peak users","Training","Deployment","Rack power","Data volume","Go-live","Regulation","Agent autonomy","Security operations","Operating model"],ar:["عبء العمل","فئة النموذج","المستخدمون في الذروة","التدريب","نموذج النشر","طاقة الخزانة","حجم البيانات","موعد الإطلاق","الإطار التنظيمي","استقلالية الوكلاء","عمليات الأمن","نموذج التشغيل"]};
+ {p:2,en:["Finally, how mature are your security operations today?",["24/7 SOC with SIEM","Partial monitoring","No SOC yet"]],
+      ar:["أخيراً، ما مدى نضج عمليات الأمن لديكم اليوم؟",["مركز عمليات أمنية على مدار الساعة مع SIEM","مراقبة جزئية","لا يوجد مركز عمليات أمنية بعد"]]}];
+const ADVS={en:["Workload","Model class","Peak users","Data volume","Deployment and operations","Regulation","Agent autonomy","Security operations"],ar:["عبء العمل","فئة النموذج","المستخدمون في الذروة","حجم البيانات","النشر والتشغيل","الإطار التنظيمي","استقلالية الوكلاء","عمليات الأمن"]};
 const DEPN={en:["On-premises","In-country colocation","Managed hosting","GPU as a Service","Hybrid"],ar:["داخل مقر العميل","استضافة مشتركة داخل الدولة","استضافة مُدارة","وحدات GPU كخدمة","نموذج هجين"]};
-const ADVT={en:{k:"Advisor session",start:"Start advisor session",startH:"Design your AI factory with Mindvidia",startP:"Twelve qualification questions across Cybersecurity for AI, AI for Infrastructure and AI as a Service, with live advice after each answer, then an indicative sizing and bill of quantities.",
-  intro:"Let's design your AI factory together. I'll ask twelve questions across our three pillars, give you my advice as we go, and finish with an indicative sizing and bill of quantities.",
+const ADVT={en:{k:"Advisor session",start:"Start advisor session",startH:"Design your AI factory with Mindvidia",startP:"Eight quick qualification questions across Cybersecurity for AI, AI for Infrastructure and AI as a Service, with live advice after each answer, then an indicative sizing and bill of quantities.",
+  intro:"Let's design your AI factory together. I'll ask eight quick questions across our three pillars, give you my advice as we go, and finish with an indicative sizing and bill of quantities.",
   outro:"Here is your indicative blueprint and bill of quantities. These are budgetary figures; our solution architects will validate the design with you before any quotation.",
   q:"Question",of:"of",back:"Back",voice:"Tap an answer, or tap the mic and say it.",adv:"Mindvidia's advice",think:"Thinking about your answer…",unclear:"I didn't catch which option that was. Please tap one of the answers.",
   bh:"Your indicative AI factory blueprint",stats:["Platform","GPUs","Est. IT load","Storage","Deployment"],cols:["Pillar","Item","Qty","Unit price","Total"],capex:"One-time investment",annual:"Annual run-rate",tco:"3-year total cost",gpuaas:"Same capacity as GPU as a Service, 3 years",notes:"Advisor notes",
   disc:"Budgetary estimate for discussion only, not a quotation. List-price references and placeholders; final design, pricing, availability and delivery are confirmed by Mindware after a solution workshop. Prices exclude VAT, shipping and facility works.",
   copy:"Copy BOQ as CSV",restart:"Restart advisor",scan:"Tap Show QR full screen, then scan it with your phone camera to save Ehab Adel's Mindware contact card with your complete financial proposal in its notes.",enlarge:"Show QR full screen",quote:"Download quotation (PDF)",quoteX:"Editable Excel copy",go:"Continue to advisor session",copied:"BOQ copied. Paste into Excel.",answers:"Your answers"},
- ar:{k:"جلسة استشارية",start:"ابدأ الجلسة الاستشارية",startH:"صمّموا مصنع الذكاء الاصطناعي مع ميندفيديا",startP:"اثنا عشر سؤالاً تأهيلياً عبر الأمن السيبراني للذكاء الاصطناعي، والذكاء الاصطناعي للبنية التحتية، والذكاء الاصطناعي كخدمة، مع نصيحة مباشرة بعد كل إجابة، ثم تقدير أولي للحجم وجدول كميات مبدئي.",
-  intro:"لنصمم مصنع الذكاء الاصطناعي الخاص بكم معاً. سأطرح اثني عشر سؤالاً عبر ركائزنا الثلاث، وأقدّم لكم نصيحتي خلال ذلك، ثم أختم بتقدير أولي للحجم وجدول كميات مبدئي.",
+ ar:{k:"جلسة استشارية",start:"ابدأ الجلسة الاستشارية",startH:"صمّموا مصنع الذكاء الاصطناعي مع ميندفيديا",startP:"ثمانية أسئلة تأهيلية سريعة عبر الأمن السيبراني للذكاء الاصطناعي، والذكاء الاصطناعي للبنية التحتية، والذكاء الاصطناعي كخدمة، مع نصيحة مباشرة بعد كل إجابة، ثم تقدير أولي للحجم وجدول كميات مبدئي.",
+  intro:"لنصمم مصنع الذكاء الاصطناعي الخاص بكم معاً. سأطرح ثمانية أسئلة سريعة عبر ركائزنا الثلاث، وأقدّم لكم نصيحتي خلال ذلك، ثم أختم بتقدير أولي للحجم وجدول كميات مبدئي.",
   outro:"إليكم المخطط الأولي وجدول الكميات المبدئي. هذه أرقام تقديرية للميزانية، وسيراجع مهندسو الحلول لدينا التصميم معكم قبل أي عرض سعر.",
   q:"السؤال",of:"من",back:"رجوع",voice:"اضغطوا على إجابة، أو اضغطوا على الميكروفون وقولوها.",adv:"نصيحة ميندفيديا",think:"أفكر في إجابتكم…",unclear:"لم أتمكن من تحديد الخيار. يرجى الضغط على إحدى الإجابات.",
   bh:"المخطط الأولي لمصنع الذكاء الاصطناعي",stats:["المنصة","وحدات GPU","الحمل التقني المقدّر","التخزين","نموذج النشر"],cols:["الركيزة","البند","الكمية","سعر الوحدة","الإجمالي"],capex:"الاستثمار لمرة واحدة",annual:"التكلفة السنوية",tco:"التكلفة الإجمالية لثلاث سنوات",gpuaas:"السعة نفسها كوحدات GPU كخدمة لثلاث سنوات",notes:"ملاحظات المستشار",
@@ -2849,7 +2839,9 @@ const RATES={...RATES_DEF};try{Object.assign(RATES,JSON.parse(localStorage.getIt
 const usd=n=>"$"+Math.round(n).toLocaleString("en-US"),usdS=n=>n>=1e6?"$"+(n/1e6).toFixed(2)+"M":n>=1e3?"$"+Math.round(n/1e3)+"K":"$"+Math.round(n),aed=n=>"AED "+(n*3.6725>=1e6?(n*3.6725/1e6).toFixed(2)+"M":Math.round(n*3.6725/1e3)+"K");
 function newAdv(){return{i:0,a:Array(ADV.length).fill(-1),notes:[],done:false,started:false,advice:"",log:[]}}
 function sizeIt(){const A=S.adv.a.map(x=>Math.max(0,x)),R=RATES;
-  const[obj,model,users,work,dep,pow,data,time,reg,auto,soc,op]=A;const notes=[];
+  const[obj,model,users,data,run,reg,auto,soc]=A;const notes=[];
+  const dep=[0,1,2,3,4][run],op=[0,1,2,3,0][run],pow=4,work=obj===4?2:(data>=2?1:0);
+  const gl=S.visitor&&typeof S.visitor.golive==="number"?S.visitor.golive:-1,time=gl<0?9:gl;
   const mem=[16,80,450,800][model],streams=[10,80,600,2000][users]*(obj===1?1.3:1);
   const rtxOK=model<=1&&work!==2&&obj!==3&&obj!==4;let type="b300",gpus=0;
   if(rtxOK){const g=Math.ceil(mem*1.3/96),r=Math.max(1,Math.ceil(streams/[48,16][model]));const n=g*(r+1)+(work===1?Math.max(4,Math.ceil(g*(r+1)*.25)):0);if(n<=32){type="rtx";gpus=n}}
@@ -2863,7 +2855,7 @@ function sizeIt(){const A=S.adv.a.map(x=>Math.max(0,x)),R=RATES;
   let perRack=type==="nvl72"?1:Math.floor(rackKW/unitKW),gap=false;if(perRack<1){perRack=1;gap=onPrem}
   if(type==="nvl72"&&onPrem&&pow!==3)gap=true;
   const racks=type==="nvl72"?units:Math.ceil(units/perRack),itkw=Math.round(units*unitKW*1.12);
-  if(gap)notes.push(`Your facility's rack power is below what ${platform} needs (about ${unitKW} kW per ${type==="nvl72"?"rack":"server"}); plan a facility upgrade or place it in in-country colocation.`);
+  if(gap)notes.push(`${platform} needs about ${unitKW} kW per ${type==="nvl72"?"rack, liquid-cooled":"server"}; we include a facility readiness assessment, and in-country colocation is the fallback if your site can't support it.`);
   if(time===0&&type==="nvl72")notes.push("A 3-month go-live rarely fits GB300 NVL72 lead times and liquid-cooling readiness; start on GPU as a Service or HGX in colocation, then migrate.");
   if(time<=1&&onPrem&&gap)notes.push("Your timeline is tight for facility works; colocation or managed hosting de-risks the first phase.");
   if(svc)notes.push("GPU as a Service keeps capex near zero; compare the 3-year totals before committing to reserved capacity.");
@@ -2876,7 +2868,7 @@ function sizeIt(){const A=S.adv.a.map(x=>Math.max(0,x)),R=RATES;
     add(1,"Management and front-end switches",2,R.mgmt);add(3,"NVIDIA AI Enterprise subscription (per GPU per year)",gpus,R.nvaie,"annual","GPU / year")}
   add(3,"NVIDIA DGX Spark developer workstations",2,R.spark);
   if(units>1&&!svc)add(1,"Network validation and acceptance testing (Keysight)",1,R.keysight);
-  if(gap||(type==="nvl72"&&onPrem))add(1,"Facility readiness assessment: power and liquid cooling",1,R.facility);
+  if(onPrem&&!svc)add(1,"Facility readiness assessment: power and liquid cooling",1,R.facility);
   add(2,"Secure Agent Assessment: tool permissions, egress, audit evidence",1,R.assess);
   add(2,"Agent runtime guardrails and policy (NVIDIA OpenShell, NeMo Guardrails)",1,R.guard);
   if(auto>=1)add(2,"Human-approval and audit-evidence workflow for agents",1,R.appr);
@@ -2895,7 +2887,7 @@ function sizeIt(){const A=S.adv.a.map(x=>Math.max(0,x)),R=RATES;
   const depN=["On-premises","In-country colocation","Managed hosting","GPU as a Service","Hybrid"][dep];
   return{type,platform,gpus,units,racks,itkw,storTB,lines:L,capex,annual,tco3:capex+annual*3,gpuaas3,notes,dep:depN,depI:dep,svc}}
 function adviseHTML(t){const a=ADVT[S.lang],v=S.adv;
-  if(!v||!v.started)return `<span class="k">${a.k}</span><h2>${a.startH}</h2><p>${a.startP}</p><div class="grid3">${(S.lang==="ar"?[["الأمن السيبراني للذكاء الاصطناعي","الإطار التنظيمي، واستقلالية الوكلاء، ونضج عمليات الأمن."],["الذكاء الاصطناعي للبنية التحتية","نموذج النشر، وطاقة المرفق، والبيانات، والجدول الزمني."],["الذكاء الاصطناعي كخدمة","الملكية ونموذج التشغيل، مع حجم الاستخدام وعبء العمل."]]:[["Cybersecurity for AI","Regulation, agent autonomy and security operations maturity."],["AI for Infrastructure","Deployment model, facility power, data volume and timeline."],["AI as a Service","Ownership and operating model, plus scale and workload."]]).map(c=>`<div class="card"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("")}</div><div class="opts"><button class="go" data-act="advstart">${a.start}</button></div>`;
+  if(!v||!v.started)return `<span class="k">${a.k}</span><h2>${a.startH}</h2><p>${a.startP}</p><div class="grid3">${(S.lang==="ar"?[["الأمن السيبراني للذكاء الاصطناعي","الإطار التنظيمي، واستقلالية الوكلاء، ونضج عمليات الأمن."],["الذكاء الاصطناعي للبنية التحتية","عبء العمل، وحجم النموذج، والمستخدمون، وحجم البيانات."],["الذكاء الاصطناعي كخدمة","مكان التشغيل ومن يتولاه: ملكية ذاتية، أو إدارة مشتركة، أو استضافة، أو GPU كخدمة."]]:[["Cybersecurity for AI","Regulation, agent autonomy and security operations maturity."],["AI for Infrastructure","Workload, model size, users and data volume."],["AI as a Service","Where it runs and who operates it: own, co-managed, hosted or GPU as a Service."]]).map(c=>`<div class="card"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("")}</div><div class="opts"><button class="go" data-act="advstart">${a.start}</button></div>`;
   if(!v.done){const q=ADV[v.i][S.lang];
     return `<span class="k">${a.k} · ${a.q} ${v.i+1} ${a.of} ${ADV.length} · ${PILLARS[S.lang][ADV[v.i].p]}</span>
     <div class="prog">${ADV.map((_,j)=>`<i class="${j<v.i?"d":j===v.i?"c":""}"></i>`).join("")}</div>

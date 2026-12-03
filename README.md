@@ -1,6 +1,6 @@
 # Mindvidia Live Host: Mindware at GITEX Global 2026
 
-Mindvidia is the live avatar host of the Mindware stand, **The AI Factory Live** (GITEX Global, 8–11 December 2026, Expo City Dubai). She checks visitors in, runs the six-minute AI Factory show in English and Arabic, answers questions by voice, runs a 12-question advisor session across the three pillars (Cybersecurity for AI, AI for Infrastructure, AI as a Service), sizes an AI factory and produces an indicative BOQ with an estimated cost.
+Mindvidia is the live avatar host of the Mindware stand, **The AI Factory Live** (GITEX Global, 8–11 December 2026, Expo City Dubai). She checks visitors in, runs the four-minute, five-step AI Factory demo (one plain decision per step) in English and Arabic, answers questions by voice, runs an 8-question advisor session across the three pillars (Cybersecurity for AI, AI for Infrastructure, AI as a Service), sizes an AI factory and produces an indicative BOQ with an estimated cost.
 
 The app is a single self-contained web page with no build step.
 
@@ -53,11 +53,11 @@ docs/
 | `say(text, lang, key)` | Plays `vo/<lang>_<key>.mp3`. Falls back to the Claude voice, then the browser voice |
 | `playClip()` / `mouthOpen()` | Web Audio analyser that moves the visor mouth with the audio |
 | `show()` / `autoAct()` | Run-of-show sequencing, visitor waits and the Autopilot attract loop |
-| Live visitor mode | Check-in with consent, greeting by name, sector hooks and questions, `speakLive()` |
-| Advisor session | `ADV` (12 questions), `advStart()`, `advAnswer()`, live advice, `advVoice()` voice-to-option |
+| Live visitor mode | Check-in with consent and optional go-live date, greeting by name, sector hooks, one tap-to-answer priority question per sector, `speakLive()` |
+| Advisor session | `ADV` (8 questions: workload, model, users, data, where/who operates, regulation, agent autonomy, SOC maturity), `advStart()`, `advAnswer()`, live advice, `advVoice()` voice-to-option |
 | `sizeIt()` | Sizing engine and BOQ (see below) |
 | Team panel | Lead list, CSV export, QR contact card, editable rate card |
-| `vcard()` / `drawQR()` / `proposalText()` | Passport QR as a vCard 3.0 contact card. After an advisor session its NOTE carries the complete Mindware financial proposal (reference, client, solution, every BOQ line, totals in USD and AED, terms, contact). `qrFull()` shows it full screen for reliable scanning |
+| `vcard()` / `drawQR()` / `proposalText()` | Summary QR as a vCard 3.0 contact card. After an advisor session its NOTE carries the complete Mindware financial proposal (reference, client, solution, every BOQ line, totals in USD and AED, terms, contact). `qrFull()` shows it full screen for reliable scanning |
 
 ## Claude runtime features and fallbacks
 
@@ -77,7 +77,7 @@ If you host the page elsewhere and want live AI answers, replace the `sample` ca
 
 ## Sizing engine and BOQ (`sizeIt()`)
 
-Inputs are the 12 advisor answers. The rules are intentionally simple and transparent:
+Inputs are the 8 advisor answers (training need is derived from workload and data volume; rack power is not asked, so own-data-centre deployments always include a facility readiness assessment; go-live comes from check-in). The rules are intentionally simple and transparent:
 
 1. **Demand.** Peak concurrent streams come from peak users (10 / 80 / 600 / 2,000; ×1.3 for customer-facing). Model memory (FP8) is 16 / 80 / 450 / 800 GB with 30% KV-cache headroom.
 2. **Platform.** RTX PRO 6000 (96 GB) for small or medium models up to 32 GPUs without large-scale training; otherwise B300 (288 GB). Above 64 B300 GPUs with liquid-ready power, colocation, hosting or GPUaaS, it moves to GB300 NVL72 racks; otherwise HGX B300 8-GPU servers.
@@ -92,7 +92,7 @@ Defaults live in `RATES_DEF` and can be edited on the stand under **Team → Rat
 
 ## Mindware Sales Quotation (.xlsx)
 
-After an advisor session, **Download Mindware quotation (.xlsx)** fills the Mindware Sales Quotation template with the BOQ in USD: addressed-to, end user, date, valid until (+10 days), quote number (the Passport reference), lead time, every BOQ line (item, description, qty, unit price, total formula, product/vendor, one-time or annual), the total, end-user details and a budgetary special note. Unused item rows are hidden. `quoteXlsx()` edits the sheet XML directly with JSZip, so the logo, styles and terms are untouched.
+After an advisor session, **Download quotation (PDF)** builds the branded customer PDF with jsPDF (`quotePdf()`); **Editable Excel copy** fills the Mindware Sales Quotation template with the BOQ in USD: addressed-to, end user, date, valid until (+10 days), quote number (the proposal reference), lead time, every BOQ line (item, description, qty, unit price, total formula, product/vendor, one-time or annual), the total, end-user details and a budgetary special note. Unused item rows are hidden. `quoteXlsx()` edits the sheet XML directly with JSZip, so the logo, styles and terms are untouched.
 
 To change the template: edit `app/quote_template.xlsx` (keep the item rows at 23–52 and the total at G53), then regenerate the JSON:
 
