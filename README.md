@@ -92,7 +92,7 @@ Defaults live in `RATES_DEF` and can be edited on the stand under **Team → Rat
 
 ## Mindware Sales Quotation (.xlsx)
 
-After an advisor session, **Download Mindware quotation (.xlsx)** fills the Mindware Sales Quotation template with the BOQ in AED (USD × 3.6725): addressed-to, end user, date, valid until (+10 days), quote number (the Passport reference), lead time, every BOQ line (item, description, qty, unit price, total formula, product/vendor, one-time or annual), the total, end-user details and a budgetary special note. Unused item rows are hidden. `quoteXlsx()` edits the sheet XML directly with JSZip, so the logo, styles and terms are untouched.
+After an advisor session, **Download Mindware quotation (.xlsx)** fills the Mindware Sales Quotation template with the BOQ in USD: addressed-to, end user, date, valid until (+10 days), quote number (the Passport reference), lead time, every BOQ line (item, description, qty, unit price, total formula, product/vendor, one-time or annual), the total, end-user details and a budgetary special note. Unused item rows are hidden. `quoteXlsx()` edits the sheet XML directly with JSZip, so the logo, styles and terms are untouched.
 
 To change the template: edit `app/quote_template.xlsx` (keep the item rows at 23–52 and the total at G53), then regenerate the JSON:
 

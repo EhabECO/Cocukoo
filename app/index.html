@@ -2973,8 +2973,9 @@ async function quoteXlsx(){if(typeof JSZip==="undefined")throw new Error("zip li
   x=setCell(x,"I7",v?`${v.name}${v.role?", "+v.role:""}`:"");x=setCell(x,"I9",v?v.company:"");
   x=setCell(x,"I10",ser);x=setCell(x,"I11",{f:"I10+10",v:ser+10});x=setCell(x,"I12",proposalRef());
   x=setCell(x,"I16","TBC (NVIDIA allocation)");
+  x=setCell(x,"I14","USD");
   const lines=b.lines.slice(0,LAST-FIRST+1);let total=0;
-  lines.forEach((l,i)=>{const r=FIRST+i,unit=Math.round(l.price*AED_RATE*100)/100,tot=Math.round(unit*l.qty*100)/100;total+=tot;
+  lines.forEach((l,i)=>{const r=FIRST+i,unit=Math.round(l.price*100)/100,tot=Math.round(unit*l.qty*100)/100;total+=tot;
     x=setCell(x,"C"+r,shortItem(l.item));x=setCell(x,"D"+r,l.item);x=setCell(x,"E"+r,l.qty);x=setCell(x,"F"+r,unit);
     x=setCell(x,"G"+r,{f:`E${r}*F${r}`,v:tot});x=setCell(x,"H"+r,productOf(l.item));x=setCell(x,"I"+r,l.kind==="annual"?"Annual, year 1":"One-time")});
   for(let r=FIRST+lines.length;r<=LAST;r++)x=x.replace(new RegExp(`<row r="${r}"(?![^>]*hidden)`),`<row r="${r}" hidden="1"`);
