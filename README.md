@@ -71,7 +71,7 @@ When the page runs as a Claude artifact it uses `window.claude.use(...)`. Outsid
 | (removed) | Speko connector no longer used: live lines use the built-in `tts` voice | — |
 | `db` + `user` | Lead list, contact card and rate card shared across devices | `localStorage` on the stand laptop |
 
-Declared capabilities on the artifact: `tts`, `sample`, `dictation`, `user`, `db` (rules: `leads` read/write admin, `config` read view/write admin) and `mcp` (`Speko` → `audio_synthesize`).
+Declared capabilities on the artifact: `tts`, `sample`, `dictation`, `user`, `db` (rules: `leads` read/write admin, `config` read view/write admin) and `downloads`. Speko is used only offline to record the voice lines (see tools/synthesize_voice.md).
 
 If you host the page elsewhere and want live AI answers, replace the `sample` calls with your own backend call (for example the Anthropic Messages API behind a small server; never put an API key in the page).
 
@@ -122,7 +122,7 @@ The page's mouth, blink and chest-glow overlay is an SVG with `viewBox="0 0 1000
 
 - [ ] Replace the rate card with Mindware pricing (Team → Rate card)
 - [ ] Add the mobile number to the QR contact card (Team → Contact card)
-- [ ] Rehearse once signed in to Claude on the stand laptop and allow Speko, the microphone and data saving
+- [ ] Rehearse once signed in to Claude on the stand laptop and allow Claude, the microphone and data saving
 - [ ] Test live answers and advice on the venue network, and test the offline fallback
 - [ ] Replace the sample receipt values with live DGX Spark endpoint counters
 - [ ] Have a solution architect check three real customer profiles against the sizing output
