@@ -2983,7 +2983,7 @@ async function quoteXlsx(){if(typeof JSZip==="undefined")throw new Error("zip li
   zip.file(path,x);return zip.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
 let dl=null;
 async function downloadQuote(){const m=$("boqMsg");try{m.textContent=S.lang==="ar"?"جارٍ إعداد عرض السعر…":"Preparing the Mindware quotation…";
-  const blob=await quoteXlsx(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`Mindware_Quotation_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").slice(0,30):""}.xlsx`;
+  const blob=await quoteXlsx(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`Mindware_Quotation_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48):""}.xlsx`;
   if(dl){await dl.save({filename:name,data:blob});m.textContent=S.lang==="ar"?"تم حفظ عرض السعر.":"Quotation saved: "+name;return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);m.textContent="Quotation downloaded: "+name}
   catch(e){m.textContent=e&&e.code==="declined"?(S.lang==="ar"?"تم إلغاء الحفظ.":"Save cancelled."):(S.lang==="ar"?"تعذّر إنشاء عرض السعر.":"Could not create the quotation: ")+(e&&e.message?e.message:"")}}
@@ -2995,7 +2995,7 @@ function quoteData(){const b=S.bom,v=S.visitor&&!S.visitor.anon?S.visitor:null;
 async function quotePdf(){return MWQ.pdf(quoteData(),"mw_logo.jpg")}
 function quoteLink(){try{return S.bom&&CFG.quoteBase?MWQ.link(CFG.quoteBase,quoteData()):""}catch(e){return ""}}
 async function downloadQuotePdf(){const m=$("boqMsg");try{m.textContent=S.lang==="ar"?"جارٍ إعداد عرض السعر PDF…":"Preparing the PDF quotation…";
-  const blob=await quotePdf(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`Mindware_Quotation_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").slice(0,30):""}.pdf`;
+  const blob=await quotePdf(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`Mindware_Quotation_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48):""}.pdf`;
   if(dl){await dl.save({filename:name,data:blob});m.textContent=S.lang==="ar"?"تم حفظ عرض السعر.":"Quotation saved: "+name;return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);m.textContent="Quotation downloaded: "+name}
   catch(e){m.textContent=e&&e.code==="declined"?(S.lang==="ar"?"تم إلغاء الحفظ.":"Save cancelled."):(S.lang==="ar"?"تعذّر إنشاء عرض السعر.":"Could not create the quotation: ")+(e&&e.message?e.message:"")}}
