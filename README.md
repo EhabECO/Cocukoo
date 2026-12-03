@@ -24,7 +24,7 @@ app/
   index.html            The whole application: HTML, CSS and JavaScript (no framework, no build)
   mindvidia.webp        Avatar cutout (logo-free, Mindware symbol on the chest)
   stage.webp            Stage background plate (original robot painted out)
-  intro.mp3             Narration from the HeyGen film "Inside Mindware's AI Factory at GITEX 2026"
+  intro.mp4             Main intro film "GTX26 MindVidia Version One" (720p, 2:32), played on the stage by the intro button
   vo/                   88 pre-recorded lines in Ava's voice, English and Arabic (<lang>_<key>.mp3)
   vo/manifest.json      Index of every voice line by key and language
 source-assets/
