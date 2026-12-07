@@ -2974,11 +2974,10 @@ async function quoteXlsx(){if(typeof JSZip==="undefined")throw new Error("zip li
   const lines=b.lines.slice(0,LAST-FIRST+1);let total=0;
   lines.forEach((l,i)=>{const r=FIRST+i,unit=Math.round(l.price*100)/100,tot=Math.round(unit*l.qty*100)/100;total+=tot;
     x=setCell(x,"C"+r,shortItem(l.item));x=setCell(x,"D"+r,l.item);x=setCell(x,"E"+r,l.qty);x=setCell(x,"F"+r,unit);
-    x=setCell(x,"G"+r,{f:`E${r}*F${r}`,v:tot});x=setCell(x,"H"+r,productOf(l.item));x=setCell(x,"I"+r,l.kind==="annual"?"Annual, year 1":"One-time")});
+    x=setCell(x,"G"+r,{f:`E${r}*F${r}`,v:tot});x=setCell(x,"H"+r,productOf(l.item));x=setCell(x,"I"+r,l.kind==="annual"?"":"One-time")});
   for(let r=FIRST+lines.length;r<=LAST;r++)x=x.replace(new RegExp(`<row r="${r}"(?![^>]*hidden)`),`<row r="${r}" hidden="1"`);
   x=setCell(x,"G53",{f:`SUM(G${FIRST}:G${LAST})`,v:Math.round(total*100)/100});
   x=setCell(x,"C60",`  Budgetary quotation from the GITEX 2026 advisor session (${b.gpus} GPUs, ${b.platform}). Final pricing follows a Mindware solution workshop.`,{s:36});
-  x=setCell(x,"C61","  Annual items show the first-year price and are invoiced yearly.");
   if(v){x=setCell(x,"D64",v.company);x=setCell(x,"D69",v.name);if(v.email)x=setCell(x,"D70",v.email);if(v.phone)x=setCell(x,"D71",v.phone)}
   zip.file(path,x);return zip.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
 let dl=null;
