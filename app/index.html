@@ -2948,7 +2948,7 @@ panel.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");
   if(a==="advback"&&S.adv&&S.adv.i>0){runTok++;hush();S.adv.i--;S.adv.advice="";render();advAsk(runTok)}
   if(a==="boqcsv"&&S.bom){try{await navigator.clipboard.writeText(boqCSV());$("boqMsg").textContent=ADVT[S.lang].copied}catch(err){$("boqMsg").textContent="Copy was blocked; try again."}}});
 
-/* ---------- ConsultECO Sales Quotation (.xlsx) from the advisor BOQ ---------- */
+/* ---------- ConsultECO Advisory Financial Proposal (.xlsx) from the advisor BOQ ---------- */
 const AED_RATE=3.6725;
 const xesc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const colN=ref=>{const L=ref.match(/^[A-Z]+/)[0];let n=0;for(const ch of L)n=n*26+ch.charCodeAt(0)-64;return n};
@@ -2968,7 +2968,7 @@ async function quoteXlsx(){if(typeof JSZip==="undefined")throw new Error("zip li
   const b=S.bom,v=S.visitor&&!S.visitor.anon?S.visitor:null;const res=await fetch("quote_template.json");if(!res.ok)throw new Error("template missing");
   const zip=await JSZip.loadAsync((await res.json()).base64,{base64:true});const path="xl/worksheets/sheet1.xml";let x=await zip.file(path).async("string");
   const today=new Date(),ser=excelSerial(today),FIRST=23,LAST=52;
-  x=setCell(x,"B3","Sales Quotation (Budgetary)");
+  x=setCell(x,"B3","Advisory Financial Proposal (Budgetary)");
   x=setCell(x,"I7",v?`${v.name}${v.role?", "+v.role:""}`:"");x=setCell(x,"I9",v?v.company:"");
   x=setCell(x,"I10",ser);x=setCell(x,"I11",{f:"I10+10",v:ser+10});x=setCell(x,"I12",proposalRef());
   x=setCell(x,"I16","TBC (NVIDIA allocation)");
@@ -2984,19 +2984,19 @@ async function quoteXlsx(){if(typeof JSZip==="undefined")throw new Error("zip li
   zip.file(path,x);return zip.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
 let dl=null;
 async function downloadQuote(){const m=$("boqMsg");try{m.textContent=S.lang==="ar"?"جارٍ إعداد عرض السعر…":"Preparing the ConsultECO quotation…";
-  const blob=await quoteXlsx(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`ConsultECO_Quotation_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48):""}.xlsx`;
+  const blob=await quoteXlsx(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`ConsultECO_Financial_Proposal_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48):""}.xlsx`;
   if(dl){await dl.save({filename:name,data:blob});m.textContent=S.lang==="ar"?"تم حفظ عرض السعر.":"Quotation saved: "+name;return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);m.textContent="Quotation downloaded: "+name}
   catch(e){m.textContent=e&&e.code==="declined"?(S.lang==="ar"?"تم إلغاء الحفظ.":"Save cancelled."):(S.lang==="ar"?"تعذّر إنشاء عرض السعر.":"Could not create the quotation: ")+(e&&e.message?e.message:"")}}
 
-/* ---------- ConsultECO Sales Quotation (PDF): builder lives in quote_pdf.js ---------- */
+/* ---------- ConsultECO Advisory Financial Proposal (PDF): builder lives in quote_pdf.js ---------- */
 function quoteData(){const b=S.bom,v=S.visitor&&!S.visitor.anon?S.visitor:null;
   return {ref:proposalRef(),date:new Date().toISOString().slice(0,10),name:v?v.name:"",role:v?v.role||"":"",company:v?v.company:"",email:v?v.email||"":"",phone:v?v.phone||"":"",
     platform:b.platform,gpus:b.gpus,lines:b.lines.map(l=>({item:l.item,qty:l.qty,price:l.price,kind:l.kind})),cfg:{name:CFG.name,title:CFG.title,org:CFG.org,phone:CFG.phone,email:CFG.email}}}
 async function quotePdf(){return MWQ.pdf(quoteData(),"ce_logo.jpg")}
 function quoteLink(){try{return S.bom&&CFG.quoteBase?MWQ.link(CFG.quoteBase,quoteData()):""}catch(e){return ""}}
 async function downloadQuotePdf(){const m=$("boqMsg");try{m.textContent=S.lang==="ar"?"جارٍ إعداد عرض السعر PDF…":"Preparing the PDF quotation…";
-  const blob=await quotePdf(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`ConsultECO_Quotation_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48):""}.pdf`;
+  const blob=await quotePdf(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`ConsultECO_Financial_Proposal_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48):""}.pdf`;
   if(dl){await dl.save({filename:name,data:blob});m.textContent=S.lang==="ar"?"تم حفظ عرض السعر.":"Quotation saved: "+name;return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);m.textContent="Quotation downloaded: "+name}
   catch(e){m.textContent=e&&e.code==="declined"?(S.lang==="ar"?"تم إلغاء الحفظ.":"Save cancelled."):(S.lang==="ar"?"تعذّر إنشاء عرض السعر.":"Could not create the quotation: ")+(e&&e.message?e.message:"")}}

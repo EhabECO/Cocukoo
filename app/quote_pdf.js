@@ -1,4 +1,4 @@
-/* ConsultECO Sales Quotation: shared by the live host app and the public download page.
+/* ConsultECO Advisory Financial Proposal: shared by the live host app and the public download page.
    MWQ.pdf(data, logoUrl) -> Promise<Blob>; MWQ.link(base, data) -> URL with the quote packed in the #fragment;
    MWQ.unpack(fragment) -> data. Needs jsPDF, jspdf-autotable and fflate loaded first. */
 (function(){
@@ -17,12 +17,12 @@ async function pdf(d,logoUrl){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)thr
   const b=d,v=d.name||d.company?d:null,C=d.cfg||{},doc=new J({unit:"mm",format:"a4",compress:true});
   if(typeof doc.autoTable!=="function")throw new Error("PDF table plugin missing");
   const W=210,M=14,today=d.date?new Date(d.date+"T12:00:00"):new Date(),until=new Date(today.getTime()+10*864e5),ref=d.ref,logo=await logoData(logoUrl);
-  doc.setProperties({title:`ConsultECO Sales Quotation ${ref}`,subject:"Budgetary quotation",author:C.name+", "+C.org,creator:"ConsultECO Live Host"});
+  doc.setProperties({title:`ConsultECO Advisory Financial Proposal ${ref}`,subject:"Budgetary advisory financial proposal",author:C.name+", "+C.org,creator:"ConsultECO Live Host"});
   const F=(st,sz,c)=>{doc.setFont("helvetica",st);doc.setFontSize(sz);doc.setTextColor(...(c||MW.ink))};
   // header
   if(logo)doc.addImage(logo,"JPEG",M,15,60,12.2);
-  F("bold",20,MW.navy);doc.text("SALES QUOTATION",W-M,20,{align:"right"});
-  F("normal",9.5,MW.mute);doc.text("Budgetary  |  Quote # "+ref,W-M,26,{align:"right"});
+  F("bold",17,MW.navy);doc.text("ADVISORY FINANCIAL PROPOSAL",W-M,20,{align:"right"});
+  F("normal",9.5,MW.mute);doc.text("Budgetary  |  Proposal # "+ref,W-M,26,{align:"right"});
   doc.text(fmtD(today),W-M,31,{align:"right"});
   doc.setDrawColor(...MW.navy);doc.setLineWidth(.8);doc.line(M,39,W-M,39);doc.setDrawColor(...MW.cyan);doc.setLineWidth(.8);doc.line(M+((W-2*M)*.62),39,W-M,39);
   // info blocks
@@ -31,7 +31,7 @@ async function pdf(d,logoUrl){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)thr
   const box=(x,y,w,title,rows)=>{doc.setFillColor(...MW.band);doc.roundedRect(x,y,w,8+R.length*6.2,1.5,1.5,"F");
     F("bold",8.5,MW.navy);doc.text(title.toUpperCase(),x+4,y+5.5);
     rows.forEach((r,i)=>{const yy=y+11.5+i*6.2;F("normal",8.5,MW.mute);doc.text(r[0],x+4,yy);F("bold",9,MW.ink);doc.text(doc.splitTextToSize(String(r[1]),w-40)[0],x+36,yy)})};
-  box(M,45,(W-2*M)*.5-3,"Customer",L);box(M+(W-2*M)*.5+3,45,(W-2*M)*.5-3,"Quotation details",R);
+  box(M,45,(W-2*M)*.5-3,"Customer",L);box(M+(W-2*M)*.5+3,45,(W-2*M)*.5-3,"Proposal details",R);
   // items
   const lines=b.lines;let total=0;
   const rows=lines.map((l,i)=>{const unit=Math.round(l.price*100)/100,tot=Math.round(unit*l.qty*100)/100;total+=tot;
@@ -66,7 +66,7 @@ async function pdf(d,logoUrl){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)thr
   para("For any enquiry about this quotation, please contact:",8.4,MW.mute);F("bold",9,MW.ink);doc.text(`${C.name}, ${C.title}, ${C.org}`,M,y);y+=4.4;F("normal",8.6,MW.blue);doc.text(`${C.phone}   |   ${C.email}`,M,y);y+=4;
   // footer on every page
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setDrawColor(...MW.line);doc.setLineWidth(.3);doc.line(M,297-15,W-M,297-15);
-    F("normal",7.5,MW.mute);doc.text(`${C.org}  |  ${C.name}  |  ${C.phone}  |  ${C.email}`,M,297-10);doc.text(`Quote ${ref}  ·  Page ${i} of ${n}`,W-M,297-10,{align:"right"})}
+    F("normal",7.5,MW.mute);doc.text(`${C.org}  |  ${C.name}  |  ${C.phone}  |  ${C.email}`,M,297-10);doc.text(`Proposal ${ref}  ·  Page ${i} of ${n}`,W-M,297-10,{align:"right"})}
   return doc.output("blob")}
 /* compact packing: v1 array, deflate-raw, base64url */
 const KEYS=["ref","date","name","role","company","email","phone","platform","gpus"],CK=["name","title","org","phone","email"];
