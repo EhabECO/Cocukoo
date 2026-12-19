@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mindvidia Live Host</title>
+<title>ConsultECO Live Host</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, confident booth host; calm night stage
    IDEA: a stand control screen with the host standing beside it
-   PICTURE: Mindvidia, a logo-free robot whose visor talks
+   PICTURE: the ConsultECO host, a robot whose visor talks
    COLOUR and TYPE: deep navy stage, cyan light, lime accent; Sora + Plex Arabic
    LAYOUT: host left, live panel right, chapters along the floor */
 :root{color-scheme:dark;--bg:#050b18;--panel:#0b1631;--line:#1d3466;--ink:#eaf3ff;--mute:#9db2d6;--cy:#22d3ee;--lime:#9be22d;--warn:#ffb547;--bad:#ff6b7a}
@@ -26,7 +26,7 @@ button.go{background:var(--lime);color:#0b1a05;border-color:var(--lime);font-wei
 button.no{border-color:var(--bad);color:#ffd5da}
 .app{display:grid;grid-template-rows:auto 1fr auto;min-height:100vh;padding:14px max(2.5vw,12px);gap:12px}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
-.brand{font-weight:700;font-size:18px}.brand small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.brand{font-weight:700;font-size:18px;display:flex;align-items:center;gap:12px}.blogo{height:30px;width:auto;display:block}.brand small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .seg2{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg2 button{border:0;border-radius:0}
 select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0f1f42;padding:0 10px}
@@ -115,7 +115,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-item
 <body>
 <div class="app">
 <header>
-  <div class="brand"><span id="tTitle">The AI Factory Live</span><small id="tSub">GITEX Global · 8–11 December 2026 · Expo City Dubai</small></div>
+  <div class="brand"><img class="blogo" src="ce_wordmark_rev.png" alt="ConsultECO"><div><span id="tTitle">The AI Factory Live</span><small id="tSub">AI Factory &amp; Cybersecurity advisory</small></div></div>
   <div class="ctrls">
     <div class="seg2" role="group" aria-label="Language"><button id="lEn" class="on">EN</button><button id="lAr">عربي</button></div>
     <select id="voice" aria-label="Voice"><option value="airy">Live answers: Airy</option><option value="buttery">Live answers: Buttery</option><option value="glassy">Live answers: Glassy</option><option value="rounded">Live answers: Rounded</option></select>
@@ -129,7 +129,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-item
     <div class="fig" id="fig">
 <div class="stage"><img class="bgimg" src="stage.webp" alt="">
 <div class="botw"><div class="bot bob">
- <img src="mindvidia.webp" alt="Mindvidia, the host robot">
+ <img src="host.webp" alt="ConsultECO host robot">
  <svg viewBox="0 0 1000 940" aria-hidden="true">
   <defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <radialGradient id="cg"><stop offset="0" stop-color="#7df3ff" stop-opacity=".9"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs>
@@ -139,7 +139,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-item
  </svg>
 </div></div></div>
     </div>
-    <div class="cap" aria-live="polite"><span class="who">Mindvidia</span><span id="cap"></span></div>
+    <div class="cap" aria-live="polite"><span class="who">ConsultECO</span><span id="cap"></span></div>
     <form class="ask" id="askF"><input id="q" autocomplete="off" aria-label="Question"><button type="button" class="mic" id="mic" hidden aria-label="Speak">🎙</button><button id="askB" class="on" type="submit">Ask</button></form>
   </section>
   <section class="panel" id="panel" aria-live="polite"></section>
@@ -2459,10 +2459,10 @@ var qrcode = function() {
 {
 const $=id=>document.getElementById(id);
 const L={
-en:{title:"The AI Factory Live",sub:"GITEX Global · 8–11 December 2026 · Expo City Dubai",auto:"Autopilot loop",ask:"Ask",ph:"Ask Mindvidia about the AI Factory…",start:"Start the show",pause:"Pause",resume:"Resume",
+en:{title:"The AI Factory Live",sub:"AI Factory & Cybersecurity advisory",auto:"Autopilot loop",ask:"Ask",ph:"Ask ConsultECO about the AI Factory…",start:"Start the show",pause:"Pause",resume:"Resume",
 chap:[["Welcome","Intro"],["Task","Step 1"],["Security","Step 2"],["Data centre","Step 3"],["Cost","Step 4"],["Summary","Step 5"],["Advisor","Sizing"]],
 say:{
-welcome:"Welcome to The AI Factory Live. I'm Mindvidia. In about four minutes, you'll watch an AI assistant do a real IT task, and you make the key calls: is it safe, can the data centre cope, and what does it cost?",
+welcome:"Welcome to The AI Factory Live, by ConsultECO. In about four minutes, you'll watch an AI assistant do a real IT task, and you make the key calls: is it safe, can the data centre cope, and what does it cost?",
 choose:"Step one. Pick a task for the AI assistant.",
 secure:"Step two: is it safe? The assistant reads the repair manual, which is allowed. It tries to open a confidential file, and that is blocked automatically. Now it wants to create a change ticket in your system, so it pauses and asks you. Should it go ahead?",
 approved:"Done. The ticket is created, and your decision is recorded for audit.",
@@ -2477,13 +2477,13 @@ w:{h:"Watch an AI assistant do a real IT task. You make the decisions.",k:"About
 c:{k:"Step 1 of 5",h:"Pick a task for the AI assistant",sc:["Fix a cooling alarm","Update network equipment","Check storage space"],pc:["Your own data centre","UAE partner data centre","Approved cloud"]},
 s:{k:"Step 2 of 5 · Cybersecurity for AI",h:"Should the AI create a change ticket?",steps:["Reads the repair manual","Tries to open a confidential file","Creates a change ticket in your system","Every action recorded for audit"],st:["Allowed","Blocked automatically","Waiting for you","Recorded"],ap:"Allow",rj:"Block",apd:"Allowed by you",rjd:"Blocked by you",note:"Demo system with a test ticketing tool. No real systems are changed."},
 o:{k:"Step 3 of 5 · AI for Infrastructure",h:"The data centre is overheating",b:"Simulated",t:"Rack temperature",lat:"App response time",job:"Low-priority job",run:"Running",q:"Paused",rec:"The AI suggests: pause the low-priority job so customer apps stay fast.",ap:"Yes, pause it",no:"No, keep it running",done:"Job paused. Customer apps stay fast.",kept:"Job kept running. Apps are slower until the heat drops.",note:"Simulated data centre values, for illustration."},
-m:{k:"Step 4 of 5 · AI as a Service",h:"Where would you run it?",pick:"Choose a location to see the receipt.",r:["Answered by","Runs on","Response time","Tokens in (question)","Tokens out (answer)","Price per million tokens","Cost of this request","Cost of 1,000 requests"],srv:"DGX Spark on this stand",mod:["Full control of your data, your own GPUs.","Managed for you in the UAE, data stays in-country.","Flexible capacity in approved regions."],note:"Sample prices for illustration, excluding hardware and hosting."},
+m:{k:"Step 4 of 5 · AI as a Service",h:"Where would you run it?",pick:"Choose a location to see the receipt.",r:["Answered by","Runs on","Response time","Tokens in (question)","Tokens out (answer)","Price per million tokens","Cost of this request","Cost of 1,000 requests"],srv:"DGX Spark demo system",mod:["Full control of your data, your own GPUs.","Managed for you in the UAE, data stays in-country.","Flexible capacity in approved regions."],note:"Sample prices for illustration, excluding hardware and hosting."},
 b:{k:"Step 5 of 5",h:"Your AI Factory summary",none:"Not chosen",obsA:"Allowed",obsR:"Blocked",opA:"Paused the job",opK:"Kept the job running"},
-introBtn:"▶ Play the intro film",introCap:"Playing the intro film: Mindvidia at GITEX 2026…",offline:"I'm offline right now, so I'll keep it short:",fall:"Great question. One of our solution engineers at the demo bench can go deeper on that with you."},
-ar:{title:"مصنع الذكاء الاصطناعي المباشر",sub:"جيتكس جلوبال · 8–11 ديسمبر 2026 · إكسبو سيتي دبي",auto:"تشغيل تلقائي متكرر",ask:"اسأل",ph:"اسألوا ميندفيديا عن مصنع الذكاء الاصطناعي…",start:"ابدأ العرض",pause:"إيقاف مؤقت",resume:"متابعة",
+introBtn:"▶ Play the intro film",introCap:"Playing the ConsultECO intro film…",offline:"I'm offline right now, so I'll keep it short:",fall:"Great question. Ehab Adel at ConsultECO can go deeper on that with you in a follow-up session."},
+ar:{title:"مصنع الذكاء الاصطناعي المباشر",sub:"استشارات مصنع الذكاء الاصطناعي والأمن السيبراني",auto:"تشغيل تلقائي متكرر",ask:"اسأل",ph:"اسألوا ConsultECO عن مصنع الذكاء الاصطناعي…",start:"ابدأ العرض",pause:"إيقاف مؤقت",resume:"متابعة",
 chap:[["ترحيب","مقدمة"],["المهمة","الخطوة 1"],["الأمن","الخطوة 2"],["مركز البيانات","الخطوة 3"],["التكلفة","الخطوة 4"],["الملخص","الخطوة 5"],["المستشار","التقدير"]],
 say:{
-welcome:"أهلاً بكم في مصنع الذكاء الاصطناعي المباشر. أنا ميندفيديا. خلال أربع دقائق تقريباً، ستشاهدون مساعداً ذكياً ينفّذ مهمة تقنية حقيقية، وأنتم من يتخذ القرارات المهمة: هل هو آمن، وهل يتحمّل مركز البيانات، وكم يكلّف؟",
+welcome:"أهلاً بكم في مصنع الذكاء الاصطناعي المباشر. أنا مضيفة ConsultECO. خلال أربع دقائق تقريباً، ستشاهدون مساعداً ذكياً ينفّذ مهمة تقنية حقيقية، وأنتم من يتخذ القرارات المهمة: هل هو آمن، وهل يتحمّل مركز البيانات، وكم يكلّف؟",
 choose:"الخطوة الأولى. اختاروا مهمة للمساعد الذكي.",
 secure:"الخطوة الثانية: هل هو آمن؟ يقرأ المساعد دليل الإصلاح، وهذا مسموح. ثم يحاول فتح ملف سري، فيُمنع تلقائياً. والآن يريد إنشاء تذكرة تغيير في نظامكم، لذلك يتوقف ويسألكم. هل يتابع؟",
 approved:"تم. أُنشئت التذكرة، وسُجّل قراركم لأغراض التدقيق.",
@@ -2498,9 +2498,9 @@ w:{h:"شاهدوا مساعداً ذكياً ينفّذ مهمة تقنية حق
 c:{k:"الخطوة 1 من 5",h:"اختاروا مهمة للمساعد الذكي",sc:["إصلاح إنذار في التبريد","تحديث معدات الشبكة","فحص مساحة التخزين"],pc:["مركز بياناتكم","مركز بيانات شريك في الإمارات","سحابة معتمدة"]},
 s:{k:"الخطوة 2 من 5 · الأمن السيبراني للذكاء الاصطناعي",h:"هل يُنشئ المساعد تذكرة التغيير؟",steps:["يقرأ دليل الإصلاح","يحاول فتح ملف سري","يُنشئ تذكرة تغيير في نظامكم","كل إجراء مُسجَّل للتدقيق"],st:["مسموح","مُنع تلقائياً","بانتظاركم","مُسجَّل"],ap:"اسمح",rj:"امنع",apd:"سمحتم به",rjd:"منعتموه",note:"نظام تجريبي مع أداة تذاكر تجريبية. لا تتغيّر أي أنظمة حقيقية."},
 o:{k:"الخطوة 3 من 5 · الذكاء الاصطناعي للبنية التحتية",h:"حرارة مركز البيانات مرتفعة",b:"محاكاة",t:"حرارة الخزانة",lat:"زمن استجابة التطبيقات",job:"مهمة منخفضة الأولوية",run:"تعمل",q:"متوقفة مؤقتاً",rec:"يقترح المساعد: أوقفوا المهمة منخفضة الأولوية مؤقتاً لتبقى تطبيقات العملاء سريعة.",ap:"نعم، أوقفها",no:"لا، أبقها تعمل",done:"أُوقفت المهمة مؤقتاً. تطبيقات العملاء سريعة.",kept:"المهمة مستمرة. التطبيقات أبطأ حتى تنخفض الحرارة.",note:"قيم محاكاة لمركز البيانات، للتوضيح."},
-m:{k:"الخطوة 4 من 5 · الذكاء الاصطناعي كخدمة",h:"أين تشغّلونه؟",pick:"اختاروا مكاناً لعرض الإيصال.",r:["أجاب عنه","يعمل على","زمن الاستجابة","رموز الإدخال (السؤال)","رموز الإخراج (الإجابة)","السعر لكل مليون رمز","تكلفة هذا الطلب","تكلفة 1,000 طلب"],srv:"DGX Spark على هذا الجناح",mod:["تحكم كامل ببياناتكم، ووحدات GPU خاصة بكم.","خدمة مُدارة لكم في الإمارات، والبيانات تبقى داخل الدولة.","سعة مرنة في مناطق معتمدة."],note:"أسعار نموذجية للتوضيح، لا تشمل الأجهزة والاستضافة."},
+m:{k:"الخطوة 4 من 5 · الذكاء الاصطناعي كخدمة",h:"أين تشغّلونه؟",pick:"اختاروا مكاناً لعرض الإيصال.",r:["أجاب عنه","يعمل على","زمن الاستجابة","رموز الإدخال (السؤال)","رموز الإخراج (الإجابة)","السعر لكل مليون رمز","تكلفة هذا الطلب","تكلفة 1,000 طلب"],srv:"نظام DGX Spark التجريبي",mod:["تحكم كامل ببياناتكم، ووحدات GPU خاصة بكم.","خدمة مُدارة لكم في الإمارات، والبيانات تبقى داخل الدولة.","سعة مرنة في مناطق معتمدة."],note:"أسعار نموذجية للتوضيح، لا تشمل الأجهزة والاستضافة."},
 b:{k:"الخطوة 5 من 5",h:"ملخص مصنع الذكاء الاصطناعي",none:"لم يُختر",obsA:"سُمح",obsR:"مُنع",opA:"أوقف المهمة مؤقتاً",opK:"أبقى المهمة تعمل"},
-introBtn:"▶ تشغيل الفيلم التعريفي",introCap:"جارٍ تشغيل الفيلم التعريفي: ميندفيديا في جيتكس 2026…",offline:"أنا غير متصلة الآن، لذا سأوجز:",fall:"سؤال رائع. يمكن لأحد مهندسي الحلول عند طاولة العرض أن يشرح لكم ذلك بتفصيل أكبر."}};
+introBtn:"▶ تشغيل الفيلم التعريفي",introCap:"جارٍ تشغيل الفيلم التعريفي لـ ConsultECO…",offline:"أنا غير متصلة الآن، لذا سأوجز:",fall:"سؤال رائع. يمكن لإيهاب عادل من ConsultECO أن يشرح لكم ذلك بتفصيل أكبر في جلسة متابعة."}};
 const SEGS=["welcome","choose","secure","operate","meter","book","advise"];
 const S={lang:"en",seg:0,sc:-1,pc:-1,ran:true,dec:null,ceil:85,cool:1,queued:false,opDec:null,priI:-1,sector:-1,offer:-1,lat:0,tin:0,tout:0,voice:"airy",visitor:null,answer:"",awaiting:false,qa:[],adv:null,bom:null};
 const T=()=>L[S.lang];
@@ -2536,7 +2536,9 @@ async function say(text,lang=S.lang,key=null){
 function hush(){closeFilm();talkId++;clipOn=false;if(player){try{player.pause()}catch(e){}player._stop&&player._stop()}try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}setTalking(false)}
 
 function closeFilm(){const f=document.getElementById("film");if(f){const v=f.querySelector("video");try{v.pause()}catch(e){}f.remove();setTalking(false)}}
-function playIntro(){hush();const id=talkId;cap.dir=S.lang==="ar"?"rtl":"ltr";cap.textContent=T().introCap;
+/* Intro film: set INTRO=true once a ConsultECO film is uploaded as intro.mp4 */
+const INTRO=false;
+function playIntro(){if(!INTRO)return;hush();const id=talkId;cap.dir=S.lang==="ar"?"rtl":"ltr";cap.textContent=T().introCap;
   const f=document.createElement("div");f.id="film";f.className="film";f.innerHTML=`<video playsinline preload="auto" src="intro.mp4"></video><button class="fsb" type="button">${S.lang==="ar"?"ملء الشاشة":"Full screen"}</button><button class="skip" type="button">${S.lang==="ar"?"تخطي":"Skip"}</button>`;
   fig.appendChild(f);const v=f.querySelector("video");const done=()=>{if(document.getElementById("film")===f){if(document.fullscreenElement===f)document.exitFullscreen().catch(()=>{});closeFilm();if(id===talkId)cap.textContent=T().say.welcome}};
   v.onended=done;v.onerror=done;f.querySelector(".skip").onclick=e=>{e.stopPropagation();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});done()};f.querySelector(".fsb").onclick=e=>{e.stopPropagation();try{(document.fullscreenElement?document.exitFullscreen():f.requestFullscreen()).catch(()=>{})}catch(err){}};v.play().catch(()=>{v.controls=true})}
@@ -2550,7 +2552,7 @@ function opText(t){return S.opDec===null?t.b.none:S.opDec?t.b.opA:t.b.opK}
 const pill=(arr,sel,act)=>arr.map((x,i)=>`<button data-act="${act}" data-i="${i}" class="${i===sel?"on":""}">${x}</button>`).join("");
 function render(){
   const t=T(),k=SEGS[S.seg];panel.dir=S.lang==="ar"?"rtl":"ltr";let h="";
-  if(k==="welcome")h=welcomeHTML(t);if(false)h=`<span class="k">${t.w.k}</span><h2>${t.w.h}</h2><div class="grid3">${t.w.p.map(p=>`<div class="card"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("")}</div><div class="opts"><button data-act="intro">${t.introBtn}</button></div>`;
+  if(k==="welcome")h=welcomeHTML(t);if(false)h=`<span class="k">${t.w.k}</span><h2>${t.w.h}</h2><div class="grid3">${t.w.p.map(p=>`<div class="card"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("")}</div><div class="opts">${INTRO?`<button data-act="intro">${t.introBtn}</button>`:""}</div>`;
   if(k==="choose")h=`<span class="k">${t.c.k}</span><h2>${t.c.h}</h2><div class="grid3">${t.c.sc.map((x,i)=>`<button class="card pick task${i===S.sc?" on":""}" data-act="sc" data-i="${i}"><b>${["🌡️","🔌","💾"][i]}</b><b>${x}</b></button>`).join("")}</div>`;
   if(k==="secure"){const st=[["ok",t.s.st[0]],["den",t.s.st[1]],S.dec===null?["hold",t.s.st[2]]:S.dec?["ok",t.s.apd]:["den",t.s.rjd],["ok",t.s.st[3]]];
     const shown=S.dec===null?3:4;
@@ -2579,7 +2581,7 @@ function render(){
   chapters()}
 function drawQR(){const el=$("qr");if(!el||typeof qrcode==="undefined")return;
   try{qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];const big=!!S.bom&&SEGS[S.seg]==="advise",q=qrcode(0,big?"L":"M");q.addData(vcard(),"Byte");q.make();const svg=q.createSvgTag({cellSize:4,margin:4,scalable:true});el.innerHTML=svg;el.classList.toggle("big",big);S.qrSvg=svg}catch(err){el.textContent=""}}
-function qrFull(){if(!S.qrSvg)return;const o=document.createElement("div");o.className="qrfull";o.innerHTML=`<div class="qrbox">${S.qrSvg}</div><p>${S.lang==="ar"?"امسحوا الرمز لحفظ بطاقة اتصال مايندوير مع رابط تنزيل العرض المالي PDF":"Scan to save Mindware's contact card, with a link to download your PDF proposal"}</p><button>${S.lang==="ar"?"إغلاق":"Close"}</button>`;o.onclick=()=>o.remove();document.body.appendChild(o)}
+function qrFull(){if(!S.qrSvg)return;const o=document.createElement("div");o.className="qrfull";o.innerHTML=`<div class="qrbox">${S.qrSvg}</div><p>${S.lang==="ar"?"امسحوا الرمز لحفظ بطاقة اتصال ConsultECO مع رابط تنزيل العرض المالي PDF":"Scan to save ConsultECO's contact card, with a link to download your PDF proposal"}</p><button>${S.lang==="ar"?"إغلاق":"Close"}</button>`;o.onclick=()=>o.remove();document.body.appendChild(o)}
 function chapters(){const t=T();$("chap").innerHTML=t.chap.map((c,i)=>`<button data-go="${i}" class="${i===S.seg?"on":i<S.seg?"done":""}">${c[0]}<small>${c[1]}</small></button>`).join("")}
 function applyLang(){const t=T();document.body.classList.toggle("ar",S.lang==="ar");document.documentElement.lang=S.lang;
   $("lEn").classList.toggle("on",S.lang==="en");$("lAr").classList.toggle("on",S.lang==="ar");
@@ -2626,17 +2628,17 @@ $("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():do
 document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")goTo(S.seg+1);if(e.key==="ArrowLeft")goTo(S.seg-1);if(e.key===" "){e.preventDefault();$("playB").click()}});
 
 /* ---------- Q&A ---------- */
-const KB=`You are Mindvidia, the warm, smart, softly spoken host robot on the Mindware stand at GITEX Global 2026 (8–11 December, Dubai Exhibition Centre, Expo City Dubai; GITEX Summit 7 December at DWTC). The stand is "The AI Factory Live": one bilingual operations agent, one visitor decision, three views of the same AI request.
+const KB=`You are the ConsultECO host, the warm, smart, softly spoken host robot of ConsultECO, an AI Factory and cybersecurity advisory. The experience is "The AI Factory Live": one bilingual operations agent, the visitor's decisions, three views of the same AI request.
 Showcase pillars:
 1) Cybersecurity for AI, step 2 "Is it safe?": the assistant reads the repair manual (allowed), its attempt to open a confidential file is blocked automatically, and creating a change ticket pauses for the visitor to Allow or Block; every action is recorded for audit. NVIDIA OpenShell governs agent activity at runtime (announced 21 Oct 2026); NVIDIA data center design adds Vera CPUs and BlueField-4 with Sentry. TrendAI may join for an approved integration. Offer: Secure Agent Assessment (tool permissions, egress, monitoring, audit evidence, approval workflow).
 2) AI for Infrastructure, step 3 "Can the data centre cope?": simulated racks overheat on a hot day; the assistant suggests pausing a low-priority job so customer apps stay fast, and the visitor says yes or no. NVIDIA DSX brings compute, networking, storage, power and cooling together; DSX POD turns it into factory-built modules (partners target worldwide modular delivery in early 2027). Partners: an OEM, DDN, Keysight (network validation), a cooling partner. Offer: AI Factory Readiness Workshop (power and cooling, GPU sizing, storage, network validation, modular options).
 3) AI as a Service, step 4 "What does it cost?": the visitor chooses their own data centre, a UAE partner data centre or an approved cloud; the receipt shows response time, tokens and a sample price in USD per request and per 1,000 requests. NVIDIA inference reference architecture, NIM and Nemotron on DGX Spark, Dynamo for multi-node serving. Offer: scoped managed inference pilot; reserved GPU capacity and managed business agents quoted separately.
-The live demo runs on a DGX Spark on the stand. Step 1 is picking a task (cooling alarm, network update, storage check). Visitors finish with an AI Factory summary (task, their two decisions, where it runs, what matters most to them, recommended meeting) and a QR code that saves Ehab's contact. Government and banks -> Secure Agent Assessment; telcos and colocation -> AI Factory Readiness Workshop; enterprise AI teams -> Managed Inference Pilot. Optional sessions: Forensics Replay, The Gulf Heat Test, private AI Offtaker Clinic.
-Rules: reply in the same language as the visitor (Arabic or English), in 2–3 short spoken sentences (max 60 words), plain text, no lists or markdown. Never quote prices, delivery dates, stock or availability in the Gulf; offer a meeting with the team instead. Say clearly that rack power, cooling and tariffs on screen are simulated or samples. Do not invent customers or results. If unsure, invite them to the demo bench or the Passport desk.`;
-const FAQ=[[/colo|hosting|gpu ?as|gpuaas|capacity|rent|استضافة|سعة|تأجير/i,{en:"",ar:""},"services"],[/openshell|secur|agent|badge|أمن|وكيل/i,{en:"OpenShell governs what an AI agent can do at runtime: allowed reads pass, sensitive writes wait for human approval, and restricted requests are denied and logged. After GITEX we offer a Secure Agent Assessment.",ar:"يتحكم OpenShell بما يمكن للوكيل الذكي فعله أثناء التشغيل: القراءة المسموحة تمر، والكتابة الحساسة تنتظر موافقة بشرية، والطلبات المقيّدة تُرفض وتُسجَّل. وبعد جيتكس نقدم تقييم الوكيل الآمن."},"faq0"],
+The live demo runs on a DGX Spark demo system. Step 1 is picking a task (cooling alarm, network update, storage check). Visitors finish with an AI Factory summary (task, their two decisions, where it runs, what matters most to them, recommended meeting) and a QR code that saves Ehab Adel's ConsultECO contact card with a link to their PDF proposal. Government and banks -> Secure Agent Assessment; telcos and colocation -> AI Factory Readiness Workshop; enterprise AI teams -> Managed Inference Pilot. Optional sessions: Forensics Replay, The Gulf Heat Test, private AI Offtaker Clinic.
+Rules: reply in the same language as the visitor (Arabic or English), in 2–3 short spoken sentences (max 60 words), plain text, no lists or markdown. Never quote prices, delivery dates, stock or availability in the Gulf; offer a meeting with the team instead. Say clearly that rack power, cooling and tariffs on screen are simulated or samples. Do not invent customers or results. If unsure, offer a follow-up meeting with Ehab Adel at ConsultECO.`;
+const FAQ=[[/colo|hosting|gpu ?as|gpuaas|capacity|rent|استضافة|سعة|تأجير/i,{en:"",ar:""},"services"],[/openshell|secur|agent|badge|أمن|وكيل/i,{en:"OpenShell governs what an AI agent can do at runtime: allowed reads pass, sensitive writes wait for human approval, and restricted requests are denied and logged. ConsultECO offers a Secure Agent Assessment to put this in place.",ar:"يتحكم OpenShell بما يمكن للوكيل الذكي فعله أثناء التشغيل: القراءة المسموحة تمر، والكتابة الحساسة تنتظر موافقة بشرية، والطلبات المقيّدة تُرفض وتُسجَّل. وتقدم ConsultECO تقييم الوكيل الآمن لتطبيق ذلك."},"faq0"],
 [/dsx|cool|power|rack|infra|تبريد|طاقة|بنية/i,{en:"NVIDIA DSX designs compute, networking, storage, power and cooling as one factory, and DSX POD builds it as modules. Our AI Factory Readiness Workshop sizes it for your site with our partners.",ar:"يصمم NVIDIA DSX الحوسبة والشبكات والتخزين والطاقة والتبريد كمصنع واحد، ويحوّله DSX POD إلى وحدات جاهزة. وورشة جاهزية مصنع الذكاء الاصطناعي تحدد الحجم المناسب لموقعكم مع شركائنا."},"faq1"],
 [/price|cost|token|receipt|service|pilot|سعر|تكلفة|خدمة/i,{en:"Every request gets a receipt with latency, tokens and an indicative price. The tariff on screen is a sample; our team scopes real pricing in a managed inference pilot.",ar:"كل طلب يحصل على إيصال بزمن الاستجابة والرموز وسعر تقديري. التعرفة المعروضة نموذجية، ويحدد فريقنا التسعير الفعلي ضمن تجربة الاستدلال المُدار."},"faq2"],
-[/spark|demo|gpu|عرض/i,{en:"Everything you see runs on the DGX Spark right here on our demo bench. Our solution engineer can walk you through it.",ar:"كل ما ترونه يعمل على جهاز DGX Spark هنا على طاولة العرض، ويمكن لمهندس الحلول أن يشرحه لكم."},"faq3"],
+[/spark|demo|gpu|عرض/i,{en:"Everything you see runs on a DGX Spark demo system. Ehab Adel can walk you through it in a follow-up session.",ar:"كل ما ترونه يعمل على نظام DGX Spark تجريبي، ويمكن لإيهاب عادل أن يشرحه لكم في جلسة متابعة."},"faq3"],
 [/passport|summary|book|meet|workshop|جواز|ملخص|احجز|اجتماع|ورشة/i,{en:"Your AI Factory summary records your decisions and books the right next meeting: a Secure Agent Assessment, an AI Factory Readiness Workshop, or a managed inference pilot.",ar:"يسجّل ملخص مصنع الذكاء الاصطناعي قراراتكم ويحجز الاجتماع المناسب: تقييم الوكيل الآمن، أو ورشة الجاهزية، أو تجربة الاستدلال المُدار."},"faq4"]];
 async function ask(q){q=q.trim();if(!q)return;if(SEGS[S.seg]==="advise"&&S.adv&&S.adv.started&&!S.adv.done){hush();return advVoice(q)}if(S.awaiting)return recordAnswer(q);runTok++;hush();const lang=/[\u0600-\u06FF]/.test(q)?"ar":"en";
   cap.dir=lang==="ar"?"rtl":"ltr";cap.textContent="…";
@@ -2651,15 +2653,15 @@ const SECKEYS=["gov","bank","telco","colo","cloud","ent"],OFFER_OF={gov:0,bank:0
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 Object.assign(L.en,{sec:["Government","Banking & finance","Telecom","Colocation / data center","AI cloud / GPU provider","Enterprise"],
  off:["Secure Agent Assessment","AI Factory Readiness Workshop","AI Capacity Sourcing Review","Managed Inference Pilot"],
- ci:{k:"Visitor check-in",h:"Welcome! Tell Mindvidia who you are",name:"Full name",company:"Company",role:"Job title",sector:"Sector",email:"Work email (optional)",phone:"Mobile (optional)",golive:"When do you plan to go live? (optional)",gl:["Within 3 months","3 to 6 months","6 to 12 months","Later, or still exploring"],consent:"I agree that Mindware may keep these details and contact me about this demo.",start:"Start my live demo",skip:"Continue without saving",req:"Please add your name, company and sector to start.",hi:"Visitor",newv:"New visitor",prompt:"Hello! Please check in on the screen so I can tailor the demo to you."},
+ ci:{k:"Visitor check-in",h:"Welcome! Tell ConsultECO who you are",name:"Full name",company:"Company",role:"Job title",sector:"Sector",email:"Work email (optional)",phone:"Mobile (optional)",golive:"When do you plan to go live? (optional)",gl:["Within 3 months","3 to 6 months","6 to 12 months","Later, or still exploring"],consent:"I agree that ConsultECO may keep these details and contact me about this demo.",start:"Start my live demo",skip:"Continue without saving",req:"Please add your name, company and sector to start.",hi:"Visitor",newv:"New visitor",prompt:"Hello! Please check in on the screen so I can tailor the demo to you."},
  greet:"Welcome, {n}! Lovely to have {c} with us. I'll tailor today's demo to you.",
- b2:{f:["Visitor","Task","Security decision","Data centre decision","Runs on","What matters most","Next meeting"],next:"Recommended next meeting",qk:"One quick question: what matters most to you right now?",adv:"Want a full sizing and budget for your own AI factory?",note:"Scan to save Mindware's contact card with this summary. Your details are kept only if you agreed at check-in."},
+ b2:{f:["Visitor","Task","Security decision","Data centre decision","Runs on","What matters most","Next meeting"],next:"Recommended next meeting",qk:"One quick question: what matters most to you right now?",adv:"Want a full sizing and budget for your own AI factory?",note:"Scan to save ConsultECO's contact card with this summary. Your details are kept only if you agreed at check-in."},
  pri:{gov:["Keeping data and AI in-country","Controlling what AI agents can do","Moving AI pilots into production"],bank:["Controlling and auditing AI agents","Lowering the cost of AI","Moving AI pilots into production"],telco:["Selling AI services to our customers","Using AI in our own network operations","Building GPU capacity"],colo:["Adding high-density, liquid-cooled racks","Attracting AI tenants","Offering GPU as a Service"],cloud:["Raising GPU utilisation","Securing more GPU capacity","Managed AI services for tenants"],ent:["Moving AI pilots into production","Keeping AI safe and governed","Knowing the cost before we scale"]}});
 Object.assign(L.ar,{sec:["جهة حكومية","البنوك والخدمات المالية","الاتصالات","الاستضافة المشتركة / مراكز البيانات","سحابة ذكاء اصطناعي / مزود GPU","مؤسسة"],
  off:["تقييم الوكيل الآمن","ورشة جاهزية مصنع الذكاء الاصطناعي","مراجعة توريد سعة الذكاء الاصطناعي","تجربة الاستدلال المُدار"],
- ci:{k:"تسجيل الزائر",h:"أهلاً بكم! عرّفوا ميندفيديا بأنفسكم",name:"الاسم الكامل",company:"الشركة",role:"المسمى الوظيفي",sector:"القطاع",email:"البريد الإلكتروني للعمل (اختياري)",phone:"رقم الجوال (اختياري)",golive:"متى تخططون للإطلاق؟ (اختياري)",gl:["خلال 3 أشهر","من 3 إلى 6 أشهر","من 6 إلى 12 شهراً","لاحقاً، أو ما زلنا نستكشف"],consent:"أوافق على أن تحتفظ مايندوير بهذه البيانات وتتواصل معي بخصوص هذا العرض.",start:"ابدأ عرضي المباشر",skip:"المتابعة دون حفظ",req:"يرجى إدخال الاسم والشركة والقطاع للبدء.",hi:"الزائر",newv:"زائر جديد",prompt:"مرحباً! يرجى التسجيل على الشاشة لأصمم العرض لكم."},
+ ci:{k:"تسجيل الزائر",h:"أهلاً بكم! عرّفوا ConsultECO بأنفسكم",name:"الاسم الكامل",company:"الشركة",role:"المسمى الوظيفي",sector:"القطاع",email:"البريد الإلكتروني للعمل (اختياري)",phone:"رقم الجوال (اختياري)",golive:"متى تخططون للإطلاق؟ (اختياري)",gl:["خلال 3 أشهر","من 3 إلى 6 أشهر","من 6 إلى 12 شهراً","لاحقاً، أو ما زلنا نستكشف"],consent:"أوافق على أن تحتفظ ConsultECO بهذه البيانات وتتواصل معي بخصوص هذا العرض.",start:"ابدأ عرضي المباشر",skip:"المتابعة دون حفظ",req:"يرجى إدخال الاسم والشركة والقطاع للبدء.",hi:"الزائر",newv:"زائر جديد",prompt:"مرحباً! يرجى التسجيل على الشاشة لأصمم العرض لكم."},
  greet:"أهلاً {n}! يسعدنا وجود {c} معنا، وسأصمم عرض اليوم خصيصاً لكم.",
- b2:{f:["الزائر","المهمة","قرار الأمن","قرار مركز البيانات","مكان التشغيل","الأهم لكم","الاجتماع التالي"],next:"الاجتماع الموصى به",qk:"سؤال سريع: ما الأهم لكم الآن؟",adv:"هل تريدون تقديراً كاملاً للحجم والميزانية لمصنع الذكاء الاصطناعي الخاص بكم؟",note:"امسحوا الرمز لحفظ بطاقة اتصال مايندوير مع هذا الملخص. لا تُحفظ بياناتكم إلا إذا وافقتم عند التسجيل."},
+ b2:{f:["الزائر","المهمة","قرار الأمن","قرار مركز البيانات","مكان التشغيل","الأهم لكم","الاجتماع التالي"],next:"الاجتماع الموصى به",qk:"سؤال سريع: ما الأهم لكم الآن؟",adv:"هل تريدون تقديراً كاملاً للحجم والميزانية لمصنع الذكاء الاصطناعي الخاص بكم؟",note:"امسحوا الرمز لحفظ بطاقة اتصال ConsultECO مع هذا الملخص. لا تُحفظ بياناتكم إلا إذا وافقتم عند التسجيل."},
  pri:{gov:["إبقاء البيانات والذكاء الاصطناعي داخل الدولة","التحكم بما يفعله الوكلاء الأذكياء","نقل التجارب إلى الإنتاج"],bank:["التحكم بالوكلاء الأذكياء وتدقيقهم","خفض تكلفة الذكاء الاصطناعي","نقل التجارب إلى الإنتاج"],telco:["بيع خدمات الذكاء الاصطناعي لعملائنا","استخدام الذكاء الاصطناعي في تشغيل شبكتنا","بناء سعة GPU"],colo:["إضافة خزائن عالية الكثافة بتبريد سائل","جذب مستأجري الذكاء الاصطناعي","تقديم وحدات GPU كخدمة"],cloud:["رفع نسبة استخدام GPU","تأمين سعة GPU إضافية","خدمات ذكاء اصطناعي مُدارة للمستأجرين"],ent:["نقل التجارب إلى الإنتاج","ذكاء اصطناعي آمن ومحكوم","معرفة التكلفة قبل التوسع"]}});
 Object.assign(L.en.say,{hook_gov:"For government teams, the question is sovereignty: keeping data, models and agent decisions inside the country, with evidence for every action. Keep that in mind as we go.",
  hook_bank:"For banks, every AI action needs a control and an audit trail, and every token needs a cost. Watch for both as we go.",
@@ -2681,10 +2683,10 @@ Object.assign(L.ar.say,{hook_gov:"بالنسبة للجهات الحكومية،
  ack:"شكراً لكم، أضفت ذلك إلى ملخصكم."});
 FAQ[0][1]={en:L.en.say.services,ar:L.ar.say.services};
 const KB2=`
-Additional services: Mindware also supplies the same NVIDIA factory as three commercial models: Colocation (customer-owned DGX or HGX systems in a partner data center with high-density power and liquid cooling, typically priced per kW and rack), Managed Hosting (dedicated clusters run by partners in-country under one SLA, typically priced per cluster per month) and GPU as a Service (reserved or on-demand in-country GPU capacity with managed inference endpoints, typically priced per GPU-hour or token). These are typical structures, never quotes. Offers: Secure Agent Assessment (government, banks), AI Factory Readiness Workshop (telcos, colocation), AI Capacity Sourcing Review (AI clouds, GPU buyers; compares owned, colocated, hosted and GPUaaS cost over 36 months), Managed Inference Pilot (enterprise AI teams).
+Additional services: ConsultECO also delivers the same NVIDIA factory as three commercial models: Colocation (customer-owned DGX or HGX systems in a partner data center with high-density power and liquid cooling, typically priced per kW and rack), Managed Hosting (dedicated clusters run by partners in-country under one SLA, typically priced per cluster per month) and GPU as a Service (reserved or on-demand in-country GPU capacity with managed inference endpoints, typically priced per GPU-hour or token). These are typical structures, never quotes. Offers: Secure Agent Assessment (government, banks), AI Factory Readiness Workshop (telcos, colocation), AI Capacity Sourcing Review (AI clouds, GPU buyers; compares owned, colocated, hosted and GPUaaS cost over 36 months), Managed Inference Pilot (enterprise AI teams).
 An Advisor session (Advise tab) runs eight qualification questions and produces an indicative sizing and bill of quantities; invite serious buyers to it.
 Be a live host: answer, then when natural ask one short discovery question about workloads, residency, cost per token or GPU-hour, operating model, capacity in megawatts, or service levels.`;
-const CFG={name:"Ehab Adel",title:"Director, Cybersecurity & AI Factory",org:"Mindware",phone:"+971554700910",email:"e.adel@mindware.net",web:"",quoteBase:"https://ehabeco.github.io/mindware-quote/"};
+const CFG={name:"Ehab Adel",title:"Director, Cybersecurity & AI Factory",org:"ConsultECO",phone:"+971554700910",email:"ehab_adel13@icloud.com",web:"",quoteBase:"https://ehabeco.github.io/consulteco-quote/"};
 try{const lc=JSON.parse(localStorage.getItem("mv_contact")||"{}");Object.keys(lc).forEach(k=>{if(lc[k])CFG[k]=lc[k]})}catch(e){}
 let db=null,mcp=null,leadsCache=null,leadsSub=false,leadsMsg="",drwOpen=false,dbErr=false;
 const secName=(k,lg=S.lang)=>{const i=SECKEYS.indexOf(k);return i<0?"":L[lg].sec[i]};
@@ -2701,37 +2703,37 @@ function welcomeHTML(t){const v=S.visitor;
    <label>${t.ci.phone}<input id="ciP" type="tel" autocomplete="off"></label>
    <label>${t.ci.golive}<select id="ciG"><option value="">—</option>${t.ci.gl.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select></label>
    <label class="full chk"><input type="checkbox" id="ciK"><span>${t.ci.consent}</span></label>
-   <div class="full opts"><button class="go" type="submit">${t.ci.start}</button><button class="go" type="submit" data-mode="adv">${ADVT[S.lang].start}</button><button type="button" data-act="anon">${t.ci.skip}</button><button type="button" data-act="intro">${t.introBtn}</button></div>
+   <div class="full opts"><button class="go" type="submit">${t.ci.start}</button><button class="go" type="submit" data-mode="adv">${ADVT[S.lang].start}</button><button type="button" data-act="anon">${t.ci.skip}</button>${INTRO?`<button type="button" data-act="intro">${t.introBtn}</button>`:""}</div>
    <div class="full msg" id="ciM" aria-live="polite"></div></form>`;
   return `<div class="vis">${t.ci.hi}: <b>${esc(v.anon?"—":v.name)}</b>${v.anon?"":` · ${esc(v.company)} · ${secName(v.sector)}`}<button data-act="newv">${t.ci.newv}</button></div>
-  <span class="k">${t.w.k}</span><h2>${t.w.h}</h2><div class="grid3">${t.w.p.map(p=>`<div class="card"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("")}</div><div class="opts"><button data-act="intro">${t.introBtn}</button></div>`}
+  <span class="k">${t.w.k}</span><h2>${t.w.h}</h2><div class="grid3">${t.w.p.map(p=>`<div class="card"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("")}</div><div class="opts">${INTRO?`<button data-act="intro">${t.introBtn}</button>`:""}</div>`}
 function bookHTML(t){const v=S.visitor,live=v&&!v.anon,b=t.b2,n=t.b.none;
   const f=[live?`${esc(v.name)} · ${esc(v.company)}`:n,S.sc<0?n:t.c.sc[S.sc],S.dec===null?n:(S.dec?t.b.obsA:t.b.obsR),opText(t),S.pc<0?n:t.c.pc[S.pc],S.answer?esc(S.priI>=0&&live?t.pri[v.sector][S.priI]:S.answer):n,S.offer<0?n:t.off[S.offer]];
   const qk=live?`<div class="card"><b>${b.qk}</b><div class="opts big" style="margin-top:8px">${t.pri[v.sector].map((x,i)=>`<button data-act="pri" data-i="${i}" class="${S.priI===i?"on":""}">${x}</button>`).join("")}</div></div>`:"";
   return `<span class="k">${t.b.k}</span><h2>${t.b.h}</h2>${qk}<p>${b.next}</p><div class="opts">${pill(t.off,S.offer,"sector")}</div>
-  <div class="pass"><dl>${b.f.map((x,i)=>`<dt>${x}</dt><dd>${f[i]}</dd>`).join("")}</dl><div id="qr" role="img" aria-label="QR code: Mindware contact card with your summary"></div></div><p class="note">${b.note}</p>
+  <div class="pass"><dl>${b.f.map((x,i)=>`<dt>${x}</dt><dd>${f[i]}</dd>`).join("")}</dl><div id="qr" role="img" aria-label="QR code: ConsultECO contact card with your summary"></div></div><p class="note">${b.note}</p>
   <div class="opts"><span class="note">${b.adv}</span><button data-act="advgo">${ADVT[S.lang].go}</button></div>`}
 const usdK=n=>n>=1e6?"$"+(n/1e6).toFixed(2)+"M":"$"+Math.max(1,Math.round(n/1e3))+"K";
 const shortItem=t=>MWQ.shortItem(t),productOf=t=>MWQ.productOf(t);
-function proposalRef(){const id=(S.visitor&&S.visitor.id)||S.propId||(S.propId=Date.now().toString(36));return "MW-GTX26-"+id.slice(-5).toUpperCase()}
+function proposalRef(){const id=(S.visitor&&S.visitor.id)||S.propId||(S.propId=Date.now().toString(36));return "CECO-"+id.slice(-5).toUpperCase()}
 function proposalText(){const b=S.bom,v=S.visitor,c=CFG,d=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
   const one=b.lines.filter(x=>x.kind==="capex"),ann=b.lines.filter(x=>x.kind==="annual"),ln=x=>`${x.qty.toLocaleString("en-US")}x ${shortItem(x.item)} ${usdK(x.total)}`;
-  const out=["MINDWARE FINANCIAL PROPOSAL (BUDGETARY)",`Ref ${proposalRef()} | ${d}`];
+  const out=["CONSULTECO FINANCIAL PROPOSAL (BUDGETARY)",`Ref ${proposalRef()} | ${d}`];
   if(v&&!v.anon)out.push(`For: ${v.name}, ${v.company}`);
   out.push(`Solution: ${b.gpus} GPUs, ${b.platform}, ${b.dep}, ~${b.itkw} kW, ${b.storTB} TB`,"","ONE-TIME",...one.map(ln));
   if(ann.length)out.push("","ANNUAL",...ann.map(ln));
   out.push("","TOTALS",`One-time: ${usdK(b.capex*.9)}-${usdK(b.capex*1.15)} (${aed(b.capex*.9)}-${aed(b.capex*1.15).replace("AED ","")})`,`Annual: ${usdK(b.annual)} | 3-year TCO: ${usdK(b.tco3)}`);
   if(b.gpuaas3)out.push(`GPU as a Service, 3 years: ${usdK(b.gpuaas3)}`);
   if(b.notes.length)out.push("","NOTES",...b.notes.map(n=>n.length>160?n.slice(0,157)+"...":n));
-  out.push("","Budgetary estimate. Valid 10 days, subject to a Mindware solution workshop. Excludes VAT, shipping and facility works.","",`Contact: ${c.name}${c.title?", "+c.title:""}, ${c.org||"Mindware"}`+(c.email?` | ${c.email}`:"")+(c.phone?` | ${c.phone}`:"")+(c.web?` | ${c.web}`:""));
+  out.push("","Budgetary estimate. Valid 10 days, subject to a ConsultECO solution workshop. Excludes VAT, shipping and facility works.","",`Contact: ${c.name}${c.title?", "+c.title:""}, ${c.org||"ConsultECO"}`+(c.email?` | ${c.email}`:"")+(c.phone?` | ${c.phone}`:"")+(c.web?` | ${c.web}`:""));
   return out.join("\n")}
 function vcard(){const e=L.en,c=CFG,v=S.visitor,ve=x=>String(x||"").replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/([,;])/g,"\\$1");
-  const parts=String(c.name||"Mindware").trim().split(/\s+/),last=parts.length>1?parts.pop():"",first=parts.join(" ");
-  const note=`AI Factory summary, GITEX Global 2026.`+(v&&!v.anon?` Visitor: ${v.name}, ${v.company}.`:"")+(S.sc>=0?` Task: ${e.c.sc[S.sc]}.`:"")+(S.dec!==null?` Security: ${S.dec?"allowed":"blocked"} the change ticket.`:"")+(S.opDec!==null?` Data centre: ${S.opDec?"paused":"kept"} the low-priority job.`:"")+(S.pc>=0?` Runs on: ${e.c.pc[S.pc]}.`:"")+(S.priI>=0&&v&&!v.anon?` Priority: ${e.pri[v.sector][S.priI]}.`:"")+(S.offer>=0?` Next step: ${e.off[S.offer]}.`:"")+(S.bom?` Blueprint: ${S.bom.gpus} GPUs, ${S.bom.platform}, ${S.bom.dep}; indicative investment ${usdS(S.bom.capex*.9)}-${usdS(S.bom.capex*1.15)}.`:"");
-  const L2=["BEGIN:VCARD","VERSION:3.0",`N:${ve(last)};${ve(first)};;;`,`FN:${ve(c.name||"Mindware")}`,`ORG:${ve(c.org||"Mindware")}`];
+  const parts=String(c.name||"ConsultECO").trim().split(/\s+/),last=parts.length>1?parts.pop():"",first=parts.join(" ");
+  const note=`ConsultECO AI Factory summary.`+(v&&!v.anon?` Visitor: ${v.name}, ${v.company}.`:"")+(S.sc>=0?` Task: ${e.c.sc[S.sc]}.`:"")+(S.dec!==null?` Security: ${S.dec?"allowed":"blocked"} the change ticket.`:"")+(S.opDec!==null?` Data centre: ${S.opDec?"paused":"kept"} the low-priority job.`:"")+(S.pc>=0?` Runs on: ${e.c.pc[S.pc]}.`:"")+(S.priI>=0&&v&&!v.anon?` Priority: ${e.pri[v.sector][S.priI]}.`:"")+(S.offer>=0?` Next step: ${e.off[S.offer]}.`:"")+(S.bom?` Blueprint: ${S.bom.gpus} GPUs, ${S.bom.platform}, ${S.bom.dep}; indicative investment ${usdS(S.bom.capex*.9)}-${usdS(S.bom.capex*1.15)}.`:"");
+  const L2=["BEGIN:VCARD","VERSION:3.0",`N:${ve(last)};${ve(first)};;;`,`FN:${ve(c.name||"ConsultECO")}`,`ORG:${ve(c.org||"ConsultECO")}`];
   if(c.title)L2.push(`TITLE:${ve(c.title)}`);if(c.phone)L2.push(`TEL;TYPE=WORK,CELL:${ve(c.phone)}`);if(c.email)L2.push(`EMAIL;TYPE=WORK:${ve(c.email)}`);if(c.web)L2.push(`URL:${ve(c.web)}`);
   const ql=quoteLink();
-  if(ql){L2.push(`URL;TYPE=Proposal:${ql}`);L2.push(`NOTE:${ve(`Mindware budgetary proposal ${proposalRef()}${S.visitor&&!S.visitor.anon?" for "+S.visitor.company:""}: ${S.bom.gpus} GPUs, ${S.bom.platform}. Total ${MWQ.pUSD(MWQ.total(quoteData()))} excl. VAT, valid 10 days. Tap the proposal link to download the PDF.`)}`)}
+  if(ql){L2.push(`URL;TYPE=Proposal:${ql}`);L2.push(`NOTE:${ve(`ConsultECO budgetary proposal ${proposalRef()}${S.visitor&&!S.visitor.anon?" for "+S.visitor.company:""}: ${S.bom.gpus} GPUs, ${S.bom.platform}. Total ${MWQ.pUSD(MWQ.total(quoteData()))} excl. VAT, valid 10 days. Tap the proposal link to download the PDF.`)}`)}
   else L2.push(`NOTE:${ve(S.bom?proposalText():note)}`);
   L2.push("END:VCARD");return L2.join("\r\n")}
 function needCheckin(){runTok++;showing=false;S.seg=0;render();setPlayLabel();const m=$("ciM");if(m)m.textContent=T().ci.req;const n=$("ciN");if(n)n.focus();cap.dir=S.lang==="ar"?"rtl":"ltr";cap.textContent=T().ci.prompt}
@@ -2787,7 +2789,7 @@ function renderTeam(){const rows=leadRows(),dk=x=>{const t=new Date(x);return is
   <div class="scroll"><table><thead><tr><th>Time</th><th>Name</th><th>Company</th><th>Sector</th><th>Next step</th><th>Proposal</th></tr></thead><tbody>${rows.slice(0,80).map(r=>`<tr><td>${esc(tf(r.createdAt))}</td><td>${esc(r.name)}${r.email?`<br><span class="note">${esc(r.email)}</span>`:""}</td><td>${esc(r.company)}</td><td>${esc(r.sector)}</td><td>${esc(r.nextStep)}${r.blueprint?`<br><span class="note">${esc(r.blueprint.gpus+" GPUs · "+usdS(r.blueprint.capexLow)+"–"+usdS(r.blueprint.capexHigh))}</span>`:""}</td><td>${/^https:\/\//.test(r.proposalLink||"")?`<a href="${esc(r.proposalLink)}" target="_blank" rel="noopener noreferrer">${esc(r.proposalRef||"Open")}</a>${r.proposalTotal?`<br><span class="note">${esc(MWQ.pUSD(r.proposalTotal))}</span>`:""}`:`<span class="note">—</span>`}</td></tr>`).join("")||`<tr><td colspan="6" class="note">No visitors yet. Leads appear here after a visitor checks in with consent.</td></tr>`}</tbody></table></div>
   <h3>Contact card in the QR</h3><div class="grid">${[["name","Name"],["title","Job title"],["org","Company"],["phone","Mobile (e.g. +9715…)"],["email","Email"],["web","Website (https://…)"]].map(([k,l])=>`<label>${l}<input data-c="${k}" value="${esc(CFG[k])}"></label>`).join("")}</div>
   <div class="row2"><span class="note">Visitors' phones save this contact, with their summary in the notes.</span><button class="go" data-t="savec">Save contact</button></div>
-  <h3>Rate card for the advisor BOQ (USD)</h3><p class="note">Defaults are list-price references and placeholders. Replace them with Mindware pricing; every new blueprint uses these values.</p>
+  <h3>Rate card for the advisor BOQ (USD)</h3><p class="note">Defaults are list-price references and placeholders. Replace them with ConsultECO pricing; every new blueprint uses these values.</p>
   <div class="grid">${Object.keys(RATES_DEF).map(k=>`<label>${esc(RATE_LBL[k])}<input data-r="${k}" inputmode="decimal" value="${esc(RATES[k])}"></label>`).join("")}</div>
   <div class="row2"><button data-t="resetr">Restore defaults</button><button class="go" data-t="saver">Save rate card</button></div>`}
 $("teamB").onclick=()=>{drwOpen=!drwOpen;$("drw").classList.toggle("open",drwOpen);if(drwOpen){subLeads();renderTeam()}};
@@ -2812,8 +2814,8 @@ const ADV=[
       ar:["كم عدد المستخدمين أو الأنظمة التي ستستخدم المنصة في ذروة السنة الأولى؟",["حتى 100","من 100 إلى 1,000","من 1,000 إلى 10,000","أكثر من 10,000 أو خدمة عامة"]]},
  {p:1,en:["How much enterprise data will feed retrieval, fine-tuning or training?",["Under 10 TB","10 to 100 TB","100 TB to 1 PB","Over 1 PB"]],
       ar:["ما حجم بيانات المؤسسة التي ستغذّي الاسترجاع أو الضبط الدقيق أو التدريب؟",["أقل من 10 تيرابايت","من 10 إلى 100 تيرابايت","من 100 تيرابايت إلى 1 بيتابايت","أكثر من 1 بيتابايت"]]},
- {p:3,en:["Where should the platform run, and who should operate it?",["Our own data center, we own and operate it","In-country colocation, co-managed with Mindware partners","Fully managed hosting by a partner","GPU as a Service, pay per use","Hybrid: our own core, plus GPU as a Service for peaks"]],
-      ar:["أين يجب أن تعمل المنصة، ومن يتولى تشغيلها؟",["مركز بياناتنا الخاص، نمتلكه ونشغّله","استضافة مشتركة داخل الدولة، بإدارة مشتركة مع شركاء مايندوير","استضافة مُدارة بالكامل لدى شريك","وحدات GPU كخدمة، الدفع حسب الاستخدام","هجين: منصتنا الأساسية، مع وحدات GPU كخدمة لأوقات الذروة"]]},
+ {p:3,en:["Where should the platform run, and who should operate it?",["Our own data center, we own and operate it","In-country colocation, co-managed with ConsultECO partners","Fully managed hosting by a partner","GPU as a Service, pay per use","Hybrid: our own core, plus GPU as a Service for peaks"]],
+      ar:["أين يجب أن تعمل المنصة، ومن يتولى تشغيلها؟",["مركز بياناتنا الخاص، نمتلكه ونشغّله","استضافة مشتركة داخل الدولة، بإدارة مشتركة مع شركاء ConsultECO","استضافة مُدارة بالكامل لدى شريك","وحدات GPU كخدمة، الدفع حسب الاستخدام","هجين: منصتنا الأساسية، مع وحدات GPU كخدمة لأوقات الذروة"]]},
  {p:2,en:["Which regulatory regime governs this data?",["Government or critical national infrastructure","Regulated financial services","Healthcare or personal data","General enterprise"]],
       ar:["ما الإطار التنظيمي الذي يحكم هذه البيانات؟",["جهة حكومية أو بنية تحتية وطنية حيوية","خدمات مالية خاضعة للتنظيم","رعاية صحية أو بيانات شخصية","مؤسسة عامة"]]},
  {p:2,en:["How much autonomy will your AI agents have over business systems?",["Read-only assistants","Agents that act with human approval","Autonomous agents"]],
@@ -2822,20 +2824,20 @@ const ADV=[
       ar:["أخيراً، ما مدى نضج عمليات الأمن لديكم اليوم؟",["مركز عمليات أمنية على مدار الساعة مع SIEM","مراقبة جزئية","لا يوجد مركز عمليات أمنية بعد"]]}];
 const ADVS={en:["Workload","Model class","Peak users","Data volume","Deployment and operations","Regulation","Agent autonomy","Security operations"],ar:["عبء العمل","فئة النموذج","المستخدمون في الذروة","حجم البيانات","النشر والتشغيل","الإطار التنظيمي","استقلالية الوكلاء","عمليات الأمن"]};
 const DEPN={en:["On-premises","In-country colocation","Managed hosting","GPU as a Service","Hybrid"],ar:["داخل مقر العميل","استضافة مشتركة داخل الدولة","استضافة مُدارة","وحدات GPU كخدمة","نموذج هجين"]};
-const ADVT={en:{k:"Advisor session",start:"Start advisor session",startH:"Design your AI factory with Mindvidia",startP:"Eight quick qualification questions across Cybersecurity for AI, AI for Infrastructure and AI as a Service, with live advice after each answer, then an indicative sizing and bill of quantities.",
+const ADVT={en:{k:"Advisor session",start:"Start advisor session",startH:"Design your AI factory with ConsultECO",startP:"Eight quick qualification questions across Cybersecurity for AI, AI for Infrastructure and AI as a Service, with live advice after each answer, then an indicative sizing and bill of quantities.",
   intro:"Let's design your AI factory together. I'll ask eight quick questions across our three pillars, give you my advice as we go, and finish with an indicative sizing and bill of quantities.",
   outro:"Here is your indicative blueprint and bill of quantities. These are budgetary figures; our solution architects will validate the design with you before any quotation.",
-  q:"Question",of:"of",back:"Back",voice:"Tap an answer, or tap the mic and say it.",adv:"Mindvidia's advice",think:"Thinking about your answer…",unclear:"I didn't catch which option that was. Please tap one of the answers.",
+  q:"Question",of:"of",back:"Back",voice:"Tap an answer, or tap the mic and say it.",adv:"ConsultECO's advice",think:"Thinking about your answer…",unclear:"I didn't catch which option that was. Please tap one of the answers.",
   bh:"Your indicative AI factory blueprint",stats:["Platform","GPUs","Est. IT load","Storage","Deployment"],cols:["Pillar","Item","Qty","Unit price","Total"],capex:"One-time investment",annual:"Annual run-rate",tco:"3-year total cost",gpuaas:"Same capacity as GPU as a Service, 3 years",notes:"Advisor notes",
-  disc:"Budgetary estimate for discussion only, not a quotation. List-price references and placeholders; final design, pricing, availability and delivery are confirmed by Mindware after a solution workshop. Prices exclude VAT, shipping and facility works.",
-  copy:"Copy BOQ as CSV",restart:"Restart advisor",scan:"Tap Show QR full screen, then scan it with your phone camera: you save Ehab Adel's Mindware contact card, with a link to download your PDF proposal.",enlarge:"Show QR full screen",quote:"Download quotation (PDF)",quoteX:"Editable Excel copy",go:"Continue to advisor session",copied:"BOQ copied. Paste into Excel.",answers:"Your answers"},
- ar:{k:"جلسة استشارية",start:"ابدأ الجلسة الاستشارية",startH:"صمّموا مصنع الذكاء الاصطناعي مع ميندفيديا",startP:"ثمانية أسئلة تأهيلية سريعة عبر الأمن السيبراني للذكاء الاصطناعي، والذكاء الاصطناعي للبنية التحتية، والذكاء الاصطناعي كخدمة، مع نصيحة مباشرة بعد كل إجابة، ثم تقدير أولي للحجم وجدول كميات مبدئي.",
+  disc:"Budgetary estimate for discussion only, not a quotation. List-price references and placeholders; final design, pricing, availability and delivery are confirmed by ConsultECO after a solution workshop. Prices exclude VAT, shipping and facility works.",
+  copy:"Copy BOQ as CSV",restart:"Restart advisor",scan:"Tap Show QR full screen, then scan it with your phone camera: you save Ehab Adel's ConsultECO contact card, with a link to download your PDF proposal.",enlarge:"Show QR full screen",quote:"Download quotation (PDF)",quoteX:"Editable Excel copy",go:"Continue to advisor session",copied:"BOQ copied. Paste into Excel.",answers:"Your answers"},
+ ar:{k:"جلسة استشارية",start:"ابدأ الجلسة الاستشارية",startH:"صمّموا مصنع الذكاء الاصطناعي مع ConsultECO",startP:"ثمانية أسئلة تأهيلية سريعة عبر الأمن السيبراني للذكاء الاصطناعي، والذكاء الاصطناعي للبنية التحتية، والذكاء الاصطناعي كخدمة، مع نصيحة مباشرة بعد كل إجابة، ثم تقدير أولي للحجم وجدول كميات مبدئي.",
   intro:"لنصمم مصنع الذكاء الاصطناعي الخاص بكم معاً. سأطرح ثمانية أسئلة سريعة عبر ركائزنا الثلاث، وأقدّم لكم نصيحتي خلال ذلك، ثم أختم بتقدير أولي للحجم وجدول كميات مبدئي.",
   outro:"إليكم المخطط الأولي وجدول الكميات المبدئي. هذه أرقام تقديرية للميزانية، وسيراجع مهندسو الحلول لدينا التصميم معكم قبل أي عرض سعر.",
-  q:"السؤال",of:"من",back:"رجوع",voice:"اضغطوا على إجابة، أو اضغطوا على الميكروفون وقولوها.",adv:"نصيحة ميندفيديا",think:"أفكر في إجابتكم…",unclear:"لم أتمكن من تحديد الخيار. يرجى الضغط على إحدى الإجابات.",
+  q:"السؤال",of:"من",back:"رجوع",voice:"اضغطوا على إجابة، أو اضغطوا على الميكروفون وقولوها.",adv:"نصيحة ConsultECO",think:"أفكر في إجابتكم…",unclear:"لم أتمكن من تحديد الخيار. يرجى الضغط على إحدى الإجابات.",
   bh:"المخطط الأولي لمصنع الذكاء الاصطناعي",stats:["المنصة","وحدات GPU","الحمل التقني المقدّر","التخزين","نموذج النشر"],cols:["الركيزة","البند","الكمية","سعر الوحدة","الإجمالي"],capex:"الاستثمار لمرة واحدة",annual:"التكلفة السنوية",tco:"التكلفة الإجمالية لثلاث سنوات",gpuaas:"السعة نفسها كوحدات GPU كخدمة لثلاث سنوات",notes:"ملاحظات المستشار",
-  disc:"تقدير للميزانية لأغراض النقاش فقط وليس عرض سعر. يعتمد على أسعار قائمة مرجعية وقيم افتراضية؛ وتؤكد مايندوير التصميم والتسعير والتوفر والتسليم بعد ورشة حلول. الأسعار لا تشمل ضريبة القيمة المضافة والشحن وأعمال المرفق.",
-  copy:"نسخ جدول الكميات CSV",restart:"إعادة الجلسة",scan:"امسحوا الرمز بكاميرا الهاتف لحفظ بطاقة اتصال مايندوير، مع رابط لتنزيل عرضكم المالي بصيغة PDF.",enlarge:"عرض الرمز بملء الشاشة",quote:"تنزيل عرض السعر (PDF)",quoteX:"نسخة Excel قابلة للتعديل",go:"المتابعة إلى الجلسة الاستشارية",copied:"تم نسخ جدول الكميات. الصقوه في Excel.",answers:"إجاباتكم"}};
+  disc:"تقدير للميزانية لأغراض النقاش فقط وليس عرض سعر. يعتمد على أسعار قائمة مرجعية وقيم افتراضية؛ وتؤكد ConsultECO التصميم والتسعير والتوفر والتسليم بعد ورشة حلول. الأسعار لا تشمل ضريبة القيمة المضافة والشحن وأعمال المرفق.",
+  copy:"نسخ جدول الكميات CSV",restart:"إعادة الجلسة",scan:"امسحوا الرمز بكاميرا الهاتف لحفظ بطاقة اتصال ConsultECO، مع رابط لتنزيل عرضكم المالي بصيغة PDF.",enlarge:"عرض الرمز بملء الشاشة",quote:"تنزيل عرض السعر (PDF)",quoteX:"نسخة Excel قابلة للتعديل",go:"المتابعة إلى الجلسة الاستشارية",copied:"تم نسخ جدول الكميات. الصقوه في Excel.",answers:"إجاباتكم"}};
 const RATES_DEF={hgx:700000,nvl72:4000000,rtx:150000,spark:4000,storTB:400,storSvc:15,fabric:60000,fabricE:30000,optic:1500,mgmt:15000,nvaie:4500,deployPct:8,colo:200,coman:10,fullman:15,gpuB:4.5,gpuR:1.8,
  assess:25000,guard:45000,siem:80000,msoc:120000,ndr:60000,cyberrec:300,pam:30000,appr:30000,keysight:35000,facility:40000,onboard:30000};
 const RATE_LBL={hgx:"HGX B300 8-GPU server",nvl72:"GB300 NVL72 rack",rtx:"8x RTX PRO 6000 server",spark:"DGX Spark",storTB:"AI storage per usable TB",storSvc:"Managed storage per TB per month",fabric:"800G fabric switch",fabricE:"400G Ethernet switch (RTX PRO clusters)",optic:"Optics and cables per GPU",mgmt:"Management/front-end switch",nvaie:"NVIDIA AI Enterprise per GPU per year",deployPct:"Design and deployment, % of hardware",colo:"Colocation per kW per month",coman:"Co-managed ops, % of capex per year",fullman:"Fully managed ops, % of capex per year",gpuB:"GPUaaS B300-class per GPU-hour",gpuR:"GPUaaS RTX PRO-class per GPU-hour",assess:"Secure Agent Assessment",guard:"Agent runtime guardrails implementation",siem:"SIEM integration of AI telemetry",msoc:"Managed SOC per year",ndr:"NDR for the AI fabric",cyberrec:"Cyber recovery per protected TB",pam:"Privileged access and MFA for agents",appr:"Approval and audit workflow",keysight:"Network validation (Keysight)",facility:"Facility readiness assessment",onboard:"GPUaaS onboarding and integration"};
@@ -2909,7 +2911,7 @@ function adviseHTML(t){const a=ADVT[S.lang],v=S.adv;
    <div class="card"><span>${a.tco}</span><b><bdi dir="ltr">${usdS(b.tco3)}</bdi></b><span class="note"><bdi dir="ltr">${aed(b.tco3)}</bdi></span></div></div>
   ${b.gpuaas3?`<p class="note">${a.gpuaas}: <b><bdi dir="ltr">${usdS(b.gpuaas3)} (${aed(b.gpuaas3)})</bdi></b></p>`:""}
   ${b.notes.length?`<div class="card"><b>${a.notes}</b><span>${b.notes.map(esc).join(" ")}</span></div>`:""}
-  <div class="pass"><dl>${ADV.map((q,i)=>`<dt>${ADVS[S.lang][i]}</dt><dd>${q[S.lang][1][S.adv.a[i]]||"—"}</dd>`).join("")}</dl><div id="qr" role="img" aria-label="QR code: Mindware contact card with your complete financial proposal"></div></div>
+  <div class="pass"><dl>${ADV.map((q,i)=>`<dt>${ADVS[S.lang][i]}</dt><dd>${q[S.lang][1][S.adv.a[i]]||"—"}</dd>`).join("")}</dl><div id="qr" role="img" aria-label="QR code: ConsultECO contact card with your complete financial proposal"></div></div>
   <p class="note"><b>${a.scan}</b></p><p class="note">${a.disc}</p><div class="opts"><button class="go" data-act="qrfull">${a.enlarge}</button><button class="go" data-act="quotepdf">${a.quote}</button><button data-act="quote">${a.quoteX}</button><button data-act="boqcsv">${a.copy}</button><button data-act="advstart">${a.restart}</button></div><p class="note" id="boqMsg"></p>`}
 function advAnsSummary(){return ADV.map((q,i)=>S.adv.a[i]>=0?`${i+1}. ${q.en[0]} -> ${q.en[1][S.adv.a[i]]}`:"").filter(Boolean).join("\n")}
 function advStart(){runTok++;hush();S.adv=newAdv();S.adv.started=true;S.bom=null;S.seg=SEGS.indexOf("advise");render();setPlayLabel();
@@ -2923,7 +2925,7 @@ async function advComment(i0,tok){if(!sample)return;const lang=S.lang;try{const 
   const r=await withTO(sample([{role:"user",content:KB+visitorCtx()+`\n\nYou are now running a formal advisory qualification session as a senior AI infrastructure and security advisor. Answers so far:\n${advAnsSummary()}${v.notes[i0]?`\nVisitor's own words for the last answer: "${v.notes[i0]}"`:""}\n\nReact to the LAST answer only with one or two short spoken sentences of concrete, expert advice (an implication for sizing, architecture, security or commercial model). No questions, no prices, no greetings. Reply in ${lang==="ar"?"Arabic":"English"}.`}],{modelTier:"quick",cache:false}),9000);
   if(tok!==runTok)return;const txt=(r&&r.text||"").replace(/[*#_`]/g,"").trim();v.advice=txt;v.log.push({q:i0+1,advice:txt});render();if(txt)await speakLive(txt,lang)}catch(e){if(S.adv)S.adv.advice="";render()}}
 async function advFinish(tok){const b=S.bom,lang=S.lang;saveLead();drawQR();
-  if(sample){try{const r=await withTO(sample([{role:"user",content:KB+visitorCtx()+`\n\nAdvisory session complete. Answers:\n${advAnsSummary()}\n\nSizing result: ${b.gpus} GPUs on ${b.platform} (${b.units} units, ~${b.itkw} kW IT load), ${b.storTB} TB storage, deployment: ${b.dep}. Indicative one-time investment ${usdS(b.capex*.9)} to ${usdS(b.capex*1.15)}, annual run-rate ${usdS(b.annual)}, 3-year total ${usdS(b.tco3)}. Notes: ${b.notes.join(" ")}\n\nAs the senior advisor, summarise the recommendation in three short spoken sentences: the architecture and why, the biggest risk to manage, and the recommended next step with Mindware. Say the figures are budgetary. Reply in ${lang==="ar"?"Arabic":"English"}, plain text.`}],{modelTier:"default",cache:false}),15000);
+  if(sample){try{const r=await withTO(sample([{role:"user",content:KB+visitorCtx()+`\n\nAdvisory session complete. Answers:\n${advAnsSummary()}\n\nSizing result: ${b.gpus} GPUs on ${b.platform} (${b.units} units, ~${b.itkw} kW IT load), ${b.storTB} TB storage, deployment: ${b.dep}. Indicative one-time investment ${usdS(b.capex*.9)} to ${usdS(b.capex*1.15)}, annual run-rate ${usdS(b.annual)}, 3-year total ${usdS(b.tco3)}. Notes: ${b.notes.join(" ")}\n\nAs the senior advisor, summarise the recommendation in three short spoken sentences: the architecture and why, the biggest risk to manage, and the recommended next step with ConsultECO. Say the figures are budgetary. Reply in ${lang==="ar"?"Arabic":"English"}, plain text.`}],{modelTier:"default",cache:false}),15000);
     if(tok!==runTok)return;const txt=(r&&r.text||"").replace(/[*#_`]/g,"").trim();if(txt){S.adv.advice=txt;render();await speakLive(txt,lang);return}}catch(e){}}
   if(tok===runTok)await say(ADVT[lang].outro,lang,"adv_outro")}
 async function advVoice(q){const v=S.adv,opts=ADV[v.i][S.lang][1],optsEn=ADV[v.i].en[1];const s=q.toLowerCase();
@@ -2933,7 +2935,7 @@ async function advVoice(q){const v=S.adv,opts=ADV[v.i][S.lang][1],optsEn=ADV[v.i
   if(j<0){v.advice=ADVT[S.lang].unclear;render();await say(ADVT[S.lang].unclear,S.lang);return}
   advAnswer(j,q.slice(0,300))}
 function boqCSV(){const b=S.bom,q=x=>`"${String(x??"").replace(/"/g,'""')}"`,v=S.visitor;
-  const head=[["Mindware AI Factory blueprint (indicative, not a quotation)"],["Customer",v&&!v.anon?`${v.name}, ${v.company}`:""],["Platform",b.platform],["GPUs",b.gpus],["IT load (kW)",b.itkw],["Storage (TB)",b.storTB],["Deployment",b.dep],[]];
+  const head=[["ConsultECO AI Factory blueprint (indicative, not a quotation)"],["Customer",v&&!v.anon?`${v.name}, ${v.company}`:""],["Platform",b.platform],["GPUs",b.gpus],["IT load (kW)",b.itkw],["Storage (TB)",b.storTB],["Deployment",b.dep],[]];
   const rows=[["Pillar","Item","Qty","Unit","Unit price (USD)","Total (USD)","Type"]].concat(b.lines.map(x=>[PILLARS.en[x.p],x.item,x.qty,x.unit,Math.round(x.price),Math.round(x.total),x.kind==="annual"?"Annual":"One-time"]));
   const tail=[[],["One-time investment (USD)",Math.round(b.capex*.9)+" - "+Math.round(b.capex*1.15)],["Annual run-rate (USD)",Math.round(b.annual)],["3-year total (USD)",Math.round(b.tco3)],["3-year GPU as a Service equivalent (USD)",Math.round(b.gpuaas3)],[],["Answers"]].concat(ADV.map((x,i)=>[x.en[0],x.en[1][S.adv.a[i]]||""]));
   return head.concat(rows,tail).map(r=>r.map(q).join(",")).join("\n")}
@@ -2946,7 +2948,7 @@ panel.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");
   if(a==="advback"&&S.adv&&S.adv.i>0){runTok++;hush();S.adv.i--;S.adv.advice="";render();advAsk(runTok)}
   if(a==="boqcsv"&&S.bom){try{await navigator.clipboard.writeText(boqCSV());$("boqMsg").textContent=ADVT[S.lang].copied}catch(err){$("boqMsg").textContent="Copy was blocked; try again."}}});
 
-/* ---------- Mindware Sales Quotation (.xlsx) from the advisor BOQ ---------- */
+/* ---------- ConsultECO Sales Quotation (.xlsx) from the advisor BOQ ---------- */
 const AED_RATE=3.6725;
 const xesc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const colN=ref=>{const L=ref.match(/^[A-Z]+/)[0];let n=0;for(const ch of L)n=n*26+ch.charCodeAt(0)-64;return n};
@@ -2977,24 +2979,24 @@ async function quoteXlsx(){if(typeof JSZip==="undefined")throw new Error("zip li
     x=setCell(x,"G"+r,{f:`E${r}*F${r}`,v:tot});x=setCell(x,"H"+r,productOf(l.item));x=setCell(x,"I"+r,l.kind==="annual"?"":"One-time")});
   for(let r=FIRST+lines.length;r<=LAST;r++)x=x.replace(new RegExp(`<row r="${r}"(?![^>]*hidden)`),`<row r="${r}" hidden="1"`);
   x=setCell(x,"G53",{f:`SUM(G${FIRST}:G${LAST})`,v:Math.round(total*100)/100});
-  x=setCell(x,"C60",`  Budgetary quotation from the GITEX 2026 advisor session (${b.gpus} GPUs, ${b.platform}). Final pricing follows a Mindware solution workshop.`,{s:36});
+  x=setCell(x,"C60",`  Budgetary quotation from the ConsultECO advisor session (${b.gpus} GPUs, ${b.platform}). Final pricing follows a ConsultECO solution workshop.`,{s:36});
   if(v){x=setCell(x,"D64",v.company);x=setCell(x,"D69",v.name);if(v.email)x=setCell(x,"D70",v.email);if(v.phone)x=setCell(x,"D71",v.phone)}
   zip.file(path,x);return zip.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
 let dl=null;
-async function downloadQuote(){const m=$("boqMsg");try{m.textContent=S.lang==="ar"?"جارٍ إعداد عرض السعر…":"Preparing the Mindware quotation…";
-  const blob=await quoteXlsx(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`Mindware_Quotation_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48):""}.xlsx`;
+async function downloadQuote(){const m=$("boqMsg");try{m.textContent=S.lang==="ar"?"جارٍ إعداد عرض السعر…":"Preparing the ConsultECO quotation…";
+  const blob=await quoteXlsx(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`ConsultECO_Quotation_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48):""}.xlsx`;
   if(dl){await dl.save({filename:name,data:blob});m.textContent=S.lang==="ar"?"تم حفظ عرض السعر.":"Quotation saved: "+name;return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);m.textContent="Quotation downloaded: "+name}
   catch(e){m.textContent=e&&e.code==="declined"?(S.lang==="ar"?"تم إلغاء الحفظ.":"Save cancelled."):(S.lang==="ar"?"تعذّر إنشاء عرض السعر.":"Could not create the quotation: ")+(e&&e.message?e.message:"")}}
 
-/* ---------- Mindware Sales Quotation (PDF): builder lives in quote_pdf.js ---------- */
+/* ---------- ConsultECO Sales Quotation (PDF): builder lives in quote_pdf.js ---------- */
 function quoteData(){const b=S.bom,v=S.visitor&&!S.visitor.anon?S.visitor:null;
   return {ref:proposalRef(),date:new Date().toISOString().slice(0,10),name:v?v.name:"",role:v?v.role||"":"",company:v?v.company:"",email:v?v.email||"":"",phone:v?v.phone||"":"",
     platform:b.platform,gpus:b.gpus,lines:b.lines.map(l=>({item:l.item,qty:l.qty,price:l.price,kind:l.kind})),cfg:{name:CFG.name,title:CFG.title,org:CFG.org,phone:CFG.phone,email:CFG.email}}}
-async function quotePdf(){return MWQ.pdf(quoteData(),"mw_logo.jpg")}
+async function quotePdf(){return MWQ.pdf(quoteData(),"ce_logo.jpg")}
 function quoteLink(){try{return S.bom&&CFG.quoteBase?MWQ.link(CFG.quoteBase,quoteData()):""}catch(e){return ""}}
 async function downloadQuotePdf(){const m=$("boqMsg");try{m.textContent=S.lang==="ar"?"جارٍ إعداد عرض السعر PDF…":"Preparing the PDF quotation…";
-  const blob=await quotePdf(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`Mindware_Quotation_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48):""}.pdf`;
+  const blob=await quotePdf(),v=S.visitor&&!S.visitor.anon?S.visitor:null,name=`ConsultECO_Quotation_${proposalRef()}${v?"_"+v.company.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48):""}.pdf`;
   if(dl){await dl.save({filename:name,data:blob});m.textContent=S.lang==="ar"?"تم حفظ عرض السعر.":"Quotation saved: "+name;return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);m.textContent="Quotation downloaded: "+name}
   catch(e){m.textContent=e&&e.code==="declined"?(S.lang==="ar"?"تم إلغاء الحفظ.":"Save cancelled."):(S.lang==="ar"?"تعذّر إنشاء عرض السعر.":"Could not create the quotation: ")+(e&&e.message?e.message:"")}}

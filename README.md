@@ -1,3 +1,7 @@
+# ConsultECO Live Host
+
+Rebranded from the Mindware GITEX 2026 "Mindvidia" build (December 2026). Brand: ConsultECO (Midnight #071525, Jade #087761, Mint #34D6B5); logos in `source-assets/`. The GITEX intro film is archived in `archive/`; set `INTRO=true` in `app/index.html` once a ConsultECO film is published as `intro.mp4`. Customer proposal page: `quote-viewer/` -> public repo `EhabECO/consulteco-quote` (GitHub Pages). The old `EhabECO/mindware-quote` page stays live for links already given to GITEX visitors.
+
 # Mindvidia Live Host: Mindware at GITEX Global 2026
 
 Mindvidia is the live avatar host of the Mindware stand, **The AI Factory Live** (GITEX Global, 8–11 December 2026, Expo City Dubai). She checks visitors in, runs the four-minute, five-step AI Factory demo (one plain decision per step) in English and Arabic, answers questions by voice, runs an 8-question advisor session across the three pillars (Cybersecurity for AI, AI for Infrastructure, AI as a Service), sizes an AI factory and produces an indicative BOQ with an estimated cost.

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Mindware proposal</title>
+<title>ConsultECO proposal</title>
 <style>
-:root{--navy:#1b3c8c;--blue:#2980c9;--cyan:#29a9e0;--ink:#212529;--mute:#6c757d;--line:#d6dee8;--band:#eef4fb}
+:root{--navy:#071525;--blue:#087761;--cyan:#34d6b5;--ink:#212529;--mute:#5f6b68;--line:#d6e0db;--band:#eaf3ef}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f6f8fb}
 .wrap{max-width:560px;margin:0 auto;padding:20px 18px 40px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:3px solid var(--navy);margin-bottom:18px}
-header img{height:44px;width:auto}
+header img{height:34px;width:auto}
 header span{font-size:12px;color:var(--mute);text-align:right}
 h1{font-size:22px;line-height:1.25;margin:0 0 4px;color:var(--navy)}
 .sub{color:var(--mute);font-size:14px;margin:0 0 18px}
@@ -41,34 +41,34 @@ td.n{text-align:right;white-space:nowrap}
 </head>
 <body>
 <div class="wrap">
-  <header><img src="mw_logo.jpg" alt="Mindware"><span>The AI Factory Live<br>GITEX Global 2026</span></header>
+  <header><img src="ce_logo.jpg" alt="ConsultECO"><span>AI Factory &amp;<br>Cybersecurity advisory</span></header>
   <main id="app"><p class="sub">Loading your proposal…</p></main>
 </div>
 <script src="vendor/jspdf.umd.min.js"></script>
 <script src="vendor/jspdf.plugin.autotable.min.js"></script>
 <script src="vendor/fflate.min.js"></script>
-<script src="quote_pdf.js?v=5"></script>
+<script src="quote_pdf.js?v=6"></script>
 <script>
 (function(){
-const FALLBACK={name:"Ehab Adel",title:"Director, Cybersecurity & AI Factory",org:"Mindware",phone:"+971554700910",email:"e.adel@mindware.net"};
+const FALLBACK={name:"Ehab Adel",title:"Director, Cybersecurity & AI Factory",org:"ConsultECO",phone:"+971554700910",email:"ehab_adel13@icloud.com"};
 const app=document.getElementById("app");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const telHref=p=>"tel:"+String(p).replace(/[^+\d]/g,"");
 function vcf(c){const e=x=>String(x||"").replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/([,;])/g,"\\$1");
-  const parts=String(c.name||"Mindware").trim().split(/\s+/),last=parts.length>1?parts.pop():"",first=parts.join(" ");
-  return ["BEGIN:VCARD","VERSION:3.0",`N:${e(last)};${e(first)};;;`,`FN:${e(c.name)}`,`ORG:${e(c.org||"Mindware")}`,c.title?`TITLE:${e(c.title)}`:"",c.phone?`TEL;TYPE=WORK,CELL:${e(c.phone)}`:"",c.email?`EMAIL;TYPE=WORK:${e(c.email)}`:"","END:VCARD"].filter(Boolean).join("\r\n")}
+  const parts=String(c.name||"ConsultECO").trim().split(/\s+/),last=parts.length>1?parts.pop():"",first=parts.join(" ");
+  return ["BEGIN:VCARD","VERSION:3.0",`N:${e(last)};${e(first)};;;`,`FN:${e(c.name)}`,`ORG:${e(c.org||"ConsultECO")}`,c.title?`TITLE:${e(c.title)}`:"",c.phone?`TEL;TYPE=WORK,CELL:${e(c.phone)}`:"",c.email?`EMAIL;TYPE=WORK:${e(c.email)}`:"","END:VCARD"].filter(Boolean).join("\r\n")}
 function save(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.rel="noopener";document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
-function contactCard(c){return `<div class="card who"><p class="k">Your Mindware contact</p><b>${esc(c.name)}</b><span class="note">${esc(c.title)}${c.title?", ":""}${esc(c.org||"Mindware")}</span><br>
+function contactCard(c){return `<div class="card who"><p class="k">Your ConsultECO contact</p><b>${esc(c.name)}</b><span class="note">${esc(c.title)}${c.title?", ":""}${esc(c.org||"ConsultECO")}</span><br>
   ${c.phone?`<a href="${esc(telHref(c.phone))}">${esc(c.phone)}</a>`:""}${c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:""}
   <div style="margin-top:12px"><button class="big alt" id="vcfB" type="button">Save contact</button></div></div>`}
-function wireVcf(c){const b=document.getElementById("vcfB");if(b)b.onclick=()=>save(new Blob([vcf(c)],{type:"text/vcard"}),(c.name||"Mindware").replace(/\s+/g,"_")+".vcf")}
+function wireVcf(c){const b=document.getElementById("vcfB");if(b)b.onclick=()=>save(new Blob([vcf(c)],{type:"text/vcard"}),(c.name||"ConsultECO").replace(/\s+/g,"_")+".vcf")}
 let d=null;
 let why="";
 const sp=new URLSearchParams(location.search),q2=sp.get("q")||"",qp=sp.get("p")||"",hs=location.hash.slice(1),raw=q2||qp||hs;
 try{if(q2)d=MWQ.unpack2(q2);else if(raw)d=MWQ.unpack(raw);else why="no proposal data in the link"}catch(e){d=null;why=(e&&e.message||"error").slice(0,60)}
 if(!d||!d.lines||!d.lines.length){
-  app.innerHTML=`<h1>Mindware proposal</h1><div class="card err"><p style="margin:0">This link doesn't contain a complete proposal. Please scan the QR code again, or contact us and we'll send it to you.</p><p class="note" style="margin:8px 0 0">Ref: ${esc(why)} · ${raw.length} chars · ${esc(raw.slice(0,6))}…${esc(raw.slice(-6))} · ${location.href.length}</p></div>${contactCard(FALLBACK)}`;
+  app.innerHTML=`<h1>ConsultECO proposal</h1><div class="card err"><p style="margin:0">This link doesn't contain a complete proposal. Please scan the QR code again, or contact us and we'll send it to you.</p><p class="note" style="margin:8px 0 0">Ref: ${esc(why)} · ${raw.length} chars · ${esc(raw.slice(0,6))}…${esc(raw.slice(-6))} · ${location.href.length}</p></div>${contactCard(FALLBACK)}`;
   wireVcf(FALLBACK);return}
 const c=Object.assign({},FALLBACK,Object.fromEntries(Object.entries(d.cfg||{}).filter(([k,v])=>v)));d.cfg=c;
 const dt=d.date?new Date(d.date+"T12:00:00"):new Date(),until=new Date(dt.getTime()+10*864e5),total=MWQ.total(d);
@@ -80,14 +80,14 @@ app.innerHTML=`<h1>Your budgetary proposal</h1>
 <div class="tot"><span>Total, excluding VAT</span><b>${esc(MWQ.pUSD(total))}</b></div></div>
 <details style="margin-top:12px"><summary>${d.lines.length} line items</summary><table>${rows}</table></details></div>
 ${contactCard(c)}
-<p class="note">Budgetary figures from the advisor session at GITEX Global 2026, subject to a Mindware solution workshop. This page stores nothing: your proposal is carried in this link only.</p>`;
+<p class="note">Budgetary figures from your ConsultECO advisor session, subject to a ConsultECO solution workshop. This page stores nothing: your proposal is carried in this link only.</p>`;
 wireVcf(c);
 const msg=document.getElementById("msg"),btn=document.getElementById("pdfB");
 btn.onclick=async()=>{btn.disabled=true;msg.textContent="Preparing your PDF…";
-  try{const blob=await MWQ.pdf(d,"mw_logo.jpg"),name=`Mindware_Proposal_${d.ref}${d.company?"_"+String(d.company).replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48):""}.pdf`;
+  try{const blob=await MWQ.pdf(d,"ce_logo.jpg"),name=`ConsultECO_Proposal_${d.ref}${d.company?"_"+String(d.company).replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48):""}.pdf`;
     const file=typeof File==="function"?new File([blob],name,{type:"application/pdf"}):null;
     if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){
-      try{await navigator.share({files:[file],title:"Mindware proposal "+d.ref});msg.textContent="Done.";btn.disabled=false;return}catch(e){if(e&&e.name==="AbortError"){msg.textContent="";btn.disabled=false;return}}}
+      try{await navigator.share({files:[file],title:"ConsultECO proposal "+d.ref});msg.textContent="Done.";btn.disabled=false;return}catch(e){if(e&&e.name==="AbortError"){msg.textContent="";btn.disabled=false;return}}}
     save(blob,name);msg.textContent="Your PDF is downloading.";
   }catch(e){msg.textContent="Sorry, the PDF couldn't be created on this device. Please contact us and we'll email it."}
   btn.disabled=false};
